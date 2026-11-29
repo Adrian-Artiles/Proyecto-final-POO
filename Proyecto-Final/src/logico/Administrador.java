@@ -47,5 +47,10 @@ public class Administrador extends Empleado
 		}
 	}
 
+	@Override
+	public String toString()
+	{
+		return codigo + " - " + nombre + " " + apellido + " (Administrador)";
+	}
 	
 }

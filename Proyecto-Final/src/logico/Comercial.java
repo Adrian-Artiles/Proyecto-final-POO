@@ -47,4 +47,11 @@ public class Comercial extends Empleado
 		return salarioBase + (comision * ventas);
 	}
 
+	@Override
+	public String toString()
+	{
+		return codigo + " - " + nombre + " " + apellido + " (Comercial)";
+	}
+
+	
 }

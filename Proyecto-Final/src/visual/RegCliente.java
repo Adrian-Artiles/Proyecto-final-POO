@@ -355,34 +355,4 @@ public class RegCliente extends JDialog {
 			Orange.generarCodCliente < 100 ? "0": "") + Orange.generarCodCliente);
 	}
 
-	private boolean passValida(String pass) {
-		boolean valido = true;
-		if (pass == null || pass.trim().isEmpty()) {
-			valido = false;
-		} else if (pass.length() < 8 || pass.length() > 12) {
-			valido = false;
-		} else {
-			int i = 0;
-			boolean numero = false;
-			boolean mayuscula = false;
-			boolean minuscula = false;
-			while (i < pass.length() && valido) {
-				char ch = pass.charAt(i);
-				if (Character.isDigit(ch)) {
-					numero = true;
-				} else if (Character.isUpperCase(ch)) {
-					mayuscula = true;
-				} else if (Character.isLowerCase(ch)) {
-					minuscula = true;
-				} else if (Character.isWhitespace(ch)) {
-					valido = false;
-				}
-				i++;
-			}
-			if (!numero || !mayuscula || !minuscula) {
-				valido = false;
-			}
-		}
-		return valido;
-	}
 }

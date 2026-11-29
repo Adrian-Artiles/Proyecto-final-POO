@@ -10,7 +10,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.text.DecimalFormat;
 import java.time.LocalDate;
-import java.util.ArrayList;
 
 import javax.swing.BorderFactory;
 import javax.swing.ButtonGroup;
@@ -34,11 +33,12 @@ import logico.Administrador;
 import logico.Comercial;
 import logico.Empleado;
 import logico.Orange;
-import logico.Persona;
 import logico.Validador;
 import javax.swing.JFormattedTextField;
 import javax.swing.JComboBox;
 import javax.swing.DefaultComboBoxModel;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public class RegUser extends JDialog {
 
@@ -62,20 +62,24 @@ public class RegUser extends JDialog {
 	private JRadioButton rdbtnAdmin;
 	private JRadioButton rdbtnMasculino;
 	private JRadioButton rdbtnFemenino;
-	private DefaultListModel<String> modeloLista;
-	private JList<String> listEmpleados;
-	private Empleado e;
+	private DefaultListModel<Empleado> modeloLista;
+	private JList<Empleado> listEmpleados;
+	private Empleado e = null;
 
 	private final Color naranjaOrange = new Color(255, 102, 0);
 	private final Color fondoClaro = new Color(245, 246, 248);
 	private final Color oscuroBarra = new Color(25, 25, 25);
 	private JFormattedTextField ftxtSalario;
-	private JComboBox cbxDepartamento;
+	private JComboBox<String> cbxDepartamento;
 	private JFormattedTextField ftxtComision;
+	private JButton btnModificar;
+	private JButton btnEliminar;
+	private JButton btnCrear;
+	private JButton btnCancel;
 
 	public static void main(String[] args) {
 		try {
-			RegUser dialog = new RegUser(null);
+			RegUser dialog = new RegUser();
 			dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
 			dialog.setVisible(true);
 		} catch (Exception e) {
@@ -83,11 +87,10 @@ public class RegUser extends JDialog {
 		}
 	}
 
-	public RegUser(Empleado aux) {
+	public RegUser() {
 		setResizable(false);
-		e = aux;
 		setTitle(e != null ? "modificar usuario" : "registrar usuario");
-		setBounds(100, 100, 640, 770);
+		setBounds(100, 100, 640, 795);
 		setLocationRelativeTo(null);
 		getContentPane().setLayout(new BorderLayout());
 
@@ -307,9 +310,9 @@ public class RegUser extends JDialog {
 		ftxtSalario.setBounds(155, 279, 270, 24);
 		panelDatos.add(ftxtSalario);
 
-		cbxDepartamento = new JComboBox();
+		cbxDepartamento = new JComboBox<String>();
 		cbxDepartamento.setFont(new Font("SansSerif", Font.BOLD, 13));
-		cbxDepartamento.setModel(new DefaultComboBoxModel(new String[] {"Gerencia General", "Tecnolog\u00EDa y Sistemas (TI)", "Administraci\u00F3n y Finanzas", "Recursos Humanos", "Planificaci\u00F3n y Control"}));
+		cbxDepartamento.setModel(new DefaultComboBoxModel<String>(new String[] {"Gerencia General", "Tecnolog\u00EDa y Sistemas (TI)", "Administraci\u00F3n y Finanzas", "Recursos Humanos", "Planificaci\u00F3n y Control"}));
 		cbxDepartamento.setEnabled(false);
 		cbxDepartamento.setBounds(155, 311, 270, 24);
 		panelDatos.add(cbxDepartamento);
@@ -331,9 +334,47 @@ public class RegUser extends JDialog {
 
 		modeloLista = new DefaultListModel<>();
 		listEmpleados = new JList<>(modeloLista);
+		listEmpleados.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent arg0) {
+				int index = -1;
+				index = listEmpleados.getSelectedIndex();
+				if (index > -1) 
+				{
+					btnModificar.setEnabled(true);
+				}
+				else 
+				{
+					btnModificar.setEnabled(false);
+				}
+			}
+		});
 		listEmpleados.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		JScrollPane scrollPane = new JScrollPane(listEmpleados);
 		panelLista.add(scrollPane, BorderLayout.CENTER);
+
+		btnModificar = new JButton("Detallar Empleado");
+		btnModificar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				e = listEmpleados.getSelectedValue();
+				if(!e.getCodigo().equals("A-0")) 
+				{
+					btnCancel.setText("Cancelar");
+					btnCrear.setText("Guardar Cambios");
+					btnEliminar.setVisible(true);
+
+					modificarDatos(e);
+				}
+				else 
+				{
+					JOptionPane.showMessageDialog(null, "no se puede modificar el administrador principal", "ERROR", JOptionPane.ERROR_MESSAGE);
+					e = null;
+				}
+
+			}
+		});
+		btnModificar.setEnabled(false);
+		panelLista.add(btnModificar, BorderLayout.SOUTH);
 
 		rdbtnComercial.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
@@ -352,7 +393,7 @@ public class RegUser extends JDialog {
 		buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT, 10, 8));
 		getContentPane().add(buttonPane, BorderLayout.SOUTH);
 
-		JButton btnCrear = new JButton(e != null ? "guardar" : "crear");
+		btnCrear = new JButton("Crear");
 		btnCrear.setBackground(naranjaOrange);
 		btnCrear.setForeground(Color.WHITE);
 		btnCrear.setFont(new Font("SansSerif", Font.BOLD, 13));
@@ -363,7 +404,7 @@ public class RegUser extends JDialog {
 				String pass = new String(txtPass.getPassword());
 				String passC = new String(txtPassC.getPassword());
 
-				if(Validador.validar(usuario, pass, passC) && validarFormularioEmpleado()) 
+				if((e == null || !usuario.equalsIgnoreCase(e.getUserName())) ? Validador.validar(usuario, pass, passC) && validarFormularioEmpleado() : (Validador.passCorrect(pass) && pass.equals(passC)) && validarFormularioEmpleado()) 
 				{
 					char sexo = rdbtnMasculino.isSelected() ? 'M' : 'F';
 					String codigo = txtCodigo.getText();
@@ -375,19 +416,48 @@ public class RegUser extends JDialog {
 					String correo = txtCorreo.getText().trim();
 					float salarioBase = Float.parseFloat(ftxtSalario.getValue().toString());
 
-					Empleado nuevo = null;
-					if (rdbtnComercial.isSelected()) {
-						float comision = Float.parseFloat(ftxtComision.getValue().toString());
-						nuevo = new Comercial(codigo, cedula, nombre, apellido, telefono, direccion, correo, usuario, pass, sexo, salarioBase, LocalDate.now(), comision);
-					} else {
-						String departamento = cbxDepartamento.getSelectedItem().toString();
-						nuevo = new Administrador(codigo, cedula, nombre, apellido, telefono, direccion, correo, usuario, pass, sexo, salarioBase, LocalDate.now(), departamento);
-					}
-
-					if(!Orange.getInstancia().getEmpleados().contains(nuevo)) 
+					if(e == null) 
 					{
-						Orange.getInstancia().regEmpleado(nuevo);
-						JOptionPane.showMessageDialog(null, "empleado registrado correctamente", "INFORMACION", JOptionPane.INFORMATION_MESSAGE);
+						Empleado nuevo = null;
+						if (rdbtnComercial.isSelected()) {
+							float comision = Float.parseFloat(ftxtComision.getValue().toString());
+							nuevo = new Comercial(codigo, cedula, nombre, apellido, telefono, direccion, correo, usuario, pass, sexo, salarioBase, LocalDate.now(), comision);
+						} else {
+							String departamento = cbxDepartamento.getSelectedItem().toString();
+							nuevo = new Administrador(codigo, cedula, nombre, apellido, telefono, direccion, correo, usuario, pass, sexo, salarioBase, LocalDate.now(), departamento);
+						}
+
+						if(!Orange.getInstancia().getEmpleados().contains(nuevo)) 
+						{
+							Orange.getInstancia().regEmpleado(nuevo);
+							JOptionPane.showMessageDialog(null, "empleado registrado correctamente", "INFORMACION", JOptionPane.INFORMATION_MESSAGE);
+							cargarListaEmpleados();
+							limpiarCampos();
+						}
+					}
+					else 
+					{
+						e.setUserName(usuario);
+						e.setClave(pass);
+						e.setSexo(sexo);
+						e.setNombre(nombre);
+						e.setApellido(apellido);
+						e.setTelefono(telefono);
+						e.setDireccion(direccion);
+						e.setCorreo(correo);
+						e.setSalarioBase(salarioBase);
+
+						if (e instanceof Comercial) 
+						{
+							((Comercial) e).setComision(Float.parseFloat(ftxtComision.getValue().toString()));
+						} 
+						else 
+						{
+							((Administrador) e).setDepartamento(cbxDepartamento.getSelectedItem().toString());
+						}
+
+						Orange.getInstancia().guardarArchivo();
+						JOptionPane.showMessageDialog(null, "empleado modificado correctamente", "INFORMACION", JOptionPane.INFORMATION_MESSAGE);
 						cargarListaEmpleados();
 						limpiarCampos();
 					}
@@ -395,25 +465,101 @@ public class RegUser extends JDialog {
 				}
 			}
 		});
+
+		btnEliminar = new JButton("Eliminar");
+		btnEliminar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent en) {
+				if(e != null) 
+				{
+					if (e.getCodigo().equals("A-0")) 
+					{
+						JOptionPane.showMessageDialog(null, "no se puede eliminar el administrador principal", "ERROR", JOptionPane.ERROR_MESSAGE);
+						return;
+					}
+
+					int resp = JOptionPane.showConfirmDialog(null, "¿Seguro que desea eliminar a " + e.getNombre() + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
+					if (resp == JOptionPane.YES_OPTION) 
+					{
+						Orange.getInstancia().getEmpleados().remove(e);
+						Orange.getInstancia().getUsuarios().remove(e);
+						Orange.getInstancia().guardarArchivo();
+						JOptionPane.showMessageDialog(null, "empleado eliminado correctamente", "INFORMACION", JOptionPane.INFORMATION_MESSAGE);
+						cargarListaEmpleados();
+						limpiarCampos();
+					}
+				}
+			}
+		});
+		btnEliminar.setVisible(false);
+		buttonPane.add(btnEliminar);
 		btnCrear.setActionCommand("OK");
 		buttonPane.add(btnCrear);
 		getRootPane().setDefaultButton(btnCrear);
 
-		JButton cancelButton = new JButton("cancelar");
-		cancelButton.setBackground(oscuroBarra);
-		cancelButton.setForeground(Color.WHITE);
-		cancelButton.setFont(new Font("SansSerif", Font.BOLD, 13));
-		cancelButton.setFocusPainted(false);
-		cancelButton.addActionListener(new ActionListener() {
+		btnCancel = new JButton("Salir");
+		btnCancel.setBackground(oscuroBarra);
+		btnCancel.setForeground(Color.WHITE);
+		btnCancel.setFont(new Font("SansSerif", Font.BOLD, 13));
+		btnCancel.setFocusPainted(false);
+		btnCancel.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				dispose();
+				if(e != null) 
+				{
+					limpiarCampos();
+				}
+				else 
+				{
+					dispose();
+				}
 			}
 		});
-		cancelButton.setActionCommand("Cancel");
-		buttonPane.add(cancelButton);
+		btnCancel.setActionCommand("Cancel");
+		buttonPane.add(btnCancel);
 
 		actualizarCamposRol();
 		cargarListaEmpleados();
+	}
+
+	protected void modificarDatos(Empleado e2)
+	{
+		txtUser.setText(e2.getUserName());
+		txtPass.setText(e2.getClave());
+		txtPassC.setText(e2.getClave());
+		if(e2.getSexo() == 'M') 
+		{
+			rdbtnMasculino.setSelected(true);
+		}
+		else 
+		{
+			rdbtnFemenino.setSelected(true);
+		}
+		txtCodigo.setText(e2.getCodigo());
+		txtCedula.setText(e2.getCedula());
+		txtCedula.setEnabled(false);
+		txtNombre.setText(e2.getNombre());
+		txtApellido.setText(e2.getApellido());
+		txtTelefono.setText(e2.getTelefono());
+		txtDireccion.setText(e2.getDireccion());
+		txtCorreo.setText(e2.getCorreo());
+		ftxtSalario.setValue(e2.getSalarioBase());
+		rdbtnAdmin.setEnabled(false);
+		rdbtnComercial.setEnabled(false);
+
+		if(e2 instanceof Administrador) 
+		{
+			rdbtnAdmin.setSelected(true);
+			cbxDepartamento.setSelectedItem(((Administrador) e2).getDepartamento());
+			cbxDepartamento.setEnabled(true);
+			ftxtComision.setEnabled(false);
+		}
+		else 
+		{
+			rdbtnComercial.setSelected(true);
+			ftxtComision.setValue(((Comercial) e2).getComision());
+			ftxtComision.setEnabled(true);
+			cbxDepartamento.setEnabled(false);
+		}
+
 	}
 
 	private void actualizarCamposRol() 
@@ -473,13 +619,23 @@ public class RegUser extends JDialog {
 	private void cargarListaEmpleados() {
 		modeloLista.clear();
 
-		for (Empleado emp : Orange.getInstancia().getEmpleados()) {
-			String tipo = (emp instanceof Administrador) ? "Administrador" : "Comercial";
-			modeloLista.addElement(emp.getCodigo() + " - " + emp.getNombre() + " " + emp.getApellido() + " (" + tipo + ")");
+		for (Empleado emp : Orange.getInstancia().getEmpleados()) 
+		{
+			modeloLista.addElement(emp);
 		}
 	}
 
 	private void limpiarCampos() {
+		e = null;
+		txtCedula.setEnabled(true);
+		rdbtnAdmin.setEnabled(true);
+		rdbtnComercial.setEnabled(true);
+		btnCrear.setText("Crear");
+		btnCancel.setText("Salir");
+		btnEliminar.setVisible(false);
+		btnModificar.setEnabled(false);
+		listEmpleados.clearSelection();
+
 		txtUser.setText("");
 		txtPass.setText("");
 		txtPassC.setText("");
@@ -494,6 +650,4 @@ public class RegUser extends JDialog {
 		ftxtComision.setValue(0.0f);
 		actualizarCamposRol();
 	}
-
-	
 }

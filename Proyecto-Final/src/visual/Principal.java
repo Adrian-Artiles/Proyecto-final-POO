@@ -37,6 +37,7 @@ public class Principal extends JFrame {
 	private Empleado emp;
 	private JMenu mnPersonal;
 	private JMenu mnServicios;
+	private JLabel lblRespaldo;
 
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {
@@ -78,7 +79,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmRegPersonal = new JMenuItem("registrar personal");
 		mntmRegPersonal.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				RegUser ru = new RegUser(null);
+				RegUser ru = new RegUser();
 				ru.setModal(true);
 
 				ru.setVisible(true);
@@ -90,7 +91,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmListPersonal = new JMenuItem("listado de personal");
 		mntmListPersonal.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				RegUser ru = new RegUser(null);
+				RegUser ru = new RegUser();
 				ru.setModal(true);
 				ru.setVisible(true);
 			}
@@ -245,6 +246,18 @@ public class Principal extends JFrame {
 		lblSubtitulo.setFont(new Font("SansSerif", Font.PLAIN, 15));
 		lblSubtitulo.setHorizontalAlignment(SwingConstants.RIGHT);
 		panelHeader.add(lblSubtitulo, BorderLayout.EAST);
+		
+		lblRespaldo = new JLabel("RESPALDAR DATOS");
+		lblRespaldo.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent arg0) {
+			}
+		});
+		lblRespaldo.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+		lblRespaldo.setFont(new Font("SansSerif", Font.BOLD, 18));
+		lblRespaldo.setForeground(Color.WHITE);
+		lblRespaldo.setHorizontalAlignment(SwingConstants.CENTER);
+		panelHeader.add(lblRespaldo, BorderLayout.CENTER);
 
 		JPanel panelCentro = new JPanel();
 		panelCentro.setBackground(new Color(245, 246, 248));
