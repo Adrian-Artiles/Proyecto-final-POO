@@ -339,14 +339,7 @@ public class RegUser extends JDialog {
 			public void mouseClicked(MouseEvent arg0) {
 				int index = -1;
 				index = listEmpleados.getSelectedIndex();
-				if (index > -1) 
-				{
-					btnModificar.setEnabled(true);
-				}
-				else 
-				{
-					btnModificar.setEnabled(false);
-				}
+				btnModificar.setEnabled(index > -1);
 			}
 		});
 		listEmpleados.setFont(new Font("SansSerif", Font.PLAIN, 13));

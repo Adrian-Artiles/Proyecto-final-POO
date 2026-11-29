@@ -33,6 +33,8 @@ import logico.Cliente;
 import logico.Contrato;
 import logico.Orange;
 import logico.Validador;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public class RegCliente extends JDialog {
 
@@ -52,12 +54,17 @@ public class RegCliente extends JDialog {
 	private JTextField txtCorreo;
 	private JRadioButton rdbtnMasculino;
 	private JRadioButton rdbtnFemenino;
-	private DefaultListModel<String> modeloLista;
-	private JList<String> listClientes;
+	private DefaultListModel<Cliente> modeloLista;
+	private JList<Cliente> listClientes;
+	private Cliente cl = null;
 
 	private final Color naranjaOrange = new Color(255, 102, 0);
 	private final Color fondoClaro = new Color(245, 246, 248);
 	private final Color oscuroBarra = new Color(25, 25, 25);
+	private JButton btnCancelar;
+	private JButton btnEliminar;
+	private JButton btnRegistrar;
+	private JButton btnDetallar;
 
 	public static void main(String[] args) {
 		try {
@@ -72,7 +79,7 @@ public class RegCliente extends JDialog {
 	public RegCliente() {
 		setResizable(false);
 		setTitle("Orange - Registro de Clientes");
-		setBounds(100, 100, 640, 740);
+		setBounds(100, 100, 609, 675);
 		setLocationRelativeTo(null);
 		getContentPane().setLayout(new BorderLayout());
 
@@ -253,16 +260,41 @@ public class RegCliente extends JDialog {
 
 		modeloLista = new DefaultListModel<>();
 		listClientes = new JList<>(modeloLista);
+		listClientes.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent arg0) {
+				int index = -1;
+				index = listClientes.getSelectedIndex();
+				btnDetallar.setEnabled(index > -1);
+			}
+		});
 		listClientes.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		JScrollPane scrollPane = new JScrollPane(listClientes);
 		panelLista.add(scrollPane, BorderLayout.CENTER);
+
+		btnDetallar = new JButton("Detallar Cliente");
+		btnDetallar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if(listClientes.getSelectedValue() != null) 
+				{
+					cl = listClientes.getSelectedValue();
+					btnCancelar.setText("Cancelar");
+					btnRegistrar.setText("Guardar Cambios");
+					btnEliminar.setVisible(true);
+					modificarDatos(cl);
+				}
+				
+			}
+		});
+		btnDetallar.setEnabled(false);
+		panelLista.add(btnDetallar, BorderLayout.SOUTH);
 
 		JPanel buttonPane = new JPanel();
 		buttonPane.setBackground(new Color(235, 237, 240));
 		buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT, 10, 8));
 		getContentPane().add(buttonPane, BorderLayout.SOUTH);
 
-		JButton btnRegistrar = new JButton("registrar");
+		btnRegistrar = new JButton("Registrar");
 		btnRegistrar.setBackground(naranjaOrange);
 		btnRegistrar.setForeground(Color.WHITE);
 		btnRegistrar.setFont(new Font("SansSerif", Font.BOLD, 13));
@@ -274,7 +306,8 @@ public class RegCliente extends JDialog {
 				String pass = new String(txtPass.getPassword());
 				String passC = new String(txtPassC.getPassword());
 
-				if(Validador.validar(usuario, pass, passC) && validarDatosCliente()) 
+				if((cl == null || !usuario.equalsIgnoreCase(cl.getUserName())) ? Validador.validar(usuario, pass, passC) && validarDatosCliente() 
+						: (Validador.passCorrect(pass) && pass.equals(passC)) && validarDatosCliente()) 
 				{
 					char sexo = rdbtnMasculino.isSelected() ? 'M' : 'F';
 					String codigo = txtCodigo.getText();
@@ -285,21 +318,66 @@ public class RegCliente extends JDialog {
 					String direccion = txtDireccion.getText().trim();
 					String correo = txtCorreo.getText().trim();
 
-					Cliente nuevo = new Cliente(codigo, cedula, nombre, apellido, telefono, direccion, correo, usuario, pass, sexo, new ArrayList<Contrato>());
-					Orange.getInstancia().regCliente(nuevo);
+					if(cl == null) 
+					{
+						Cliente nuevo = new Cliente(codigo, cedula, nombre, apellido, telefono, direccion, correo, usuario, pass, sexo, new ArrayList<Contrato>());
+						Orange.getInstancia().regCliente(nuevo);
 
-					JOptionPane.showMessageDialog(null, "cliente registrado correctamente", "INFORMACION", JOptionPane.INFORMATION_MESSAGE);
-					cargarListaClientes();
-					limpiarCampos();
+						JOptionPane.showMessageDialog(null, "cliente registrado correctamente", "INFORMACION", JOptionPane.INFORMATION_MESSAGE);
+						cargarListaClientes();
+						limpiarCampos();
+					}
+					else 
+					{
+						cl.setUserName(usuario);
+						cl.setClave(pass);
+						cl.setSexo(sexo);
+						cl.setNombre(nombre);
+						cl.setApellido(apellido);
+						cl.setTelefono(telefono);
+						cl.setDireccion(direccion);
+						cl.setCorreo(correo);
+
+						Orange.getInstancia().guardarArchivo();
+						JOptionPane.showMessageDialog(null, "cliente modificado correctamente", "INFORMACION", JOptionPane.INFORMATION_MESSAGE);
+						cargarListaClientes();
+						limpiarCampos();
+					}
 				}
 
 			}
 		});
+
+		btnEliminar = new JButton("Eliminar");
+		btnEliminar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if(cl != null) 
+				{
+					if (!cl.getContratos().isEmpty()) 
+					{
+						JOptionPane.showMessageDialog(null, "no se puede eliminar un cliente con contratos", "ERROR", JOptionPane.ERROR_MESSAGE);
+						return;
+					}
+
+					int resp = JOptionPane.showConfirmDialog(null, "¿Seguro que desea eliminar a " + cl.getNombre() + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
+					if (resp == JOptionPane.YES_OPTION) 
+					{
+						Orange.getInstancia().getClientes().remove(cl);
+						Orange.getInstancia().getUsuarios().remove(cl);
+						Orange.getInstancia().guardarArchivo();
+						JOptionPane.showMessageDialog(null, "cliente eliminado correctamente", "INFORMACION", JOptionPane.INFORMATION_MESSAGE);
+						cargarListaClientes();
+						limpiarCampos();
+					}
+				}
+			}
+		});
+		buttonPane.add(btnEliminar);
 		btnRegistrar.setActionCommand("OK");
 		buttonPane.add(btnRegistrar);
 		getRootPane().setDefaultButton(btnRegistrar);
 
-		JButton btnCancelar = new JButton("cancelar");
+		btnCancelar = new JButton("Salir");
 		btnCancelar.setBackground(oscuroBarra);
 		btnCancelar.setForeground(Color.WHITE);
 		btnCancelar.setFont(new Font("SansSerif", Font.BOLD, 13));
@@ -307,13 +385,44 @@ public class RegCliente extends JDialog {
 		btnCancelar.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		btnCancelar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				dispose();
+				if(cl != null) 
+				{
+					limpiarCampos();
+				}
+				else 
+				{
+					dispose();
+				}
 			}
 		});
 		btnCancelar.setActionCommand("Cancel");
 		buttonPane.add(btnCancelar);
 
 		cargarListaClientes();
+	}
+
+	protected void modificarDatos(Cliente cl2)
+	{
+		txtUser.setText(cl2.getUserName());
+		txtPass.setText(cl2.getClave());
+		txtPassC.setText(cl2.getClave());
+		if(cl2.getSexo() == 'M') 
+		{
+			rdbtnMasculino.setSelected(true);
+		}
+		else 
+		{
+			rdbtnFemenino.setSelected(true);
+		}
+		txtCodigo.setText(cl2.getCodigo());
+		txtCedula.setText(cl2.getCedula());
+		txtCedula.setEnabled(false);
+		txtNombre.setText(cl2.getNombre());
+		txtApellido.setText(cl2.getApellido());
+		txtTelefono.setText(cl2.getTelefono());
+		txtDireccion.setText(cl2.getDireccion());
+		txtCorreo.setText(cl2.getCorreo());
+
 	}
 
 	private boolean validarDatosCliente() {
@@ -336,12 +445,20 @@ public class RegCliente extends JDialog {
 
 		for (Cliente c : Orange.getInstancia().getClientes()) 
 		{
-			modeloLista.addElement(c.toString());
+			modeloLista.addElement(c);
 		}
 
 	}
 
 	private void limpiarCampos() {
+		cl = null;
+		txtCedula.setEnabled(true);
+		btnRegistrar.setText("Registrar");
+		btnCancelar.setText("Salir");
+		btnEliminar.setVisible(false);
+		btnDetallar.setEnabled(false);
+		listClientes.clearSelection();
+
 		txtUser.setText("");
 		txtPass.setText("");
 		txtPassC.setText("");
