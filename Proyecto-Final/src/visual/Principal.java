@@ -13,6 +13,12 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.net.Socket;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -33,6 +39,9 @@ import logico.Orange;
 public class Principal extends JFrame {
 
 	private static final long serialVersionUID = -2338171001859749383L;
+	private static Socket sfd = null;
+	private static DataInputStream entrada;
+	private static DataOutputStream salida;
 	private JPanel contentPane;
 	private Empleado emp;
 	private JMenu mnPersonal;
@@ -251,6 +260,35 @@ public class Principal extends JFrame {
 		lblRespaldo.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent arg0) {
+				try
+				{
+					sfd = new Socket("127.0.0.1", 8000);
+					entrada = new DataInputStream(new FileInputStream(new File("Orange.dat")));
+					salida = new DataOutputStream(sfd.getOutputStream());
+					int elByte;
+					
+					try
+					{
+						while((elByte = entrada.read()) != -1) 
+						{
+							salida.write(elByte);
+							salida.flush();
+						}
+					}
+					catch (IOException e)
+					{
+						System.out.println("Error enviando los datos: " + e.getMessage());
+						e.printStackTrace();
+					}
+					
+					entrada.close();
+					salida.close();
+					sfd.close();
+				}
+				catch (IOException e)
+				{
+					e.printStackTrace();
+				}
 			}
 		});
 		lblRespaldo.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
