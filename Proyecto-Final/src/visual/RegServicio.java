@@ -72,7 +72,7 @@ public class RegServicio extends JDialog {
 	public RegServicio() {
 		setResizable(false);
 		setTitle("Orange - Registrar Servicio");
-		setBounds(100, 100, 540, 540);
+		setBounds(100, 100, 540, 525);
 		setLocationRelativeTo(null);
 		getContentPane().setLayout(new BorderLayout());
 
@@ -232,6 +232,9 @@ public class RegServicio extends JDialog {
 		listServicios.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		JScrollPane scrollPane = new JScrollPane(listServicios);
 		panelLista.add(scrollPane, BorderLayout.CENTER);
+		
+		JButton btnNewButton = new JButton("Detallar Servicio");
+		panelLista.add(btnNewButton, BorderLayout.SOUTH);
 
 		JPanel buttonPane = new JPanel();
 		buttonPane.setBackground(new Color(235, 237, 240));

@@ -420,13 +420,11 @@ public class RegUser extends JDialog {
 							nuevo = new Administrador(codigo, cedula, nombre, apellido, telefono, direccion, correo, usuario, pass, sexo, salarioBase, LocalDate.now(), departamento);
 						}
 
-						if(!Orange.getInstancia().getEmpleados().contains(nuevo)) 
-						{
-							Orange.getInstancia().regEmpleado(nuevo);
-							JOptionPane.showMessageDialog(null, "empleado registrado correctamente", "INFORMACION", JOptionPane.INFORMATION_MESSAGE);
-							cargarListaEmpleados();
-							limpiarCampos();
-						}
+
+						Orange.getInstancia().regEmpleado(nuevo);
+						JOptionPane.showMessageDialog(null, "empleado registrado correctamente", "INFORMACION", JOptionPane.INFORMATION_MESSAGE);
+						cargarListaEmpleados();
+						limpiarCampos();
 					}
 					else 
 					{

@@ -79,7 +79,7 @@ public class RegCliente extends JDialog {
 	public RegCliente() {
 		setResizable(false);
 		setTitle("Orange - Registro de Clientes");
-		setBounds(100, 100, 609, 675);
+		setBounds(100, 100, 609, 685);
 		setLocationRelativeTo(null);
 		getContentPane().setLayout(new BorderLayout());
 
@@ -283,7 +283,7 @@ public class RegCliente extends JDialog {
 					btnEliminar.setVisible(true);
 					modificarDatos(cl);
 				}
-				
+
 			}
 		});
 		btnDetallar.setEnabled(false);
@@ -344,11 +344,23 @@ public class RegCliente extends JDialog {
 						limpiarCampos();
 					}
 				}
+				else if (cl != null && usuario.equalsIgnoreCase(cl.getUserName())) 
+				{
+				    if (!Validador.passCorrect(pass)) 
+				    {
+				        JOptionPane.showMessageDialog(null, "La contraseña debe tener entre 8 a 12 caracteres, sin espacios, con una mayuscula, minuscula y un numero", "ERROR", JOptionPane.ERROR_MESSAGE);
+				    } 
+				    else if (!pass.equals(passC)) 
+				    {
+				        JOptionPane.showMessageDialog(null, "Las contraseñas no coinciden", "ERROR", JOptionPane.ERROR_MESSAGE);
+				    }
+				}
 
 			}
 		});
 
 		btnEliminar = new JButton("Eliminar");
+		btnEliminar.setVisible(false);
 		btnEliminar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if(cl != null) 
