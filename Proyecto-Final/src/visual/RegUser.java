@@ -2,6 +2,7 @@ package visual;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
@@ -311,6 +312,7 @@ public class RegUser extends JDialog {
 		panelDatos.add(ftxtSalario);
 
 		cbxDepartamento = new JComboBox<String>();
+		cbxDepartamento.setBackground(Color.WHITE);
 		cbxDepartamento.setFont(new Font("SansSerif", Font.BOLD, 13));
 		cbxDepartamento.setModel(new DefaultComboBoxModel<String>(new String[] {"Gerencia General", "Tecnolog\u00EDa y Sistemas (TI)", "Administraci\u00F3n y Finanzas", "Recursos Humanos", "Planificaci\u00F3n y Control"}));
 		cbxDepartamento.setEnabled(false);
@@ -347,6 +349,11 @@ public class RegUser extends JDialog {
 		panelLista.add(scrollPane, BorderLayout.CENTER);
 
 		btnModificar = new JButton("Detallar Empleado");
+		btnModificar.setBackground(oscuroBarra);
+		btnModificar.setForeground(Color.WHITE);
+		btnModificar.setFont(new Font("SansSerif", Font.BOLD, 12));
+		btnModificar.setFocusPainted(false);
+		btnModificar.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		btnModificar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				e = listEmpleados.getSelectedValue();
@@ -391,6 +398,7 @@ public class RegUser extends JDialog {
 		btnCrear.setForeground(Color.WHITE);
 		btnCrear.setFont(new Font("SansSerif", Font.BOLD, 13));
 		btnCrear.setFocusPainted(false);
+		btnCrear.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		btnCrear.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				String usuario = txtUser.getText().trim();
@@ -458,6 +466,11 @@ public class RegUser extends JDialog {
 		});
 
 		btnEliminar = new JButton("Eliminar");
+		btnEliminar.setBackground(new Color(180, 35, 35));
+		btnEliminar.setForeground(Color.WHITE);
+		btnEliminar.setFont(new Font("SansSerif", Font.BOLD, 13));
+		btnEliminar.setFocusPainted(false);
+		btnEliminar.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		btnEliminar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent en) {
 				if(e != null) 
@@ -468,7 +481,7 @@ public class RegUser extends JDialog {
 						return;
 					}
 
-					int resp = JOptionPane.showConfirmDialog(null, "¿Seguro que desea eliminar a " + e.getNombre() + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
+					int resp = JOptionPane.showConfirmDialog(null, "Â¿Seguro que desea eliminar a " + e.getNombre() + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
 					if (resp == JOptionPane.YES_OPTION) 
 					{
 						Orange.getInstancia().getEmpleados().remove(e);
@@ -492,6 +505,7 @@ public class RegUser extends JDialog {
 		btnCancel.setForeground(Color.WHITE);
 		btnCancel.setFont(new Font("SansSerif", Font.BOLD, 13));
 		btnCancel.setFocusPainted(false);
+		btnCancel.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		btnCancel.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				if(e != null) 
@@ -621,6 +635,7 @@ public class RegUser extends JDialog {
 		txtCedula.setEnabled(true);
 		rdbtnAdmin.setEnabled(true);
 		rdbtnComercial.setEnabled(true);
+		rdbtnMasculino.setSelected(true);
 		btnCrear.setText("Crear");
 		btnCancel.setText("Salir");
 		btnEliminar.setVisible(false);

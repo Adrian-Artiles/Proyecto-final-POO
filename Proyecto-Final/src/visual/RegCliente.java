@@ -273,6 +273,11 @@ public class RegCliente extends JDialog {
 		panelLista.add(scrollPane, BorderLayout.CENTER);
 
 		btnDetallar = new JButton("Detallar Cliente");
+		btnDetallar.setBackground(oscuroBarra);
+		btnDetallar.setForeground(Color.WHITE);
+		btnDetallar.setFont(new Font("SansSerif", Font.BOLD, 12));
+		btnDetallar.setFocusPainted(false);
+		btnDetallar.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		btnDetallar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if(listClientes.getSelectedValue() != null) 
@@ -348,11 +353,11 @@ public class RegCliente extends JDialog {
 				{
 				    if (!Validador.passCorrect(pass)) 
 				    {
-				        JOptionPane.showMessageDialog(null, "La contraseña debe tener entre 8 a 12 caracteres, sin espacios, con una mayuscula, minuscula y un numero", "ERROR", JOptionPane.ERROR_MESSAGE);
+				        JOptionPane.showMessageDialog(null, "La contraseÃ±a debe tener entre 8 a 12 caracteres, sin espacios, con una mayuscula, minuscula y un numero", "ERROR", JOptionPane.ERROR_MESSAGE);
 				    } 
 				    else if (!pass.equals(passC)) 
 				    {
-				        JOptionPane.showMessageDialog(null, "Las contraseñas no coinciden", "ERROR", JOptionPane.ERROR_MESSAGE);
+				        JOptionPane.showMessageDialog(null, "Las contraseÃ±as no coinciden", "ERROR", JOptionPane.ERROR_MESSAGE);
 				    }
 				}
 
@@ -360,6 +365,11 @@ public class RegCliente extends JDialog {
 		});
 
 		btnEliminar = new JButton("Eliminar");
+		btnEliminar.setBackground(new Color(180, 35, 35));
+		btnEliminar.setForeground(Color.WHITE);
+		btnEliminar.setFont(new Font("SansSerif", Font.BOLD, 13));
+		btnEliminar.setFocusPainted(false);
+		btnEliminar.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		btnEliminar.setVisible(false);
 		btnEliminar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -371,7 +381,7 @@ public class RegCliente extends JDialog {
 						return;
 					}
 
-					int resp = JOptionPane.showConfirmDialog(null, "¿Seguro que desea eliminar a " + cl.getNombre() + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
+					int resp = JOptionPane.showConfirmDialog(null, "Â¿Seguro que desea eliminar a " + cl.getNombre() + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
 					if (resp == JOptionPane.YES_OPTION) 
 					{
 						Orange.getInstancia().getClientes().remove(cl);
@@ -465,6 +475,7 @@ public class RegCliente extends JDialog {
 	private void limpiarCampos() {
 		cl = null;
 		txtCedula.setEnabled(true);
+		rdbtnMasculino.setSelected(true);
 		btnRegistrar.setText("Registrar");
 		btnCancelar.setText("Salir");
 		btnEliminar.setVisible(false);
