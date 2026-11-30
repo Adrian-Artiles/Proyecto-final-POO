@@ -230,6 +230,13 @@ public class Principal extends JFrame {
 
 		JMenuItem mntmGraficas = new JMenuItem("graficas y estadisticas");
 		mntmGraficas.setFont(new Font("SansSerif", Font.PLAIN, 12));
+		mntmGraficas.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				Reportes rep = new Reportes();
+				rep.setModal(true);
+				rep.setVisible(true);
+			}
+		});
 		mnReportes.add(mntmGraficas);
 
 		contentPane = new JPanel();
