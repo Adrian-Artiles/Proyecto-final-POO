@@ -54,6 +54,7 @@ public class RegServicio extends JDialog {
 	private JRadioButton rdbtnHD;
 	private DefaultListModel<String> modeloLista;
 	private JList<String> listServicios;
+	//private Servicio serv = null;
 
 	private final Color naranjaOrange = new Color(255, 102, 0);
 	private final Color fondoClaro = new Color(245, 246, 248);
@@ -315,7 +316,8 @@ public class RegServicio extends JDialog {
 
 	private void cargarListaServicios() {
 		modeloLista.clear();
-		for (Servicio s : Orange.getInstancia().getServicios()) {
+		for (Servicio s : Orange.getInstancia().getServicios()) 
+		{
 			String tipo = "Servicio";
 			if (s instanceof Telefono) {
 				tipo = "Telefono";

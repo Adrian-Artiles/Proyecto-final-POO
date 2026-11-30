@@ -2,10 +2,21 @@ package logico;
 
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
 public class Contrato implements Serializable
 {
+	@Override
+	public String toString()
+	{
+		DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+		return "[Contrato " + codigo + "] Plan: " + plan.getNombre() 
+	               + " | Inicio: " + fechaIng.format(formato)
+	               + " | Fin: " + fechaFin.format(formato) 
+	               + (verificarContrato() ? " | Estado: Activo | Facturas Vencidas: " + facturasVencidas() : " | Estado: Inactivo");
+	}
+
 	/**
 	 * 
 	 */
@@ -18,6 +29,7 @@ public class Contrato implements Serializable
 	private boolean activo;
 	private Plan plan;
 	private ArrayList<Factura> facturas;
+	
 
 	public Contrato(String codigo, Cliente cliente, LocalDate fechaIng, LocalDate fechaFin, float precioMensual,
 			Plan plan, ArrayList<Factura> pagos)

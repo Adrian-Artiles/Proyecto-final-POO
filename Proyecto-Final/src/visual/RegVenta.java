@@ -283,6 +283,9 @@ public class RegVenta extends JDialog {
 				limpiarCampos();
 			}
 		});
+		
+		JButton btnNewButton = new JButton("New button");
+		buttonPane.add(btnNewButton);
 		btnGen.setActionCommand("OK");
 		buttonPane.add(btnGen);
 		getRootPane().setDefaultButton(btnGen);

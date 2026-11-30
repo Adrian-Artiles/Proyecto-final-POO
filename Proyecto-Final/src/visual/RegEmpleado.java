@@ -41,7 +41,7 @@ import javax.swing.DefaultComboBoxModel;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-public class RegUser extends JDialog {
+public class RegEmpleado extends JDialog {
 
 	private static final long serialVersionUID = 3091369970725956372L;
 	private final JPanel contentPanel = new JPanel();
@@ -73,14 +73,14 @@ public class RegUser extends JDialog {
 	private JFormattedTextField ftxtSalario;
 	private JComboBox<String> cbxDepartamento;
 	private JFormattedTextField ftxtComision;
-	private JButton btnModificar;
+	private JButton btnDetallar;
 	private JButton btnEliminar;
 	private JButton btnCrear;
 	private JButton btnCancel;
 
 	public static void main(String[] args) {
 		try {
-			RegUser dialog = new RegUser();
+			RegEmpleado dialog = new RegEmpleado();
 			dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
 			dialog.setVisible(true);
 		} catch (Exception e) {
@@ -88,7 +88,7 @@ public class RegUser extends JDialog {
 		}
 	}
 
-	public RegUser() {
+	public RegEmpleado() {
 		setResizable(false);
 		setTitle(e != null ? "modificar usuario" : "registrar usuario");
 		setBounds(100, 100, 640, 795);
@@ -120,6 +120,13 @@ public class RegUser extends JDialog {
 		lblHeaderSub.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		lblHeaderSub.setHorizontalAlignment(SwingConstants.RIGHT);
 		panelHeader.add(lblHeaderSub, BorderLayout.EAST);
+		contentPanel.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent arg0) {
+				listEmpleados.clearSelection();
+				btnDetallar.setEnabled(false);
+			}
+		});
 
 		contentPanel.setBackground(fondoClaro);
 		contentPanel.setBorder(new EmptyBorder(10, 14, 6, 14));
@@ -341,20 +348,20 @@ public class RegUser extends JDialog {
 			public void mouseClicked(MouseEvent arg0) {
 				int index = -1;
 				index = listEmpleados.getSelectedIndex();
-				btnModificar.setEnabled(index > -1);
+				btnDetallar.setEnabled(index > -1);
 			}
 		});
 		listEmpleados.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		JScrollPane scrollPane = new JScrollPane(listEmpleados);
 		panelLista.add(scrollPane, BorderLayout.CENTER);
 
-		btnModificar = new JButton("Detallar Empleado");
-		btnModificar.setBackground(oscuroBarra);
-		btnModificar.setForeground(Color.WHITE);
-		btnModificar.setFont(new Font("SansSerif", Font.BOLD, 12));
-		btnModificar.setFocusPainted(false);
-		btnModificar.setCursor(new Cursor(Cursor.HAND_CURSOR));
-		btnModificar.addActionListener(new ActionListener() {
+		btnDetallar = new JButton("Detallar Empleado");
+		btnDetallar.setBackground(oscuroBarra);
+		btnDetallar.setForeground(Color.WHITE);
+		btnDetallar.setFont(new Font("SansSerif", Font.BOLD, 12));
+		btnDetallar.setFocusPainted(false);
+		btnDetallar.setCursor(new Cursor(Cursor.HAND_CURSOR));
+		btnDetallar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				e = listEmpleados.getSelectedValue();
 				if(!e.getCodigo().equals("A-0")) 
@@ -373,8 +380,8 @@ public class RegUser extends JDialog {
 
 			}
 		});
-		btnModificar.setEnabled(false);
-		panelLista.add(btnModificar, BorderLayout.SOUTH);
+		btnDetallar.setEnabled(false);
+		panelLista.add(btnDetallar, BorderLayout.SOUTH);
 
 		rdbtnComercial.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
@@ -639,7 +646,7 @@ public class RegUser extends JDialog {
 		btnCrear.setText("Crear");
 		btnCancel.setText("Salir");
 		btnEliminar.setVisible(false);
-		btnModificar.setEnabled(false);
+		btnDetallar.setEnabled(false);
 		listEmpleados.clearSelection();
 
 		txtUser.setText("");

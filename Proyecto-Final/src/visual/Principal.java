@@ -88,7 +88,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmRegPersonal = new JMenuItem("registrar personal");
 		mntmRegPersonal.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				RegUser ru = new RegUser();
+				RegEmpleado ru = new RegEmpleado();
 				ru.setModal(true);
 
 				ru.setVisible(true);
@@ -100,7 +100,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmListPersonal = new JMenuItem("listado de personal");
 		mntmListPersonal.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				RegUser ru = new RegUser();
+				RegEmpleado ru = new RegEmpleado();
 				ru.setModal(true);
 				ru.setVisible(true);
 			}

@@ -22,16 +22,24 @@ import javax.swing.JLabel;
 import javax.swing.border.TitledBorder;
 import javax.swing.UIManager;
 import java.awt.Color;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public class ListContratos extends JDialog
 {
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = -8129471029400927621L;
 	private final JPanel contentPanel = new JPanel();
 	private Cliente cl = null;
-	private DefaultListModel<String> modeloLista;
-	private JList<String> listContratos;
+	private Empleado emp = null;
+	private DefaultListModel<Contrato> modeloLista;
+	private JList<Contrato> listContratos;
 	private JLabel lblCliente;
 	private JLabel lblContratos;
+	private JButton btnExtend;
 
 	/**
 	 * Launch the application.
@@ -40,7 +48,7 @@ public class ListContratos extends JDialog
 	{
 		try
 		{
-			ListContratos dialog = new ListContratos(null);
+			ListContratos dialog = new ListContratos(null, null);
 			dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
 			dialog.setVisible(true);
 		} catch (Exception e)
@@ -52,12 +60,14 @@ public class ListContratos extends JDialog
 	/**
 	 * Create the dialog.
 	 */
-	public ListContratos(Cliente aux)
+	public ListContratos(Cliente aux, Empleado eux)
 	{
 		setResizable(false);
 		cl = aux;
+		emp = eux;
 		setTitle("Mis Contratos");
 		setBounds(100, 100, 750, 469);
+		setLocationRelativeTo(null);
 		getContentPane().setLayout(new BorderLayout());
 		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
@@ -73,7 +83,18 @@ public class ListContratos extends JDialog
 				panel.add(scrollPane, BorderLayout.CENTER);
 			}
 			{
-				listContratos = new JList<String>(modeloLista);
+				listContratos = new JList<Contrato>(modeloLista);
+				listContratos.addMouseListener(new MouseAdapter() {
+					@Override
+					public void mouseClicked(MouseEvent e) {
+						if(emp != null) 
+						{
+							int index = -1;
+							index = listContratos.getSelectedIndex();
+							btnExtend.setEnabled(index > -1);
+						}
+					}
+				});
 				panel.add(listContratos, BorderLayout.NORTH);
 			}
 		}
@@ -105,10 +126,21 @@ public class ListContratos extends JDialog
 			buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
 			getContentPane().add(buttonPane, BorderLayout.SOUTH);
 			{
-				JButton okButton = new JButton("OK");
-				okButton.setActionCommand("OK");
-				buttonPane.add(okButton);
-				getRootPane().setDefaultButton(okButton);
+				btnExtend = new JButton("Extender Contrato");
+				btnExtend.addActionListener(new ActionListener() {
+					public void actionPerformed(ActionEvent arg0) {
+						ExtContrato ec = new ExtContrato(listContratos.getSelectedValue());
+						ec.setModal(true);
+						ec.setVisible(true);
+						cargarListaContratos();
+					}
+				});
+				if(emp == null)
+					btnExtend.setVisible(false);
+				btnExtend.setEnabled(false);
+				btnExtend.setActionCommand("OK");
+				buttonPane.add(btnExtend);
+				getRootPane().setDefaultButton(btnExtend);
 			}
 			{
 				JButton btnCancelar = new JButton("Salir");
@@ -127,14 +159,10 @@ public class ListContratos extends JDialog
 	public void cargarListaContratos() 
 	{
 		modeloLista.clear();
-		DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 		
 		for(Contrato ct: cl.getContratos()) 
 		{
-			modeloLista.addElement("[Contrato " + ct.getCodigo() + "] Plan: " + ct.getPlan().getNombre() 
-					               + " | Inicio: " + ct.getFechaIng().format(formato)
-					               + " | Fin: " + ct.getFechaFin().format(formato) 
-					               + (ct.verificarContrato() ? " | Estado: Activo | Facturas Vencidas: " + ct.facturasVencidas() : " | Estado: Inactivo"));
+			modeloLista.addElement(ct);
 		}
 	}
 

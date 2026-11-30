@@ -100,6 +100,13 @@ public class RegCliente extends JDialog {
 		lblSub.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		lblSub.setHorizontalAlignment(SwingConstants.RIGHT);
 		panelHeader.add(lblSub, BorderLayout.EAST);
+		contentPanel.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				listClientes.clearSelection();
+				btnDetallar.setEnabled(false);
+			}
+		});
 
 		contentPanel.setBackground(fondoClaro);
 		contentPanel.setBorder(new EmptyBorder(10, 14, 6, 14));

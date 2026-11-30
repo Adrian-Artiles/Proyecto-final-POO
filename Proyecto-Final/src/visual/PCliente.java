@@ -121,7 +121,7 @@ public class PCliente extends JFrame
 			public void actionPerformed(ActionEvent e) {
 				if(cl != null && !cl.getContratos().isEmpty()) 
 				{
-					ListContratos lc = new ListContratos(cl);
+					ListContratos lc = new ListContratos(cl, null);
 					lc.setModal(true);
 					lc.setVisible(true);
 				}
