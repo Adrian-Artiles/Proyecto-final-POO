@@ -66,7 +66,7 @@ public class ExtContrato extends JDialog {
 		ct = aux;
 		setResizable(false);
 		setTitle("Orange - Extender Contrato");
-		setBounds(100, 100, 590, 420);
+		setBounds(100, 100, 590, 445);
 		setLocationRelativeTo(null);
 		getContentPane().setLayout(new BorderLayout());
 
@@ -272,6 +272,7 @@ public class ExtContrato extends JDialog {
 		if (ct == null) {
 			return;
 		}
+		
 		lblContrato.setText(ct.getCodigo());
 		if (ct.getPlan() != null) {
 			lblPlan.setText(ct.getPlan().toString());

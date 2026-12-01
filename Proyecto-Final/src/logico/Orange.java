@@ -1,6 +1,7 @@
 package logico;
 
 import java.io.FileOutputStream;
+
 import java.io.IOException;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
@@ -319,6 +320,32 @@ public class Orange implements Serializable
 		generarCodFact++;
 		
 		guardarArchivo();
+	}
+
+	public Cliente buscarClienteByCedula(String ced)
+	{
+		for(Cliente c: clientes) 
+		{
+			if(c.getCedula().equalsIgnoreCase(ced)) 
+			{
+				return c;
+			}
+		}
+		
+		return null;
+	}
+
+	public Plan buscarPlanByCodigo(String cod)
+	{
+		for(Plan p: planes) 
+		{
+			if(p.getCodigo().equalsIgnoreCase(cod)) 
+			{
+				return p;
+			}
+		}
+		
+		return null;
 	}
 
 }
