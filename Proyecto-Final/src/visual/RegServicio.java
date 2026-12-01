@@ -254,6 +254,12 @@ public class RegServicio extends JDialog {
 		panelLista.add(scrollPane, BorderLayout.CENTER);
 
 		btnDetallar = new JButton("Detallar Servicio");
+		btnDetallar.setBackground(oscuroBarra);
+		btnDetallar.setForeground(Color.WHITE);
+		btnDetallar.setFont(new Font("SansSerif", Font.BOLD, 12));
+		btnDetallar.setFocusPainted(false);
+		btnDetallar.setCursor(new Cursor(Cursor.HAND_CURSOR));
+		btnDetallar.setEnabled(false);
 		btnDetallar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				serv = Orange.getInstancia().getServicios().get(listServicios.getSelectedIndex());
@@ -340,12 +346,49 @@ public class RegServicio extends JDialog {
 		});
 
 		btnEliminar = new JButton("Eliminar");
+		btnEliminar.setBackground(new Color(180, 35, 35));
+		btnEliminar.setForeground(Color.WHITE);
+		btnEliminar.setFont(new Font("SansSerif", Font.BOLD, 13));
+		btnEliminar.setFocusPainted(false);
+		btnEliminar.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		btnEliminar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				//if(serv.ge)
+				if (serv != null) {
+					boolean enUso = false;
+					for (logico.Plan p : Orange.getInstancia().getPlanes()) {
+						if (p.getServicios() != null) {
+							for (Servicio s : p.getServicios()) {
+								if (s.getCodigo().equals(serv.getCodigo())) {
+									enUso = true;
+									break;
+								}
+							}
+						}
+						if (enUso) {
+							break;
+						}
+					}
+
+					if (enUso) {
+						JOptionPane.showMessageDialog(null, "no se puede eliminar un servicio asignado a un plan", "ERROR", JOptionPane.ERROR_MESSAGE);
+						return;
+					}
+
+					int resp = JOptionPane.showConfirmDialog(null, "¿Seguro que desea eliminar el servicio " + serv.getCodigo() + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
+					if (resp == JOptionPane.YES_OPTION) {
+						Orange.getInstancia().getServicios().remove(serv);
+						Orange.getInstancia().guardarArchivo();
+						JOptionPane.showMessageDialog(null, "servicio eliminado correctamente", "INFORMACION", JOptionPane.INFORMATION_MESSAGE);
+						cargarListaServicios();
+						limpiarCampos();
+					}
+				}
 			}
 		});
 		btnEliminar.setVisible(false);
+		buttonPane.add(btnEliminar);
+		
+		
 		buttonPane.add(btnEliminar);
 		btnCrear.setActionCommand("OK");
 		buttonPane.add(btnCrear);
