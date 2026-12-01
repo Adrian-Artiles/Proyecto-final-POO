@@ -346,8 +346,7 @@ public class RegEmpleado extends JDialog {
 		listEmpleados.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent arg0) {
-				int index = -1;
-				index = listEmpleados.getSelectedIndex();
+				int index = listEmpleados.getSelectedIndex();
 				btnDetallar.setEnabled(index > -1);
 			}
 		});

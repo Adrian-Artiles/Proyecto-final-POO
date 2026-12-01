@@ -270,8 +270,7 @@ public class RegCliente extends JDialog {
 		listClientes.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent arg0) {
-				int index = -1;
-				index = listClientes.getSelectedIndex();
+				int index = listClientes.getSelectedIndex();
 				btnDetallar.setEnabled(index > -1);
 			}
 		});

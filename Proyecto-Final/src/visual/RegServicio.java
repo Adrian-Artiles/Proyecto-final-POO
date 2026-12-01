@@ -36,6 +36,8 @@ import logico.Orange;
 import logico.Servicio;
 import logico.Telefono;
 import logico.Validador;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public class RegServicio extends JDialog {
 
@@ -54,11 +56,14 @@ public class RegServicio extends JDialog {
 	private JRadioButton rdbtnHD;
 	private DefaultListModel<String> modeloLista;
 	private JList<String> listServicios;
-	//private Servicio serv = null;
-
+    private Servicio serv = null;
 	private final Color naranjaOrange = new Color(255, 102, 0);
 	private final Color fondoClaro = new Color(245, 246, 248);
 	private final Color oscuroBarra = new Color(25, 25, 25);
+	private JButton btnDetallar;
+	private JButton btnEliminar;
+	private JButton btnCrear;
+	private JButton btnCancelar;
 
 	public static void main(String[] args) {
 		try {
@@ -73,7 +78,7 @@ public class RegServicio extends JDialog {
 	public RegServicio() {
 		setResizable(false);
 		setTitle("Orange - Registrar Servicio");
-		setBounds(100, 100, 540, 525);
+		setBounds(100, 100, 540, 505);
 		setLocationRelativeTo(null);
 		getContentPane().setLayout(new BorderLayout());
 
@@ -94,6 +99,13 @@ public class RegServicio extends JDialog {
 		lblSub.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		lblSub.setHorizontalAlignment(SwingConstants.RIGHT);
 		panelHeader.add(lblSub, BorderLayout.EAST);
+		contentPanel.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				listServicios.clearSelection();
+				btnDetallar.setEnabled(false);
+			}
+		});
 
 		contentPanel.setBackground(fondoClaro);
 		contentPanel.setBorder(new EmptyBorder(10, 14, 6, 14));
@@ -111,7 +123,7 @@ public class RegServicio extends JDialog {
 		panelTipo.setBorder(BorderFactory.createCompoundBorder(
 				BorderFactory.createMatteBorder(0, 4, 0, 0, naranjaOrange),
 				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "tipo de servicio", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
-		));
+				));
 		panelSuperior.add(panelTipo, BorderLayout.NORTH);
 
 		rdbtnTel = new JRadioButton("Telefono");
@@ -120,7 +132,7 @@ public class RegServicio extends JDialog {
 		rdbtnTel.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				actualizarDatos();
-				
+
 			}
 		});
 		rdbtnTel.setSelected(true);
@@ -154,7 +166,7 @@ public class RegServicio extends JDialog {
 		panelDatos.setBorder(BorderFactory.createCompoundBorder(
 				BorderFactory.createMatteBorder(0, 4, 0, 0, oscuroBarra),
 				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "datos del servicio", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
-		));
+				));
 		panelSuperior.add(panelDatos, BorderLayout.CENTER);
 		panelDatos.setLayout(null);
 
@@ -224,25 +236,45 @@ public class RegServicio extends JDialog {
 		panelLista.setBorder(BorderFactory.createCompoundBorder(
 				BorderFactory.createMatteBorder(0, 4, 0, 0, naranjaOrange),
 				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "servicios registrados", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
-		));
+				));
 		panelLista.setLayout(new BorderLayout());
 		contentPanel.add(panelLista, BorderLayout.CENTER);
 
 		modeloLista = new DefaultListModel<>();
 		listServicios = new JList<>(modeloLista);
+		listServicios.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				int index = listServicios.getSelectedIndex();
+				btnDetallar.setEnabled(index > -1); ;
+			}
+		});
 		listServicios.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		JScrollPane scrollPane = new JScrollPane(listServicios);
 		panelLista.add(scrollPane, BorderLayout.CENTER);
-		
-		JButton btnNewButton = new JButton("Detallar Servicio");
-		panelLista.add(btnNewButton, BorderLayout.SOUTH);
+
+		btnDetallar = new JButton("Detallar Servicio");
+		btnDetallar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				serv = Orange.getInstancia().getServicios().get(listServicios.getSelectedIndex());
+				if(serv != null) 
+				{
+					btnCancelar.setText("Cancelar");
+					btnCrear.setText("Guardar Cambios");
+					btnEliminar.setVisible(true);
+					modificarDatos(serv);
+				}
+				
+			}
+		});
+		panelLista.add(btnDetallar, BorderLayout.SOUTH);
 
 		JPanel buttonPane = new JPanel();
 		buttonPane.setBackground(new Color(235, 237, 240));
 		buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT, 10, 8));
 		getContentPane().add(buttonPane, BorderLayout.SOUTH);
 
-		JButton btnCrear = new JButton("crear");
+		btnCrear = new JButton("crear");
 		btnCrear.setBackground(naranjaOrange);
 		btnCrear.setForeground(Color.WHITE);
 		btnCrear.setFont(new Font("SansSerif", Font.BOLD, 13));
@@ -264,27 +296,62 @@ public class RegServicio extends JDialog {
 				int val1 = Integer.parseInt(spinner1.getValue().toString());
 				int val2 = Integer.parseInt(spinner2.getValue().toString());
 
-				Servicio s = null;
-				if (rdbtnTel.isSelected()) {
-					s = new Telefono(txtCod.getText(), precio, val1, val2);
-				} else if (rdbtnHogar.isSelected()) {
-					s = new InternetHogar(txtCod.getText(), precio, val1, val2);
-				} else {
-					s = new Cable(txtCod.getText(), precio, val1, rdbtnHD.isSelected());
-				}
+				if(serv == null) 
+				{
+					Servicio s = null;
+					if (rdbtnTel.isSelected()) {
+						s = new Telefono(txtCod.getText(), precio, val1, val2);
+					} else if (rdbtnHogar.isSelected()) {
+						s = new InternetHogar(txtCod.getText(), precio, val1, val2);
+					} else {
+						s = new Cable(txtCod.getText(), precio, val1, rdbtnHD.isSelected());
+					}
 
-				Orange.getInstancia().regServicio(s);
-				JOptionPane.showMessageDialog(null, "servicio registrado correctamente", "INFORMACION", JOptionPane.INFORMATION_MESSAGE);
-				actualizarCodigo();
+					Orange.getInstancia().regServicio(s);
+					JOptionPane.showMessageDialog(null, "servicio registrado correctamente", "INFORMACION", JOptionPane.INFORMATION_MESSAGE);
+					actualizarCodigo();
+				}
+				else 
+				{
+					serv.setPrecio(precio);
+					if (serv instanceof Telefono) 
+					{
+						((Telefono) serv).setMinutosLlamada(val1); 
+						((Telefono) serv).setDatos(val2);
+					} 
+					else if (serv instanceof InternetHogar) 
+					{
+						((InternetHogar) serv).setVelocidadSubida(val1);
+						((InternetHogar) serv).setVelocidadBajada(val2);
+					} 
+					else  
+					{
+						((Cable) serv).setCantCanales(val1);
+						((Cable) serv).setHd(rdbtnHD.isSelected());
+					}
+
+					Orange.getInstancia().guardarArchivo();
+					JOptionPane.showMessageDialog(null, "servicio modificado correctamente", "INFORMACION", JOptionPane.INFORMATION_MESSAGE);
+				}
+				
 				cargarListaServicios();
 				limpiarCampos();
 			}
 		});
+
+		btnEliminar = new JButton("Eliminar");
+		btnEliminar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				//if(serv.ge)
+			}
+		});
+		btnEliminar.setVisible(false);
+		buttonPane.add(btnEliminar);
 		btnCrear.setActionCommand("OK");
 		buttonPane.add(btnCrear);
 		getRootPane().setDefaultButton(btnCrear);
 
-		JButton btnCancelar = new JButton("cancelar");
+		btnCancelar = new JButton("Salir");
 		btnCancelar.setBackground(oscuroBarra);
 		btnCancelar.setForeground(Color.WHITE);
 		btnCancelar.setFont(new Font("SansSerif", Font.BOLD, 13));
@@ -292,7 +359,14 @@ public class RegServicio extends JDialog {
 		btnCancelar.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		btnCancelar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				dispose();
+				if(serv != null) 
+				{
+					limpiarCampos();
+				}
+				else 
+				{
+					dispose();
+				}
 			}
 		});
 		btnCancelar.setActionCommand("Cancel");
@@ -303,11 +377,55 @@ public class RegServicio extends JDialog {
 		cargarListaServicios();
 	}
 
+	protected void modificarDatos(Servicio serv2)
+	{
+		rdbtnTel.setEnabled(false);
+		rdbtnHogar.setEnabled(false);
+		rdbtnCable.setEnabled(false);
+
+		txtCod.setText(serv2.getCodigo());
+		ftxtPrecio.setValue(serv2.getPrecio());
+
+		if (serv2 instanceof Telefono) 
+		{
+			rdbtnTel.setSelected(true);
+			actualizarDatos();
+			spinner1.setValue(((Telefono) serv2).getMinutosLlamada());
+			spinner2.setValue(((Telefono) serv2).getDatos());
+		} 
+		else if (serv2 instanceof InternetHogar) 
+		{
+			rdbtnHogar.setSelected(true);
+			actualizarDatos();
+			spinner1.setValue(((InternetHogar) serv2).getVelocidadSubida());
+			spinner2.setValue(((InternetHogar) serv2).getVelocidadBajada());
+		} 
+		else
+		{
+			rdbtnCable.setSelected(true);
+			actualizarDatos();
+			spinner1.setValue(((Cable) serv2).getCantCanales());
+			rdbtnHD.setSelected(((Cable) serv2).isHd());
+		}
+		
+	}
+
 	private void actualizarCodigo() {
 		txtCod.setText("S-" + (Orange.generarCodServ < 10 ? "00" : Orange.generarCodServ < 100 ? "0" : "") + Orange.generarCodServ);
 	}
 
-	private void limpiarCampos() {
+	private void limpiarCampos() 
+	{
+		serv = null;
+		rdbtnTel.setEnabled(true);
+		rdbtnHogar.setEnabled(true);
+		rdbtnCable.setEnabled(true);
+		btnCrear.setText("crear");
+		btnCancelar.setText("Salir");
+		btnEliminar.setVisible(false);
+		btnDetallar.setEnabled(false);
+		listServicios.clearSelection();
+		
 		ftxtPrecio.setValue(0.0f);
 		spinner1.setValue(0);
 		spinner2.setValue(0);
