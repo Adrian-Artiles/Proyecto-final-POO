@@ -2,16 +2,26 @@ package visual;
 
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
+import java.time.format.DateTimeFormatter;
 
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
+import logico.Cable;
 import logico.Contrato;
+import logico.InternetHogar;
+import logico.Servicio;
+import logico.Telefono;
+
 import javax.swing.JLabel;
 import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+import javax.swing.event.ChangeListener;
+import javax.swing.event.ChangeEvent;
 
 public class ExtContrato extends JDialog
 {
@@ -22,6 +32,16 @@ public class ExtContrato extends JDialog
 	private static final long serialVersionUID = 1153336315188609157L;
 	private final JPanel contentPanel = new JPanel();
 	private Contrato ct = null;
+	private JLabel lblPlan;
+	private JLabel lblTel;
+	private JLabel lblHogar;
+	private JLabel lblCable;
+	private JLabel lblEstado;
+	private JLabel lblIng;
+	private JLabel lblFinal;
+	private JLabel lblNueva;
+	private DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+	private JSpinner spnCambio;
 
 	/**
 	 * Launch the application.
@@ -91,23 +111,23 @@ public class ExtContrato extends JDialog
 			lblNuevaFecha.setBounds(12, 228, 90, 30);
 			panel.add(lblNuevaFecha);
 			
-			JLabel lblPlan = new JLabel("-");
+			lblPlan = new JLabel("-");
 			lblPlan.setBounds(114, 13, 90, 30);
 			panel.add(lblPlan);
 			
-			JLabel lblTel = new JLabel("-");
+			lblTel = new JLabel("-");
 			lblTel.setBounds(148, 56, 90, 30);
 			panel.add(lblTel);
 			
-			JLabel lblHogar = new JLabel("-");
+			lblHogar = new JLabel("-");
 			lblHogar.setBounds(148, 99, 90, 30);
 			panel.add(lblHogar);
 			
-			JLabel lblCable = new JLabel("-");
+			lblCable = new JLabel("-");
 			lblCable.setBounds(148, 142, 90, 30);
 			panel.add(lblCable);
 			
-			JLabel lblIng = new JLabel("-");
+			lblIng = new JLabel("-");
 			lblIng.setBounds(148, 185, 90, 30);
 			panel.add(lblIng);
 			
@@ -119,38 +139,67 @@ public class ExtContrato extends JDialog
 			label_3.setBounds(295, 13, 90, 30);
 			panel.add(label_3);
 			
-			JLabel lblEstado = new JLabel("-");
+			lblEstado = new JLabel("-");
 			lblEstado.setBounds(397, 13, 90, 30);
 			panel.add(lblEstado);
 			
-			JLabel label = new JLabel("-");
-			label.setBounds(397, 185, 90, 30);
-			panel.add(label);
+			lblFinal = new JLabel("-");
+			lblFinal.setBounds(397, 185, 90, 30);
+			panel.add(lblFinal);
 			
-			JLabel label_1 = new JLabel("-");
-			label_1.setBounds(114, 228, 90, 30);
-			panel.add(label_1);
+			lblNueva = new JLabel("-");
+			lblNueva.setBounds(114, 228, 90, 30);
+			panel.add(lblNueva);
 			
-			JSpinner spinner = new JSpinner();
-			spinner.setModel(new SpinnerNumberModel(new Integer(1), new Integer(1), null, new Integer(1)));
-			spinner.setBounds(256, 232, 90, 22);
-			panel.add(spinner);
+			spnCambio = new JSpinner();
+			spnCambio.addChangeListener(new ChangeListener() {
+				public void stateChanged(ChangeEvent e) {
+					ct.getFechaFin().plusMonths(Integer.parseInt(spnCambio.getValue().toString())).format(formato);
+				}
+			});
+			spnCambio.setModel(new SpinnerNumberModel(new Integer(1), new Integer(1), null, new Integer(1)));
+			spnCambio.setBounds(256, 232, 90, 22);
+			panel.add(spnCambio);
 		}
 		{
 			JPanel buttonPane = new JPanel();
 			buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
 			getContentPane().add(buttonPane, BorderLayout.SOUTH);
 			{
-				JButton okButton = new JButton("OK");
-				okButton.setActionCommand("OK");
-				buttonPane.add(okButton);
-				getRootPane().setDefaultButton(okButton);
+				JButton btnExt = new JButton("OK");
+				btnExt.setActionCommand("OK");
+				buttonPane.add(btnExt);
+				getRootPane().setDefaultButton(btnExt);
 			}
 			{
 				JButton btnSalir = new JButton("Salir");
+				btnSalir.addActionListener(new ActionListener() {
+					public void actionPerformed(ActionEvent e) {
+						dispose();
+					}
+				});
 				btnSalir.setActionCommand("Cancel");
 				buttonPane.add(btnSalir);
 			}
 		}
+		llenarDatos();
+	}
+
+	private void llenarDatos()
+	{
+		lblPlan.setText(ct.getPlan().toString());
+		for(Servicio s: ct.getPlan().getServicios()) 
+		{
+			if(s instanceof Telefono)
+				lblTel.setText(s.toString());
+			else if(s instanceof InternetHogar)
+				lblHogar.setText(s.toString());
+			else if(s instanceof Cable)
+				lblCable.setText(s.toString());
+		}
+		lblEstado.setText(ct.verificarContrato() ? "ACTIVO" : "INACTIVO");
+		lblIng.setText(ct.getFechaIng().format(formato));
+		lblFinal.setText(ct.getFechaFin().format(formato));
+		lblNueva.setText(ct.getFechaFin().plusMonths(1).format(formato));;	
 	}
 }

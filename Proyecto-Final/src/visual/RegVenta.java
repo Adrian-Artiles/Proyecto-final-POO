@@ -57,6 +57,7 @@ public class RegVenta extends JDialog {
 	private final Color naranjaOrange = new Color(255, 102, 0);
 	private final Color fondoClaro = new Color(245, 246, 248);
 	private final Color oscuroBarra = new Color(25, 25, 25);
+	private JButton btnContrato;
 
 	public static void main(String[] args) {
 		try {
@@ -122,11 +123,13 @@ public class RegVenta extends JDialog {
 				if (cbxCliente.getSelectedIndex() > 0) {
 					cbxPlan.setEnabled(true);
 					llenarPlan((Cliente) (cbxCliente.getSelectedItem()));
+					btnContrato.setEnabled(true);
 				} else {
 					cbxPlan.setEnabled(false);
 					cbxPlan.removeAllItems();
 					cbxPlan.addItem("<<SELECCIONE>>");
 					resetearContrato();
+					btnContrato.setEnabled(false);
 				}
 			}
 		});
@@ -284,8 +287,16 @@ public class RegVenta extends JDialog {
 			}
 		});
 		
-		JButton btnNewButton = new JButton("New button");
-		buttonPane.add(btnNewButton);
+		btnContrato = new JButton("Listar Contratos");
+		btnContrato.setEnabled(false);
+		btnContrato.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				ListContratos lc = new ListContratos(((Cliente) cbxCliente.getSelectedItem()), emp);
+				lc.setModal(true);
+				lc.setVisible(true);
+			}
+		});
+		buttonPane.add(btnContrato);
 		btnGen.setActionCommand("OK");
 		buttonPane.add(btnGen);
 		getRootPane().setDefaultButton(btnGen);

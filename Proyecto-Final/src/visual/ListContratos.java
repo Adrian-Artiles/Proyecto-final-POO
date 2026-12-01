@@ -1,6 +1,7 @@
 package visual;
 
 import java.awt.BorderLayout;
+
 import java.awt.FlowLayout;
 
 import javax.swing.DefaultListModel;
@@ -14,7 +15,6 @@ import logico.Contrato;
 import logico.Empleado;
 
 import java.awt.event.ActionListener;
-import java.time.format.DateTimeFormatter;
 import java.awt.event.ActionEvent;
 import javax.swing.JScrollPane;
 import javax.swing.JList;
