@@ -6,27 +6,27 @@ import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
 import java.awt.GridLayout;
-import java.awt.RenderingHints;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
+import java.util.HashMap;
 import java.util.Map;
 
 import javax.swing.BorderFactory;
+import javax.swing.DefaultListModel;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JList;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.TitledBorder;
 
-import logico.Cliente;
+import logico.Comercial;
 import logico.Contrato;
+import logico.Empleado;
 import logico.Factura;
 import logico.Orange;
 import logico.Plan;
@@ -35,6 +35,7 @@ public class Reportes extends JDialog {
 
 	private static final long serialVersionUID = 1L;
 	private final JPanel contentPanel = new JPanel();
+
 	private final Color naranjaOrange = new Color(255, 102, 0);
 	private final Color fondoClaro = new Color(245, 246, 248);
 	private final Color oscuroBarra = new Color(25, 25, 25);
@@ -51,24 +52,24 @@ public class Reportes extends JDialog {
 
 	public Reportes() {
 		setResizable(false);
-		setTitle("Orange - Reportes y gráficas");
-		setBounds(100, 100, 920, 620);
+		setTitle("Orange - Reportes y Estadisticas");
+		setBounds(100, 100, 720, 480);
 		setLocationRelativeTo(null);
 		getContentPane().setLayout(new BorderLayout());
 
 		JPanel panelHeader = new JPanel();
 		panelHeader.setBackground(naranjaOrange);
-		panelHeader.setPreferredSize(new Dimension(920, 64));
+		panelHeader.setPreferredSize(new Dimension(720, 64));
 		panelHeader.setLayout(new BorderLayout());
 		panelHeader.setBorder(new EmptyBorder(12, 20, 12, 20));
 		getContentPane().add(panelHeader, BorderLayout.NORTH);
 
-		JLabel lblTitulo = new JLabel("Orange - Reportes estadísticos");
+		JLabel lblTitulo = new JLabel("Orange - Reportes");
 		lblTitulo.setForeground(Color.WHITE);
 		lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 20));
 		panelHeader.add(lblTitulo, BorderLayout.WEST);
 
-		JLabel lblSub = new JLabel("Indicadores de cartera, facturación y planes");
+		JLabel lblSub = new JLabel("estadisticas generales");
 		lblSub.setForeground(new Color(255, 235, 215));
 		lblSub.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		lblSub.setHorizontalAlignment(SwingConstants.RIGHT);
@@ -79,126 +80,35 @@ public class Reportes extends JDialog {
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
 		contentPanel.setLayout(new BorderLayout(0, 12));
 
-		ArrayList<Cliente> clientes = Orange.getInstancia().getClientes();
-		ArrayList<Contrato> contratos = Orange.getInstancia().getContratos();
-		ArrayList<Factura> ventas = Orange.getInstancia().getVentas();
-		ArrayList<Plan> planes = Orange.getInstancia().getPlanes();
+		String planMasVendido = obtenerPlanMasVendido();
+		String resumenCobros = obtenerResumenCobros();
+		String topVendedor = obtenerEmpleadoMasVentas();
 
-		int totalClientes = clientes.size();
-		int clientesDeudores = 0;
-		for (Cliente c : clientes) {
-			boolean tienePendiente = false;
-			if (c.getContratos() != null) {
-				for (Contrato ct : c.getContratos()) {
-					if (ct.getFacturas() != null) {
-						for (Factura f : ct.getFacturas()) {
-							if (!f.isPagada()) {
-								tienePendiente = true;
-								break;
-							}
-						}
-					}
-					if (tienePendiente) {
-						break;
-					}
-				}
-			}
-			c.setDeudor(tienePendiente);
-			if (tienePendiente) {
-				clientesDeudores++;
-			}
-		}
-		int clientesAlDia = Math.max(0, totalClientes - clientesDeudores);
+		JPanel panelMetricas = new JPanel();
+		panelMetricas.setBackground(fondoClaro);
+		panelMetricas.setLayout(new GridLayout(1, 3, 12, 12));
+		panelMetricas.setPreferredSize(new Dimension(680, 130));
+		contentPanel.add(panelMetricas, BorderLayout.NORTH);
 
-		int contratosActivos = 0;
-		int contratosInactivos = 0;
-		for (Contrato ct : contratos) {
-			if (ct.verificarContrato()) {
-				contratosActivos++;
-			} else {
-				contratosInactivos++;
-			}
-		}
+		panelMetricas.add(crearTarjeta("1. Plan mas vendido", planMasVendido, naranjaOrange));
+		panelMetricas.add(crearTarjeta("2. Cobros y deudas", resumenCobros, oscuroBarra));
+		panelMetricas.add(crearTarjeta("3. Mas ventas", topVendedor, naranjaOrange));
 
-		float montoFacturado = 0.0f;
-		float montoCobrado = 0.0f;
-		float montoPendiente = 0.0f;
-		int facturasPagadas = 0;
-		int facturasPendientes = 0;
-		for (Factura f : ventas) {
-			montoFacturado += f.getTotal();
-			if (f.isPagada()) {
-				montoCobrado += f.getTotal();
-				facturasPagadas++;
-			} else {
-				montoPendiente += f.getTotal();
-				facturasPendientes++;
-			}
-		}
-
-		JPanel panelKpis = new JPanel();
-		panelKpis.setBackground(fondoClaro);
-		panelKpis.setLayout(new GridLayout(1, 4, 12, 0));
-		panelKpis.setPreferredSize(new Dimension(880, 96));
-		contentPanel.add(panelKpis, BorderLayout.NORTH);
-
-		panelKpis.add(crearTarjetaKpi("Clientes", String.valueOf(totalClientes), "Al día: " + clientesAlDia + " | Deudores: " + clientesDeudores, naranjaOrange));
-		panelKpis.add(crearTarjetaKpi("Contratos", String.valueOf(contratos.size()), "Activos: " + contratosActivos + " | Inactivos: " + contratosInactivos, oscuroBarra));
-		panelKpis.add(crearTarjetaKpi("Ingresos cobrados", "RD$ " + String.format(java.util.Locale.US, "%.2f", montoCobrado), "Facturas pagadas: " + facturasPagadas, new Color(34, 139, 34)));
-		panelKpis.add(crearTarjetaKpi("Por cobrar", "RD$ " + String.format(java.util.Locale.US, "%.2f", montoPendiente), "Pendientes: " + facturasPendientes + " | Total: RD$ " + String.format(java.util.Locale.US, "%.2f", montoFacturado), new Color(190, 40, 40)));
-
-		JPanel panelGraficas = new JPanel();
-		panelGraficas.setBackground(fondoClaro);
-		panelGraficas.setLayout(new GridLayout(1, 2, 14, 0));
-		contentPanel.add(panelGraficas, BorderLayout.CENTER);
-
-		Map<String, Integer> datosEstado = new LinkedHashMap<>();
-		datosEstado.put("Clientes al día", clientesAlDia);
-		datosEstado.put("Clientes deudores", clientesDeudores);
-		datosEstado.put("Contratos activos", contratosActivos);
-		datosEstado.put("Contratos inactivos", contratosInactivos);
-
-		JPanel panelBarrasEstado = new JPanel(new BorderLayout());
-		panelBarrasEstado.setBackground(Color.WHITE);
-		panelBarrasEstado.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createMatteBorder(0, 4, 0, 0, naranjaOrange),
-				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "Estado de clientes y contratos", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
-		));
-		panelBarrasEstado.add(new PanelGraficaBarras(datosEstado, new Color[] {
-				new Color(34, 139, 34),
-				new Color(190, 40, 40),
-				naranjaOrange,
-				new Color(120, 125, 135)
-		}), BorderLayout.CENTER);
-		panelGraficas.add(panelBarrasEstado);
-
-		Map<String, Integer> datosPlanes = new LinkedHashMap<>();
-		for (Plan p : planes) {
-			datosPlanes.put(p.getCodigo(), 0);
-		}
-		for (Contrato ct : contratos) {
-			if (ct.getPlan() != null) {
-				String cod = ct.getPlan().getCodigo();
-				datosPlanes.put(cod, datosPlanes.getOrDefault(cod, 0) + 1);
-			}
-		}
-		if (datosPlanes.isEmpty()) {
-			datosPlanes.put("Sin planes", 0);
-		}
-
-		JPanel panelBarrasPlanes = new JPanel(new BorderLayout());
-		panelBarrasPlanes.setBackground(Color.WHITE);
-		panelBarrasPlanes.setBorder(BorderFactory.createCompoundBorder(
+		JPanel panelDetalle = new JPanel();
+		panelDetalle.setBackground(Color.WHITE);
+		panelDetalle.setBorder(BorderFactory.createCompoundBorder(
 				BorderFactory.createMatteBorder(0, 4, 0, 0, oscuroBarra),
-				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "Contratos por plan", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
+				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "desglose de planes por contratos", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
 		));
-		panelBarrasPlanes.add(new PanelGraficaBarras(datosPlanes, new Color[] {
-				oscuroBarra,
-				naranjaOrange,
-				new Color(55, 125, 195),
-				new Color(145, 85, 185)
-		}), BorderLayout.CENTER);
-		panelGraficas.add(panelBarrasPlanes);
+		panelDetalle.setLayout(new BorderLayout());
+		contentPanel.add(panelDetalle, BorderLayout.CENTER);
+
+		DefaultListModel<String> modelo = new DefaultListModel<>();
+		cargarDesglosePlanes(modelo);
+
+		JList<String> lista = new JList<>(modelo);
+		lista.setFont(new Font("SansSerif", Font.PLAIN, 13));
+		panelDetalle.add(new JScrollPane(lista), BorderLayout.CENTER);
 
 		JPanel buttonPane = new JPanel();
 		buttonPane.setBackground(new Color(235, 237, 240));
@@ -219,104 +129,95 @@ public class Reportes extends JDialog {
 		buttonPane.add(btnCerrar);
 	}
 
-	private JPanel crearTarjetaKpi(String titulo, String valor, String detalle, Color acento) {
-		JPanel card = new JPanel(new BorderLayout(0, 4));
+	private String obtenerPlanMasVendido() {
+		Map<String, Integer> conteo = new HashMap<>();
+		for (Contrato ct : Orange.getInstancia().getContratos()) {
+			if (ct.getPlan() != null) {
+				String key = ct.getPlan().getCodigo() + " - " + ct.getPlan().getNombre();
+				conteo.put(key, conteo.getOrDefault(key, 0) + 1);
+			}
+		}
+
+		String mejorPlan = "Sin ventas";
+		int max = 0;
+		for (Map.Entry<String, Integer> entry : conteo.entrySet()) {
+			if (entry.getValue() > max) {
+				max = entry.getValue();
+				mejorPlan = entry.getKey();
+			}
+		}
+		return (max > 0) ? mejorPlan + " (" + max + ")" : mejorPlan;
+	}
+
+	private String obtenerResumenCobros() {
+		float totalFacturado = 0.0f;
+		float totalPendiente = 0.0f;
+
+		for (Contrato ct : Orange.getInstancia().getContratos()) {
+			if (ct.getFacturas() != null) {
+				for (Factura f : ct.getFacturas()) {
+					totalFacturado += f.getTotal();
+					if (!f.isPagada()) {
+						totalPendiente += f.getTotal();
+					}
+				}
+			}
+		}
+
+		return "Pendiente: RD$ " + String.format(java.util.Locale.US, "%.2f", totalPendiente)
+				+ " / Total: RD$ " + String.format(java.util.Locale.US, "%.2f", totalFacturado);
+	}
+
+	private String obtenerEmpleadoMasVentas() {
+		String mejorEmp = "Sin ventas";
+		int maxVentas = 0;
+
+		for (Empleado emp : Orange.getInstancia().getEmpleados()) {
+			if (emp instanceof Comercial) {
+				int v = ((Comercial) emp).getVentas();
+				if (v > maxVentas) {
+					maxVentas = v;
+					mejorEmp = emp.getNombre() + " " + emp.getApellido();
+				}
+			}
+		}
+
+		return (maxVentas > 0) ? mejorEmp + " (" + maxVentas + ")" : mejorEmp;
+	}
+
+	private void cargarDesglosePlanes(DefaultListModel<String> modelo) {
+		modelo.clear();
+		for (Plan p : Orange.getInstancia().getPlanes()) {
+			int vendidos = 0;
+			for (Contrato ct : Orange.getInstancia().getContratos()) {
+				if (ct.getPlan() != null && ct.getPlan().getCodigo().equals(p.getCodigo())) {
+					vendidos++;
+				}
+			}
+			modelo.addElement(p.getCodigo() + " - " + p.getNombre()
+					+ " | Precio base: RD$ " + String.format(java.util.Locale.US, "%.2f", p.getPrecio())
+					+ " | Contratos: " + vendidos);
+		}
+	}
+
+	private JPanel crearTarjeta(String titulo, String valor, Color acento) {
+		JPanel card = new JPanel(new BorderLayout(4, 4));
 		card.setBackground(Color.WHITE);
 		card.setBorder(BorderFactory.createCompoundBorder(
 				BorderFactory.createMatteBorder(0, 4, 0, 0, acento),
-				BorderFactory.createCompoundBorder(
-						BorderFactory.createLineBorder(new Color(220, 223, 228)),
-						new EmptyBorder(10, 12, 10, 12)
-				)
+				new EmptyBorder(10, 12, 10, 12)
 		));
 
 		JLabel lblT = new JLabel(titulo);
 		lblT.setFont(new Font("SansSerif", Font.BOLD, 12));
-		lblT.setForeground(new Color(95, 100, 110));
-		card.add(lblT, BorderLayout.NORTH);
+		lblT.setForeground(new Color(90, 90, 90));
 
-		JLabel lblV = new JLabel(valor);
-		lblV.setFont(new Font("SansSerif", Font.BOLD, 18));
+		JLabel lblV = new JLabel("<html>" + valor + "</html>");
+		lblV.setFont(new Font("SansSerif", Font.BOLD, 14));
 		lblV.setForeground(oscuroBarra);
+
+		card.add(lblT, BorderLayout.NORTH);
 		card.add(lblV, BorderLayout.CENTER);
-
-		JLabel lblD = new JLabel(detalle);
-		lblD.setFont(new Font("SansSerif", Font.PLAIN, 11));
-		lblD.setForeground(new Color(110, 115, 125));
-		card.add(lblD, BorderLayout.SOUTH);
-
 		return card;
-	}
-
-	private static class PanelGraficaBarras extends JPanel {
-		private static final long serialVersionUID = 1L;
-		private final Map<String, Integer> datos;
-		private final Color[] paleta;
-
-		public PanelGraficaBarras(Map<String, Integer> datos, Color[] paleta) {
-			this.datos = datos;
-			this.paleta = paleta;
-			setBackground(Color.WHITE);
-		}
-
-		@Override
-		protected void paintComponent(Graphics g) {
-			super.paintComponent(g);
-			Graphics2D g2 = (Graphics2D) g.create();
-			g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-
-			int w = getWidth();
-			int h = getHeight();
-			int margenIzq = 24;
-			int margenDer = 24;
-			int margenSup = 28;
-			int margenInf = 48;
-
-			int anchoUtil = Math.max(100, w - margenIzq - margenDer);
-			int altoUtil = Math.max(80, h - margenSup - margenInf);
-
-			g2.setColor(new Color(215, 220, 228));
-			g2.drawLine(margenIzq, margenSup + altoUtil, w - margenDer, margenSup + altoUtil);
-
-			int maxVal = 1;
-			for (int val : datos.values()) {
-				if (val > maxVal) {
-					maxVal = val;
-				}
-			}
-
-			int n = Math.max(1, datos.size());
-			int espacioTotal = anchoUtil / n;
-			int anchoBarra = Math.max(24, Math.min(72, (int) (espacioTotal * 0.55)));
-
-			int idx = 0;
-			g2.setFont(new Font("SansSerif", Font.PLAIN, 11));
-			for (Map.Entry<String, Integer> entry : datos.entrySet()) {
-				int val = entry.getValue();
-				int altoBarra = (int) Math.round(((double) val / maxVal) * (altoUtil - 18));
-				int x = margenIzq + idx * espacioTotal + (espacioTotal - anchoBarra) / 2;
-				int y = margenSup + altoUtil - altoBarra;
-
-				Color colorBarra = paleta[idx % paleta.length];
-				g2.setColor(colorBarra);
-				g2.fillRoundRect(x, y, anchoBarra, altoBarra, 6, 6);
-
-				g2.setColor(new Color(35, 35, 35));
-				g2.setFont(new Font("SansSerif", Font.BOLD, 12));
-				String valStr = String.valueOf(val);
-				int valW = g2.getFontMetrics().stringWidth(valStr);
-				g2.drawString(valStr, x + (anchoBarra - valW) / 2, Math.max(margenSup + 10, y - 5));
-
-				g2.setColor(new Color(75, 80, 90));
-				g2.setFont(new Font("SansSerif", Font.PLAIN, 11));
-				String etiqueta = entry.getKey();
-				int etqW = g2.getFontMetrics().stringWidth(etiqueta);
-				g2.drawString(etiqueta, x + (anchoBarra - etqW) / 2, margenSup + altoUtil + 18);
-
-				idx++;
-			}
-
-			g2.dispose();
-		}
 	}
 }

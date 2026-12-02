@@ -17,7 +17,6 @@ import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JList;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.SwingConstants;
@@ -26,18 +25,19 @@ import javax.swing.border.TitledBorder;
 
 import logico.Cliente;
 import logico.Contrato;
-import logico.Orange;
+import logico.Empleado;
 
 public class ListContratos extends JDialog {
 
-	private static final long serialVersionUID = -3560153166700729098L;
+	private static final long serialVersionUID = -8129471029400927621L;
 	private final JPanel contentPanel = new JPanel();
 	private Cliente cl = null;
-	private Contrato ct = null;
-	private JLabel lblCliente;
-	private JList<Contrato> listContratos;
+	private Empleado emp = null;
 	private DefaultListModel<Contrato> modeloLista;
-	private JButton btnExt;
+	private JList<Contrato> listContratos;
+	private JLabel lblCliente;
+	private JLabel lblContratos;
+	private JButton btnExtend;
 
 	private final Color naranjaOrange = new Color(255, 102, 0);
 	private final Color fondoClaro = new Color(245, 246, 248);
@@ -53,18 +53,18 @@ public class ListContratos extends JDialog {
 		}
 	}
 
-	public ListContratos(Cliente aux, Contrato aux2) {
-		cl = aux;
-		ct = aux2;
+	public ListContratos(Cliente aux, Empleado eux) {
 		setResizable(false);
-		setTitle("Orange - Listado de contratos");
-		setBounds(100, 100, 740, 460);
+		cl = aux;
+		emp = eux;
+		setTitle("Orange - Contratos");
+		setBounds(100, 100, 760, 480);
 		setLocationRelativeTo(null);
 		getContentPane().setLayout(new BorderLayout());
 
 		JPanel panelHeader = new JPanel();
 		panelHeader.setBackground(naranjaOrange);
-		panelHeader.setPreferredSize(new Dimension(740, 62));
+		panelHeader.setPreferredSize(new Dimension(760, 62));
 		panelHeader.setLayout(new BorderLayout());
 		panelHeader.setBorder(new EmptyBorder(12, 20, 12, 20));
 		getContentPane().add(panelHeader, BorderLayout.NORTH);
@@ -74,7 +74,7 @@ public class ListContratos extends JDialog {
 		lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 20));
 		panelHeader.add(lblTitulo, BorderLayout.WEST);
 
-		JLabel lblSub = new JLabel("Consulta y extensión");
+		JLabel lblSub = new JLabel("consulta y extension");
 		lblSub.setForeground(new Color(255, 235, 215));
 		lblSub.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		lblSub.setHorizontalAlignment(SwingConstants.RIGHT);
@@ -89,113 +89,110 @@ public class ListContratos extends JDialog {
 		panelTop.setBackground(Color.WHITE);
 		panelTop.setBorder(BorderFactory.createCompoundBorder(
 				BorderFactory.createMatteBorder(0, 4, 0, 0, naranjaOrange),
-				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "Cliente", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
+				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "usuario", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
 		));
+		panelTop.setLayout(new FlowLayout(FlowLayout.LEFT, 14, 6));
 		contentPanel.add(panelTop, BorderLayout.NORTH);
 
-		JLabel lblNewLabel = new JLabel("Cliente:");
-		lblNewLabel.setFont(new Font("SansSerif", Font.BOLD, 13));
+		JLabel lblNewLabel = new JLabel("CLIENTE:");
+		lblNewLabel.setFont(new Font("SansSerif", Font.BOLD, 12));
 		panelTop.add(lblNewLabel);
 
 		lblCliente = new JLabel("-");
-		lblCliente.setFont(new Font("SansSerif", Font.BOLD, 13));
-		lblCliente.setForeground(naranjaOrange);
+		lblCliente.setFont(new Font("SansSerif", Font.PLAIN, 12));
+		lblCliente.setText(cl != null ? (cl.getNombre() + " " + cl.getApellido()).trim() : "-");
 		panelTop.add(lblCliente);
+
+		JLabel lblNewLabel_2 = new JLabel("Cantidad de Contratos:");
+		lblNewLabel_2.setFont(new Font("SansSerif", Font.BOLD, 12));
+		panelTop.add(lblNewLabel_2);
+
+		lblContratos = new JLabel("-");
+		lblContratos.setFont(new Font("SansSerif", Font.BOLD, 12));
+		lblContratos.setForeground(naranjaOrange);
+		lblContratos.setText(cl != null && cl.getContratos() != null ? "" + cl.getContratos().size() : "0");
+		panelTop.add(lblContratos);
 
 		JPanel panel = new JPanel();
 		panel.setBackground(Color.WHITE);
 		panel.setBorder(BorderFactory.createCompoundBorder(
 				BorderFactory.createMatteBorder(0, 4, 0, 0, oscuroBarra),
-				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "Contratos registrados", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
+				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "contratos", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
 		));
 		contentPanel.add(panel, BorderLayout.CENTER);
-		panel.setLayout(new BorderLayout(0, 6));
-
 		modeloLista = new DefaultListModel<>();
-		listContratos = new JList<>(modeloLista);
-		listContratos.setFont(new Font("SansSerif", Font.PLAIN, 12));
+		panel.setLayout(new BorderLayout(0, 0));
+
+		listContratos = new JList<Contrato>(modeloLista);
+		listContratos.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		listContratos.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
-				int idx = listContratos.getSelectedIndex();
-				btnExt.setEnabled(idx > -1);
+				if (emp != null) {
+					int index = listContratos.getSelectedIndex();
+					btnExtend.setEnabled(index > -1);
+				}
 			}
 		});
 
 		JScrollPane scrollPane = new JScrollPane(listContratos);
 		panel.add(scrollPane, BorderLayout.CENTER);
 
-		btnExt = new JButton("Extender contrato");
-		btnExt.setBackground(naranjaOrange);
-		btnExt.setForeground(Color.WHITE);
-		btnExt.setFont(new Font("SansSerif", Font.BOLD, 13));
-		btnExt.setFocusPainted(false);
-		btnExt.setCursor(new Cursor(Cursor.HAND_CURSOR));
-		btnExt.setEnabled(false);
-		btnExt.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				Contrato sel = listContratos.getSelectedValue();
-				if (sel == null) {
-					JOptionPane.showMessageDialog(null, "Seleccione un contrato.", "Aviso", JOptionPane.WARNING_MESSAGE);
-					return;
-				}
-				if (!sel.verificarContrato()) {
-					JOptionPane.showMessageDialog(null, "No se puede extender un contrato inactivo.", "Error", JOptionPane.ERROR_MESSAGE);
-					return;
-				}
-				ExtContrato ext = new ExtContrato(sel);
-				ext.setModal(true);
-				ext.setVisible(true);
-				Orange.getInstancia().guardarArchivo();
-				cargarContratos();
-			}
-		});
-		panel.add(btnExt, BorderLayout.SOUTH);
-
 		JPanel buttonPane = new JPanel();
 		buttonPane.setBackground(new Color(235, 237, 240));
 		buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT, 10, 8));
 		getContentPane().add(buttonPane, BorderLayout.SOUTH);
 
-		JButton btnSalir = new JButton("Salir");
-		btnSalir.setBackground(oscuroBarra);
-		btnSalir.setForeground(Color.WHITE);
-		btnSalir.setFont(new Font("SansSerif", Font.BOLD, 13));
-		btnSalir.setFocusPainted(false);
-		btnSalir.setCursor(new Cursor(Cursor.HAND_CURSOR));
-		btnSalir.addActionListener(new ActionListener() {
+		btnExtend = new JButton("Extender Contrato");
+		btnExtend.setBackground(naranjaOrange);
+		btnExtend.setForeground(Color.WHITE);
+		btnExtend.setFont(new Font("SansSerif", Font.BOLD, 13));
+		btnExtend.setFocusPainted(false);
+		btnExtend.setCursor(new Cursor(Cursor.HAND_CURSOR));
+		btnExtend.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				if (listContratos.getSelectedValue() != null) {
+					ExtContrato ec = new ExtContrato(listContratos.getSelectedValue());
+					ec.setModal(true);
+					ec.setVisible(true);
+					cargarListaContratos();
+					btnExtend.setEnabled(false);
+				}
+			}
+		});
+		if (emp == null) {
+			btnExtend.setVisible(false);
+		}
+		btnExtend.setEnabled(false);
+		btnExtend.setActionCommand("OK");
+		buttonPane.add(btnExtend);
+		getRootPane().setDefaultButton(btnExtend);
+
+		JButton btnCancelar = new JButton("Salir");
+		btnCancelar.setBackground(oscuroBarra);
+		btnCancelar.setForeground(Color.WHITE);
+		btnCancelar.setFont(new Font("SansSerif", Font.BOLD, 13));
+		btnCancelar.setFocusPainted(false);
+		btnCancelar.setCursor(new Cursor(Cursor.HAND_CURSOR));
+		btnCancelar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				dispose();
 			}
 		});
-		btnSalir.setActionCommand("Cancel");
-		buttonPane.add(btnSalir);
+		btnCancelar.setActionCommand("Cancel");
+		buttonPane.add(btnCancelar);
 
-		cargarContratos();
+		cargarListaContratos();
 	}
 
-	private void cargarContratos() {
+	public void cargarListaContratos() {
 		modeloLista.clear();
-		btnExt.setEnabled(false);
-
-		if (cl != null) {
-			lblCliente.setText(cl.getCodigo() + " - " + cl.getNombre() + " " + cl.getApellido());
-			if (cl.getContratos() != null) {
-				for (Contrato c : cl.getContratos()) {
-					modeloLista.addElement(c);
-				}
+		if (cl != null && cl.getContratos() != null) {
+			for (Contrato ct : cl.getContratos()) {
+				modeloLista.addElement(ct);
 			}
-		} else if (ct != null) {
-			if (ct.getCliente() != null) {
-				lblCliente.setText(ct.getCliente().getCodigo() + " - " + ct.getCliente().getNombre() + " " + ct.getCliente().getApellido());
-			} else {
-				lblCliente.setText("-");
-			}
-			modeloLista.addElement(ct);
-		} else {
-			lblCliente.setText("Todos los clientes");
-			for (Contrato c : Orange.getInstancia().getContratos()) {
-				modeloLista.addElement(c);
+			if (lblContratos != null) {
+				lblContratos.setText("" + cl.getContratos().size());
 			}
 		}
 	}

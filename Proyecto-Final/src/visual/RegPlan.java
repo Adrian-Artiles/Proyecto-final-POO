@@ -6,7 +6,6 @@ import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
-import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
@@ -21,7 +20,6 @@ import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
@@ -47,7 +45,6 @@ public class RegPlan extends JDialog {
 	private JTextField txtPrecio;
 	private DefaultListModel<String> modeloLista;
 	private JList<String> listPlanes;
-	private JTextArea txtServiciosPlan;
 
 	private final Color naranjaOrange = new Color(255, 102, 0);
 	private final Color fondoClaro = new Color(245, 246, 248);
@@ -65,8 +62,8 @@ public class RegPlan extends JDialog {
 
 	public RegPlan() {
 		setResizable(false);
-		setTitle("Orange - Crear plan");
-		setBounds(100, 100, 740, 650);
+		setTitle("Orange - Crear Plan");
+		setBounds(100, 100, 740, 620);
 		setLocationRelativeTo(null);
 		getContentPane().setLayout(new BorderLayout());
 
@@ -82,7 +79,7 @@ public class RegPlan extends JDialog {
 		lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 20));
 		panelHeader.add(lblTitulo, BorderLayout.WEST);
 
-		JLabel lblSub = new JLabel("Configuración y consulta");
+		JLabel lblSub = new JLabel("configuracion y consulta");
 		lblSub.setForeground(new Color(255, 235, 215));
 		lblSub.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		lblSub.setHorizontalAlignment(SwingConstants.RIGHT);
@@ -96,19 +93,19 @@ public class RegPlan extends JDialog {
 		JPanel panelSuperior = new JPanel();
 		panelSuperior.setBackground(fondoClaro);
 		panelSuperior.setLayout(new BorderLayout(0, 8));
-		panelSuperior.setPreferredSize(new Dimension(700, 315));
+		panelSuperior.setPreferredSize(new Dimension(700, 325));
 		contentPanel.add(panelSuperior, BorderLayout.NORTH);
 
 		JPanel panelEncabezadoPlan = new JPanel();
 		panelEncabezadoPlan.setBackground(Color.WHITE);
 		panelEncabezadoPlan.setBorder(BorderFactory.createCompoundBorder(
 				BorderFactory.createMatteBorder(0, 4, 0, 0, naranjaOrange),
-				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "Datos del plan", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
+				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "datos del plan", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
 		));
 		panelEncabezadoPlan.setLayout(new FlowLayout(FlowLayout.LEFT, 12, 8));
 		panelSuperior.add(panelEncabezadoPlan, BorderLayout.NORTH);
 
-		JLabel lblNombre = new JLabel("Nombre:");
+		JLabel lblNombre = new JLabel("nombre:");
 		lblNombre.setFont(new Font("SansSerif", Font.BOLD, 13));
 		panelEncabezadoPlan.add(lblNombre);
 
@@ -117,7 +114,7 @@ public class RegPlan extends JDialog {
 		panelEncabezadoPlan.add(txtNombre);
 		txtNombre.setColumns(18);
 
-		JLabel lblCodigo = new JLabel("Código:");
+		JLabel lblCodigo = new JLabel("codigo:");
 		lblCodigo.setFont(new Font("SansSerif", Font.BOLD, 13));
 		panelEncabezadoPlan.add(lblCodigo);
 
@@ -132,48 +129,48 @@ public class RegPlan extends JDialog {
 		panelServicios.setBackground(Color.WHITE);
 		panelServicios.setBorder(BorderFactory.createCompoundBorder(
 				BorderFactory.createMatteBorder(0, 4, 0, 0, oscuroBarra),
-				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "Selección de servicios", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
+				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "seleccion de servicios", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
 		));
 		panelServicios.setLayout(null);
 		panelSuperior.add(panelServicios, BorderLayout.CENTER);
 
-		JLabel lblTel = new JLabel("Servicios de teléfono:");
+		JLabel lblTel = new JLabel("servicios de telefono:");
 		lblTel.setFont(new Font("SansSerif", Font.BOLD, 13));
-		lblTel.setBounds(12, 32, 460, 22);
+		lblTel.setBounds(12, 36, 460, 22);
 		panelServicios.add(lblTel);
 
 		cbxTel = new JComboBox<>();
 		cbxTel.setBackground(Color.WHITE);
 		cbxTel.setFont(new Font("SansSerif", Font.PLAIN, 13));
-		cbxTel.setBounds(12, 56, 485, 28);
+		cbxTel.setBounds(12, 60, 485, 28);
 		panelServicios.add(cbxTel);
 
-		JLabel lblHogar = new JLabel("Servicios de internet hogar:");
+		JLabel lblHogar = new JLabel("servicios de internet hogar:");
 		lblHogar.setFont(new Font("SansSerif", Font.BOLD, 13));
-		lblHogar.setBounds(12, 92, 460, 22);
+		lblHogar.setBounds(12, 96, 460, 22);
 		panelServicios.add(lblHogar);
 
 		cbxHogar = new JComboBox<>();
 		cbxHogar.setBackground(Color.WHITE);
 		cbxHogar.setFont(new Font("SansSerif", Font.PLAIN, 13));
-		cbxHogar.setBounds(12, 116, 485, 28);
+		cbxHogar.setBounds(12, 120, 485, 28);
 		panelServicios.add(cbxHogar);
 
-		JLabel lblCable = new JLabel("Servicios de cable:");
+		JLabel lblCable = new JLabel("servicios de cable:");
 		lblCable.setFont(new Font("SansSerif", Font.BOLD, 13));
-		lblCable.setBounds(12, 152, 460, 22);
+		lblCable.setBounds(12, 156, 460, 22);
 		panelServicios.add(lblCable);
 
 		cbxCable = new JComboBox<>();
 		cbxCable.setBackground(Color.WHITE);
 		cbxCable.setFont(new Font("SansSerif", Font.PLAIN, 13));
-		cbxCable.setBounds(12, 176, 485, 28);
+		cbxCable.setBounds(12, 180, 485, 28);
 		panelServicios.add(cbxCable);
 
-		JLabel lblSuma = new JLabel("Total plan (RD$):");
+		JLabel lblSuma = new JLabel("total plan (RD$):");
 		lblSuma.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblSuma.setHorizontalAlignment(SwingConstants.CENTER);
-		lblSuma.setBounds(515, 32, 175, 24);
+		lblSuma.setBounds(515, 36, 175, 24);
 		panelServicios.add(lblSuma);
 
 		txtPrecio = new JTextField();
@@ -183,7 +180,7 @@ public class RegPlan extends JDialog {
 		txtPrecio.setFont(new Font("SansSerif", Font.BOLD, 18));
 		txtPrecio.setHorizontalAlignment(SwingConstants.CENTER);
 		txtPrecio.setEditable(false);
-		txtPrecio.setBounds(515, 60, 175, 45);
+		txtPrecio.setBounds(515, 64, 175, 45);
 		panelServicios.add(txtPrecio);
 		txtPrecio.setColumns(10);
 
@@ -191,35 +188,16 @@ public class RegPlan extends JDialog {
 		panelLista.setBackground(Color.WHITE);
 		panelLista.setBorder(BorderFactory.createCompoundBorder(
 				BorderFactory.createMatteBorder(0, 4, 0, 0, naranjaOrange),
-				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "Planes registrados y sus servicios", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
+				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "planes registrados", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
 		));
-		panelLista.setLayout(new BorderLayout(0, 6));
+		panelLista.setLayout(new BorderLayout());
 		contentPanel.add(panelLista, BorderLayout.CENTER);
 
 		modeloLista = new DefaultListModel<>();
 		listPlanes = new JList<>(modeloLista);
-		listPlanes.setFont(new Font("SansSerif", Font.PLAIN, 12));
-		listPlanes.addListSelectionListener(e -> {
-			if (!e.getValueIsAdjusting()) {
-				mostrarServiciosDelPlanSeleccionado();
-			}
-		});
+		listPlanes.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		JScrollPane scrollPane = new JScrollPane(listPlanes);
-
-		txtServiciosPlan = new JTextArea();
-		txtServiciosPlan.setEditable(false);
-		txtServiciosPlan.setLineWrap(true);
-		txtServiciosPlan.setWrapStyleWord(true);
-		txtServiciosPlan.setBackground(new Color(250, 250, 252));
-		txtServiciosPlan.setFont(new Font("SansSerif", Font.PLAIN, 12));
-		txtServiciosPlan.setBorder(new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "Servicios incluidos en el plan seleccionado", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 12), oscuroBarra));
-		JScrollPane scrollServ = new JScrollPane(txtServiciosPlan);
-
-		JPanel panelContenedorLista = new JPanel(new GridLayout(2, 1, 0, 6));
-		panelContenedorLista.setBackground(Color.WHITE);
-		panelContenedorLista.add(scrollPane);
-		panelContenedorLista.add(scrollServ);
-		panelLista.add(panelContenedorLista, BorderLayout.CENTER);
+		panelLista.add(scrollPane, BorderLayout.CENTER);
 
 		ActionListener recalcularListener = new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -235,7 +213,7 @@ public class RegPlan extends JDialog {
 		buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT, 10, 8));
 		getContentPane().add(buttonPane, BorderLayout.SOUTH);
 
-		JButton btnCrear = new JButton("Crear");
+		JButton btnCrear = new JButton("crear");
 		btnCrear.setBackground(naranjaOrange);
 		btnCrear.setForeground(Color.WHITE);
 		btnCrear.setFont(new Font("SansSerif", Font.BOLD, 13));
@@ -247,7 +225,7 @@ public class RegPlan extends JDialog {
 				if (validar()) {
 					Plan p = new Plan(txtNombre.getText().trim(), txtCod.getText(), Float.parseFloat(txtPrecio.getText()), serviciosSeleccionados());
 					Orange.getInstancia().regPlan(p);
-					JOptionPane.showMessageDialog(null, "Plan creado correctamente.", "Información", JOptionPane.INFORMATION_MESSAGE);
+					JOptionPane.showMessageDialog(null, "plan creado correctamente", "INFORMACION", JOptionPane.INFORMATION_MESSAGE);
 					actualizarCodigo();
 					cargarListaPlanes();
 					limpiarCampos();
@@ -258,7 +236,7 @@ public class RegPlan extends JDialog {
 		buttonPane.add(btnCrear);
 		getRootPane().setDefaultButton(btnCrear);
 
-		JButton btnCancelar = new JButton("Cancelar");
+		JButton btnCancelar = new JButton("cancelar");
 		btnCancelar.setBackground(oscuroBarra);
 		btnCancelar.setForeground(Color.WHITE);
 		btnCancelar.setFont(new Font("SansSerif", Font.BOLD, 13));
@@ -300,49 +278,9 @@ public class RegPlan extends JDialog {
 	private void cargarListaPlanes() {
 		modeloLista.clear();
 		for (Plan p : Orange.getInstancia().getPlanes()) {
-			StringBuilder sbServicios = new StringBuilder();
-			if (p.getServicios() != null && !p.getServicios().isEmpty()) {
-				for (int i = 0; i < p.getServicios().size(); i++) {
-					Servicio s = p.getServicios().get(i);
-					sbServicios.append(s.getCodigo()).append(" (").append(s.toString()).append(")");
-					if (i < p.getServicios().size() - 1) {
-						sbServicios.append(" | ");
-					}
-				}
-			} else {
-				sbServicios.append("Sin servicios");
-			}
-			modeloLista.addElement(p.getCodigo() + " - " + p.getNombre()
-					+ " | RD$ " + String.format(java.util.Locale.US, "%.2f", p.getPrecio())
-					+ " | Servicios: [" + sbServicios + "]");
+			int cantServ = (p.getServicios() != null) ? p.getServicios().size() : 0;
+			modeloLista.addElement(p.getCodigo() + " - " + p.getNombre() + " | RD$ " + p.getPrecio() + " (" + cantServ + " servicios)");
 		}
-		if (txtServiciosPlan != null) {
-			txtServiciosPlan.setText("");
-		}
-	}
-
-	private void mostrarServiciosDelPlanSeleccionado() {
-		if (txtServiciosPlan == null) {
-			return;
-		}
-		int idx = listPlanes.getSelectedIndex();
-		if (idx < 0 || idx >= Orange.getInstancia().getPlanes().size()) {
-			txtServiciosPlan.setText("");
-			return;
-		}
-		Plan p = Orange.getInstancia().getPlanes().get(idx);
-		StringBuilder sb = new StringBuilder();
-		if (p.getServicios() != null && !p.getServicios().isEmpty()) {
-			for (Servicio s : p.getServicios()) {
-				String tipo = (s instanceof Telefono) ? "Teléfono"
-						: (s instanceof InternetHogar) ? "Internet Hogar"
-						: (s instanceof Cable) ? "Cable" : "Servicio";
-				sb.append("• [").append(tipo).append("] ").append(s.getCodigo()).append(": ").append(s.toString()).append("\n");
-			}
-		} else {
-			sb.append("Este plan no tiene servicios registrados.");
-		}
-		txtServiciosPlan.setText(sb.toString());
 	}
 
 	protected ArrayList<Servicio> serviciosSeleccionados() {
@@ -360,10 +298,12 @@ public class RegPlan extends JDialog {
 	}
 
 	protected boolean validar() {
-		if (!Validador.campoNoVacio(txtNombre.getText().trim(), "Nombre del plan")) {
+		if (!Validador.campoNoVacio(txtNombre.getText().trim(), "nombre del plan")) {
 			return false;
-		} else if (serviciosSeleccionados().isEmpty()) {
-			JOptionPane.showMessageDialog(null, "Debe seleccionar al menos un servicio para el plan.", "Error", JOptionPane.ERROR_MESSAGE);
+		}
+		else if (serviciosSeleccionados().isEmpty()) 
+		{
+			JOptionPane.showMessageDialog(null, "debe seleccionar al menos un servicio para el plan", "ERROR", JOptionPane.ERROR_MESSAGE);
 			return false;
 		}
 		return true;

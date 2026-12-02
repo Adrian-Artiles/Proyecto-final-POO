@@ -70,7 +70,7 @@ public class Principal extends JFrame {
 		});
 		emp = aux;
 
-		setTitle("Orange - Sistema de control");
+		setTitle("Orange - Sistema de Control");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 960, 660);
 		setLocationRelativeTo(null);
@@ -80,23 +80,24 @@ public class Principal extends JFrame {
 		menuBar.setBorder(BorderFactory.createEmptyBorder(4, 6, 4, 6));
 		setJMenuBar(menuBar);
 
-		mnPersonal = new JMenu("Personal");
+		mnPersonal = new JMenu("personal");
 		mnPersonal.setForeground(Color.WHITE);
 		mnPersonal.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		menuBar.add(mnPersonal);
 
-		JMenuItem mntmRegPersonal = new JMenuItem("Registrar personal");
+		JMenuItem mntmRegPersonal = new JMenuItem("registrar personal");
 		mntmRegPersonal.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				RegEmpleado ru = new RegEmpleado();
 				ru.setModal(true);
+
 				ru.setVisible(true);
 			}
 		});
 		mntmRegPersonal.setFont(new Font("SansSerif", Font.PLAIN, 12));
 		mnPersonal.add(mntmRegPersonal);
 
-		JMenuItem mntmListPersonal = new JMenuItem("Listado de personal");
+		JMenuItem mntmListPersonal = new JMenuItem("listado de personal");
 		mntmListPersonal.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				RegEmpleado ru = new RegEmpleado();
@@ -107,12 +108,12 @@ public class Principal extends JFrame {
 		mntmListPersonal.setFont(new Font("SansSerif", Font.PLAIN, 12));
 		mnPersonal.add(mntmListPersonal);
 
-		JMenu mnClientes = new JMenu("Clientes");
+		JMenu mnClientes = new JMenu("clientes");
 		mnClientes.setForeground(Color.WHITE);
 		mnClientes.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		menuBar.add(mnClientes);
 
-		JMenuItem mntmRegCliente = new JMenuItem("Registrar cliente");
+		JMenuItem mntmRegCliente = new JMenuItem("registrar cliente");
 		mntmRegCliente.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				RegCliente rcl = new RegCliente();
@@ -123,7 +124,7 @@ public class Principal extends JFrame {
 		mntmRegCliente.setFont(new Font("SansSerif", Font.PLAIN, 12));
 		mnClientes.add(mntmRegCliente);
 
-		JMenuItem mntmListClientes = new JMenuItem("Consultar clientes");
+		JMenuItem mntmListClientes = new JMenuItem("consultar clientes");
 		mntmListClientes.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				RegCliente rcl = new RegCliente();
@@ -134,12 +135,12 @@ public class Principal extends JFrame {
 		mntmListClientes.setFont(new Font("SansSerif", Font.PLAIN, 12));
 		mnClientes.add(mntmListClientes);
 
-		mnServicios = new JMenu("Planes y servicios");
+		mnServicios = new JMenu("planes y servicios");
 		mnServicios.setForeground(Color.WHITE);
 		mnServicios.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		menuBar.add(mnServicios);
 
-		JMenuItem mntmRegServicio = new JMenuItem("Nuevo servicio");
+		JMenuItem mntmRegServicio = new JMenuItem("nuevo servicio");
 		mntmRegServicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				RegServicio rs = new RegServicio();
@@ -150,7 +151,7 @@ public class Principal extends JFrame {
 		mntmRegServicio.setFont(new Font("SansSerif", Font.PLAIN, 12));
 		mnServicios.add(mntmRegServicio);
 
-		JMenuItem mntmListServicios = new JMenuItem("Listado de servicios");
+		JMenuItem mntmListServicios = new JMenuItem("listado de servicios");
 		mntmListServicios.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				RegServicio rs = new RegServicio();
@@ -161,22 +162,25 @@ public class Principal extends JFrame {
 		mntmListServicios.setFont(new Font("SansSerif", Font.PLAIN, 12));
 		mnServicios.add(mntmListServicios);
 
-		JMenuItem mntmRegPlan = new JMenuItem("Crear plan");
+		JMenuItem mntmRegPlan = new JMenuItem("crear plan");
 		mntmRegPlan.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (!Orange.getInstancia().getServicios().isEmpty()) {
+				if(!Orange.getInstancia().getServicios().isEmpty()) 
+				{
 					RegPlan rp = new RegPlan();
 					rp.setModal(true);
 					rp.setVisible(true);
-				} else {
-					JOptionPane.showMessageDialog(null, "Debe crear algún servicio primero.", "Faltan servicios", JOptionPane.WARNING_MESSAGE);
+				}
+				else 
+				{
+					JOptionPane.showMessageDialog(null, "Debe de crear algun servicio primero", "Falta Los servicios", JOptionPane.WARNING_MESSAGE);
 				}
 			}
 		});
 		mntmRegPlan.setFont(new Font("SansSerif", Font.PLAIN, 12));
 		mnServicios.add(mntmRegPlan);
 
-		JMenuItem mntmListPlanes = new JMenuItem("Listado de planes");
+		JMenuItem mntmListPlanes = new JMenuItem("listado de planes");
 		mntmListPlanes.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				RegPlan rp = new RegPlan();
@@ -187,12 +191,12 @@ public class Principal extends JFrame {
 		mntmListPlanes.setFont(new Font("SansSerif", Font.PLAIN, 12));
 		mnServicios.add(mntmListPlanes);
 
-		JMenu mnVentas = new JMenu("Ventas");
+		JMenu mnVentas = new JMenu("ventas");
 		mnVentas.setForeground(Color.WHITE);
 		mnVentas.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		menuBar.add(mnVentas);
 
-		JMenuItem mntmNuevaVenta = new JMenuItem("Realizar venta");
+		JMenuItem mntmNuevaVenta = new JMenuItem("realizar venta");
 		mntmNuevaVenta.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				RegVenta rg = new RegVenta(emp);
@@ -203,7 +207,7 @@ public class Principal extends JFrame {
 		mntmNuevaVenta.setFont(new Font("SansSerif", Font.PLAIN, 12));
 		mnVentas.add(mntmNuevaVenta);
 
-		JMenuItem mntmPagarFactura = new JMenuItem("Pagar facturas");
+		JMenuItem mntmPagarFactura = new JMenuItem("pagar facturas");
 		mntmPagarFactura.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				RegPago rpago = new RegPago();
@@ -212,19 +216,19 @@ public class Principal extends JFrame {
 					rpago.setVisible(true);
 				} else {
 					rpago.dispose();
-					JOptionPane.showMessageDialog(null, "No hay clientes con facturas pendientes por pagar.", "Información", JOptionPane.INFORMATION_MESSAGE);
+					JOptionPane.showMessageDialog(null, "No hay clientes con facturas pendientes por pagar", "INFORMACION", JOptionPane.INFORMATION_MESSAGE);
 				}
 			}
 		});
 		mntmPagarFactura.setFont(new Font("SansSerif", Font.PLAIN, 12));
 		mnVentas.add(mntmPagarFactura);
 
-		JMenu mnReportes = new JMenu("Reportes");
+		JMenu mnReportes = new JMenu("reportes");
 		mnReportes.setForeground(Color.WHITE);
 		mnReportes.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		menuBar.add(mnReportes);
 
-		JMenuItem mntmGraficas = new JMenuItem("Gráficas y estadísticas");
+		JMenuItem mntmGraficas = new JMenuItem("graficas y estadisticas");
 		mntmGraficas.setFont(new Font("SansSerif", Font.PLAIN, 12));
 		mntmGraficas.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -253,36 +257,43 @@ public class Principal extends JFrame {
 		lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 32));
 		panelHeader.add(lblTitulo, BorderLayout.WEST);
 
-		JLabel lblSubtitulo = new JLabel("Panel de gestión y ventas");
+		JLabel lblSubtitulo = new JLabel("panel de gestion y ventas");
 		lblSubtitulo.setForeground(new Color(255, 235, 215));
 		lblSubtitulo.setFont(new Font("SansSerif", Font.PLAIN, 15));
 		lblSubtitulo.setHorizontalAlignment(SwingConstants.RIGHT);
 		panelHeader.add(lblSubtitulo, BorderLayout.EAST);
-
+		
 		lblRespaldo = new JLabel("RESPALDAR DATOS");
 		lblRespaldo.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent arg0) {
-				try {
+				try
+				{
 					sfd = new Socket("127.0.0.1", 8000);
 					entrada = new DataInputStream(new FileInputStream(new File("Orange.dat")));
 					salida = new DataOutputStream(sfd.getOutputStream());
 					int elByte;
-
-					try {
-						while ((elByte = entrada.read()) != -1) {
+					
+					try
+					{
+						while((elByte = entrada.read()) != -1) 
+						{
 							salida.write(elByte);
 							salida.flush();
 						}
-					} catch (IOException e) {
+					}
+					catch (IOException e)
+					{
 						System.out.println("Error enviando los datos: " + e.getMessage());
 						e.printStackTrace();
 					}
-
+					
 					entrada.close();
 					salida.close();
 					sfd.close();
-				} catch (IOException e) {
+				}
+				catch (IOException e)
+				{
 					e.printStackTrace();
 				}
 			}
@@ -299,15 +310,15 @@ public class Principal extends JFrame {
 		panelCentro.setLayout(new GridLayout(3, 3, 18, 18));
 		contentPane.add(panelCentro, BorderLayout.CENTER);
 
-		JButton btnPersonal = crearBotonMenu("Personal", "Comercial y administrador", new Color(255, 102, 0));
-		JButton btnClientes = crearBotonMenu("Clientes", "Registro y control de cuentas", new Color(35, 35, 35));
-		JButton btnPlanes = crearBotonMenu("Planes y servicios", "Catálogo de ofertas y líneas", new Color(35, 35, 35));
-		JButton btnVentas = crearBotonMenu("Realizar venta", "Contratos y emisión de facturas", new Color(255, 102, 0));
-		JButton btnConsultas = crearBotonMenu("Consultas", "Búsqueda rápida y estados", new Color(35, 35, 35));
-		JButton btnReportes = crearBotonMenu("Reportes", "Gráficas y estadísticas", new Color(35, 35, 35));
-		JButton btnPagarFactura = crearBotonMenu("Pagar facturas", "Cobro de cuotas y contratos", new Color(255, 102, 0));
-		JButton btnConsultarClientes = crearBotonMenu("Consultar clientes", "Listado y registro de clientes", new Color(35, 35, 35));
-		JButton btnCatalogoPlanes = crearBotonMenu("Listado de planes", "Consultar planes y servicios", new Color(35, 35, 35));
+		JButton btnPersonal = crearBotonMenu("personal", "Comercial y Administrador", new Color(255, 102, 0));
+		JButton btnClientes = crearBotonMenu("clientes", "registro y control de cuentas", new Color(35, 35, 35));
+		JButton btnPlanes = crearBotonMenu("planes y servicios", "catalogo de ofertas y lineas", new Color(35, 35, 35));
+		JButton btnVentas = crearBotonMenu("realizar venta", "contratos y emision de facturas", new Color(255, 102, 0));
+		JButton btnConsultas = crearBotonMenu("consultas", "busqueda rapida y estados", new Color(35, 35, 35));
+		JButton btnReportes = crearBotonMenu("reportes", "graficas y estadisticas", new Color(35, 35, 35));
+		JButton btnPagarFactura = crearBotonMenu("pagar facturas", "cobro de cuotas y contratos", new Color(255, 102, 0));
+		JButton btnConsultarClientes = crearBotonMenu("consultar clientes", "listado y registro de clientes", new Color(35, 35, 35));
+		JButton btnCatalogoPlanes = crearBotonMenu("listado de planes", "consultar planes y servicios", new Color(35, 35, 35));
 
 		panelCentro.add(btnPersonal);
 		panelCentro.add(btnClientes);
@@ -334,7 +345,7 @@ public class Principal extends JFrame {
 		lblEstado.setFont(new Font("SansSerif", Font.PLAIN, 12));
 		panelFooter.add(lblEstado, BorderLayout.WEST);
 
-		JLabel lblVersion = new JLabel("CERRAR SESIÓN");
+		JLabel lblVersion = new JLabel("CERRAR SESION");
 		lblVersion.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		lblVersion.addMouseListener(new MouseAdapter() {
 			@Override
@@ -423,8 +434,8 @@ public class Principal extends JFrame {
 				BorderFactory.createCompoundBorder(
 						BorderFactory.createLineBorder(new Color(220, 223, 228), 1),
 						new EmptyBorder(12, 16, 12, 16)
-				)
-		));
+						)
+				));
 		return btn;
 	}
 }
