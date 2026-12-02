@@ -38,12 +38,8 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.awt.event.ActionEvent;
 
-public class PCliente extends JFrame
-{
+public class PCliente extends JFrame {
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = -1071969930967330157L;
 	private JPanel contentPane;
 	private Cliente cl = null;
@@ -52,32 +48,20 @@ public class PCliente extends JFrame
 	private final Color fondoClaro = new Color(245, 246, 248);
 	private final Color oscuroBarra = new Color(25, 25, 25);
 
-	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args)
-	{
-		EventQueue.invokeLater(new Runnable()
-		{
-			public void run()
-			{
-				try
-				{
+	public static void main(String[] args) {
+		EventQueue.invokeLater(new Runnable() {
+			public void run() {
+				try {
 					PCliente frame = new PCliente(null);
 					frame.setVisible(true);
-				} catch (Exception e)
-				{
+				} catch (Exception e) {
 					e.printStackTrace();
 				}
 			}
 		});
 	}
 
-	/**
-	 * Create the frame.
-	 */
-	public PCliente(Cliente aux)
-	{
+	public PCliente(Cliente aux) {
 		cl = aux;
 		setTitle("Orange - Cliente");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -89,28 +73,25 @@ public class PCliente extends JFrame
 		menuBar.setBorder(BorderFactory.createEmptyBorder(4, 6, 4, 6));
 		setJMenuBar(menuBar);
 
-		JMenu mnNewMenu = new JMenu("Planes Disponibles");
+		JMenu mnNewMenu = new JMenu("Planes disponibles");
 		mnNewMenu.setForeground(Color.WHITE);
 		mnNewMenu.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		menuBar.add(mnNewMenu);
 
-		JMenuItem mntmNewMenuItem_1 = new JMenuItem("entrar");
+		JMenuItem mntmNewMenuItem_1 = new JMenuItem("Entrar");
 		mntmNewMenuItem_1.setFont(new Font("SansSerif", Font.PLAIN, 12));
 		mntmNewMenuItem_1.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if(!Orange.getInstancia().getPlanes().isEmpty()) 
-				{
+				if (!Orange.getInstancia().getPlanes().isEmpty()) {
 					mostrarPlanesDisponibles();
-				}
-				else 
-				{
-					JOptionPane.showMessageDialog(null, "No hay Planes disponibles", "No hay Planes", JOptionPane.WARNING_MESSAGE);
+				} else {
+					JOptionPane.showMessageDialog(null, "No hay planes disponibles.", "Sin planes", JOptionPane.WARNING_MESSAGE);
 				}
 			}
 		});
 		mnNewMenu.add(mntmNewMenuItem_1);
 
-		JMenu mnNewMenu_1 = new JMenu("Mis Contratos");
+		JMenu mnNewMenu_1 = new JMenu("Mis contratos");
 		mnNewMenu_1.setForeground(Color.WHITE);
 		mnNewMenu_1.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		menuBar.add(mnNewMenu_1);
@@ -119,15 +100,12 @@ public class PCliente extends JFrame
 		mntmNewMenuItem.setFont(new Font("SansSerif", Font.PLAIN, 12));
 		mntmNewMenuItem.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if(cl != null && !cl.getContratos().isEmpty()) 
-				{
+				if (cl != null && !cl.getContratos().isEmpty()) {
 					ListContratos lc = new ListContratos(cl, null);
 					lc.setModal(true);
 					lc.setVisible(true);
-				}
-				else 
-				{
-					JOptionPane.showMessageDialog(null, "No tienes contratos todavía", "No tiene contrato", JOptionPane.WARNING_MESSAGE);
+				} else {
+					JOptionPane.showMessageDialog(null, "No tienes contratos todavía.", "Sin contratos", JOptionPane.WARNING_MESSAGE);
 				}
 			}
 		});
@@ -138,7 +116,7 @@ public class PCliente extends JFrame
 		mnNewMenu_2.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		menuBar.add(mnNewMenu_2);
 
-		JMenuItem mntmVerDeudas = new JMenuItem("consultar");
+		JMenuItem mntmVerDeudas = new JMenuItem("Consultar");
 		mntmVerDeudas.setFont(new Font("SansSerif", Font.PLAIN, 12));
 		mntmVerDeudas.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -166,7 +144,7 @@ public class PCliente extends JFrame
 		lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 20));
 		panelHeader.add(lblTitulo, BorderLayout.WEST);
 
-		JLabel lblSub = new JLabel("portal del cliente");
+		JLabel lblSub = new JLabel("Portal del cliente");
 		lblSub.setForeground(new Color(255, 235, 215));
 		lblSub.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		lblSub.setHorizontalAlignment(SwingConstants.RIGHT);
@@ -184,31 +162,31 @@ public class PCliente extends JFrame
 		panelInfo.setBackground(Color.WHITE);
 		panelInfo.setBorder(BorderFactory.createCompoundBorder(
 				BorderFactory.createMatteBorder(0, 4, 0, 0, naranjaOrange),
-				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "resumen de cuenta", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
+				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "Resumen de cuenta", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
 		));
 		panelInfo.setBounds(18, 16, 610, 105);
 		panelInfo.setLayout(null);
 		panel.add(panelInfo);
 
-		JLabel lblContratosTxt = new JLabel("contratos: " + cantContratos);
+		JLabel lblContratosTxt = new JLabel("Contratos: " + cantContratos);
 		lblContratosTxt.setFont(new Font("SansSerif", Font.BOLD, 14));
 		lblContratosTxt.setForeground(oscuroBarra);
 		lblContratosTxt.setBounds(18, 34, 175, 26);
 		panelInfo.add(lblContratosTxt);
 
-		JLabel lblEstadoTxt = new JLabel("estado: " + ((cl != null && cl.isDeudor()) ? "DEUDOR" : "AL DIA"));
+		JLabel lblEstadoTxt = new JLabel("Estado: " + ((cl != null && cl.isDeudor()) ? "DEUDOR" : "AL DÍA"));
 		lblEstadoTxt.setFont(new Font("SansSerif", Font.BOLD, 14));
 		lblEstadoTxt.setForeground((cl != null && cl.isDeudor()) ? new Color(190, 40, 40) : new Color(34, 139, 34));
 		lblEstadoTxt.setBounds(200, 34, 175, 26);
 		panelInfo.add(lblEstadoTxt);
 
-		JLabel lblDeudaTxt = new JLabel("deuda: RD$ " + String.format(java.util.Locale.US, "%.2f", totalDeuda));
+		JLabel lblDeudaTxt = new JLabel("Deuda: RD$ " + String.format(java.util.Locale.US, "%.2f", totalDeuda));
 		lblDeudaTxt.setFont(new Font("SansSerif", Font.BOLD, 14));
 		lblDeudaTxt.setForeground(naranjaOrange);
 		lblDeudaTxt.setBounds(380, 34, 215, 26);
 		panelInfo.add(lblDeudaTxt);
 
-		JButton btnPlanes = new JButton("Planes Disponibles");
+		JButton btnPlanes = new JButton("Planes disponibles");
 		btnPlanes.setBackground(naranjaOrange);
 		btnPlanes.setForeground(Color.WHITE);
 		btnPlanes.setFont(new Font("SansSerif", Font.BOLD, 13));
@@ -222,7 +200,7 @@ public class PCliente extends JFrame
 		});
 		panel.add(btnPlanes);
 
-		JButton btnContratos = new JButton("Mis Contratos");
+		JButton btnContratos = new JButton("Mis contratos");
 		btnContratos.setBackground(oscuroBarra);
 		btnContratos.setForeground(Color.WHITE);
 		btnContratos.setFont(new Font("SansSerif", Font.BOLD, 13));
@@ -262,7 +240,7 @@ public class PCliente extends JFrame
 		lblUser.setFont(new Font("SansSerif", Font.PLAIN, 12));
 		panelFooter.add(lblUser, BorderLayout.WEST);
 
-		JLabel lblSalir = new JLabel("CERRAR SESION");
+		JLabel lblSalir = new JLabel("CERRAR SESIÓN");
 		lblSalir.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		lblSalir.addMouseListener(new MouseAdapter() {
 			@Override
@@ -278,19 +256,13 @@ public class PCliente extends JFrame
 		panelFooter.add(lblSalir, BorderLayout.EAST);
 	}
 
-	private float calcularDeuda()
-	{
+	private float calcularDeuda() {
 		float suma = 0.0f;
-		if(cl != null && cl.getContratos() != null) 
-		{
-			for(Contrato ct : cl.getContratos()) 
-			{
-				if(ct.getFacturas() != null) 
-				{
-					for(Factura f : ct.getFacturas()) 
-					{
-						if(!f.isPagada()) 
-						{
+		if (cl != null && cl.getContratos() != null) {
+			for (Contrato ct : cl.getContratos()) {
+				if (ct.getFacturas() != null) {
+					for (Factura f : ct.getFacturas()) {
+						if (!f.isPagada()) {
 							suma += f.getTotal();
 						}
 					}
@@ -300,35 +272,27 @@ public class PCliente extends JFrame
 		return suma;
 	}
 
-	private void mostrarPlanesDisponibles()
-	{
+	private void mostrarPlanesDisponibles() {
 		ArrayList<Plan> planes = Orange.getInstancia().getPlanes();
 		DefaultListModel<String> modelo = new DefaultListModel<>();
-		for(Plan p : planes) 
-		{
+		for (Plan p : planes) {
 			float conItbis = p.getPrecio() * (1.0f + Orange.ITBIS);
 			boolean yaTiene = (cl != null) && cl.planContratado(p);
 			modelo.addElement(p.getCodigo() + " - " + p.getNombre() + " | RD$ " + String.format(java.util.Locale.US, "%.2f", conItbis) + (yaTiene ? " [Contratado]" : ""));
 		}
-		abrirLista("Planes Disponibles", modelo);
+		abrirLista("Planes disponibles", modelo);
 	}
 
-	private void mostrarDeudas()
-	{
+	private void mostrarDeudas() {
 		DefaultListModel<String> modelo = new DefaultListModel<>();
 		DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 		float total = 0.0f;
 
-		if(cl != null && cl.getContratos() != null) 
-		{
-			for(Contrato ct : cl.getContratos()) 
-			{
-				if(ct.getFacturas() != null) 
-				{
-					for(Factura f : ct.getFacturas()) 
-					{
-						if(!f.isPagada()) 
-						{
+		if (cl != null && cl.getContratos() != null) {
+			for (Contrato ct : cl.getContratos()) {
+				if (ct.getFacturas() != null) {
+					for (Factura f : ct.getFacturas()) {
+						if (!f.isPagada()) {
 							total += f.getTotal();
 							String fTxt = (f.getFecha() != null) ? f.getFecha().format(fmt) : "-";
 							modelo.addElement("Contrato " + ct.getCodigo() + " | Factura " + f.getCodigo() + " | Vence: " + fTxt + " | RD$ " + String.format(java.util.Locale.US, "%.2f", f.getTotal()));
@@ -338,18 +302,16 @@ public class PCliente extends JFrame
 			}
 		}
 
-		if(modelo.isEmpty()) 
-		{
-			JOptionPane.showMessageDialog(null, "No tienes deudas pendientes", "Deudas", JOptionPane.INFORMATION_MESSAGE);
+		if (modelo.isEmpty()) {
+			JOptionPane.showMessageDialog(null, "No tienes deudas pendientes.", "Deudas", JOptionPane.INFORMATION_MESSAGE);
 			return;
 		}
 
 		modelo.addElement("TOTAL PENDIENTE: RD$ " + String.format(java.util.Locale.US, "%.2f", total));
-		abrirLista("Deudas Pendientes", modelo);
+		abrirLista("Deudas pendientes", modelo);
 	}
 
-	private void abrirLista(String titulo, DefaultListModel<String> modelo)
-	{
+	private void abrirLista(String titulo, DefaultListModel<String> modelo) {
 		JDialog dlg = new JDialog(this, titulo, true);
 		dlg.setSize(600, 320);
 		dlg.setLocationRelativeTo(this);

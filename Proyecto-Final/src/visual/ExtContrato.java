@@ -65,7 +65,7 @@ public class ExtContrato extends JDialog {
 	public ExtContrato(Contrato aux) {
 		ct = aux;
 		setResizable(false);
-		setTitle("Orange - Extender Contrato");
+		setTitle("Orange - Extender contrato");
 		setBounds(100, 100, 590, 445);
 		setLocationRelativeTo(null);
 		getContentPane().setLayout(new BorderLayout());
@@ -77,12 +77,12 @@ public class ExtContrato extends JDialog {
 		panelHeader.setBorder(new EmptyBorder(12, 20, 12, 20));
 		getContentPane().add(panelHeader, BorderLayout.NORTH);
 
-		JLabel lblTitulo = new JLabel("Orange - Extender Contrato");
+		JLabel lblTitulo = new JLabel("Orange - Extender contrato");
 		lblTitulo.setForeground(Color.WHITE);
 		lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 20));
 		panelHeader.add(lblTitulo, BorderLayout.WEST);
 
-		JLabel lblSub = new JLabel("ampliacion de plazo");
+		JLabel lblSub = new JLabel("Ampliación de plazo");
 		lblSub.setForeground(new Color(255, 235, 215));
 		lblSub.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		lblSub.setHorizontalAlignment(SwingConstants.RIGHT);
@@ -97,7 +97,7 @@ public class ExtContrato extends JDialog {
 		panelTop.setBackground(Color.WHITE);
 		panelTop.setBorder(BorderFactory.createCompoundBorder(
 				BorderFactory.createMatteBorder(0, 4, 0, 0, naranjaOrange),
-				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "contrato seleccionado", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
+				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "Contrato seleccionado", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
 		));
 		contentPanel.add(panelTop, BorderLayout.NORTH);
 
@@ -114,7 +114,7 @@ public class ExtContrato extends JDialog {
 		panel.setBackground(Color.WHITE);
 		panel.setBorder(BorderFactory.createCompoundBorder(
 				BorderFactory.createMatteBorder(0, 4, 0, 0, oscuroBarra),
-				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "detalles y extension", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
+				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "Detalles y extensión", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
 		));
 		contentPanel.add(panel, BorderLayout.CENTER);
 		panel.setLayout(null);
@@ -124,27 +124,27 @@ public class ExtContrato extends JDialog {
 		lblNewLabel_1.setBounds(14, 16, 85, 24);
 		panel.add(lblNewLabel_1);
 
-		JLabel lblServicioDeTelefono = new JLabel("Servicio de Telefono:");
+		JLabel lblServicioDeTelefono = new JLabel("Servicio de teléfono:");
 		lblServicioDeTelefono.setFont(new Font("SansSerif", Font.BOLD, 12));
 		lblServicioDeTelefono.setBounds(14, 48, 145, 24);
 		panel.add(lblServicioDeTelefono);
 
-		JLabel lblServicioDeHogar = new JLabel("Servicio de Hogar:");
+		JLabel lblServicioDeHogar = new JLabel("Servicio de hogar:");
 		lblServicioDeHogar.setFont(new Font("SansSerif", Font.BOLD, 12));
 		lblServicioDeHogar.setBounds(14, 80, 145, 24);
 		panel.add(lblServicioDeHogar);
 
-		JLabel lblServicioDeCable = new JLabel("Servicio de Cable:");
+		JLabel lblServicioDeCable = new JLabel("Servicio de cable:");
 		lblServicioDeCable.setFont(new Font("SansSerif", Font.BOLD, 12));
 		lblServicioDeCable.setBounds(14, 112, 145, 24);
 		panel.add(lblServicioDeCable);
 
-		JLabel lblFechaDeIngreso = new JLabel("Fecha de Ingreso:");
+		JLabel lblFechaDeIngreso = new JLabel("Fecha de ingreso:");
 		lblFechaDeIngreso.setFont(new Font("SansSerif", Font.BOLD, 12));
 		lblFechaDeIngreso.setBounds(14, 148, 130, 24);
 		panel.add(lblFechaDeIngreso);
 
-		JLabel lblNuevaFecha = new JLabel("Nueva Fecha:");
+		JLabel lblNuevaFecha = new JLabel("Nueva fecha:");
 		lblNuevaFecha.setFont(new Font("SansSerif", Font.BOLD, 12));
 		lblNuevaFecha.setBounds(14, 184, 100, 24);
 		panel.add(lblNuevaFecha);
@@ -174,7 +174,7 @@ public class ExtContrato extends JDialog {
 		lblIng.setBounds(148, 148, 105, 24);
 		panel.add(lblIng);
 
-		JLabel lblFechaDeFinalizacion = new JLabel("Fecha de Finalizacion:");
+		JLabel lblFechaDeFinalizacion = new JLabel("Fecha de finalización:");
 		lblFechaDeFinalizacion.setFont(new Font("SansSerif", Font.BOLD, 12));
 		lblFechaDeFinalizacion.setBounds(265, 148, 140, 24);
 		panel.add(lblFechaDeFinalizacion);
@@ -236,7 +236,7 @@ public class ExtContrato extends JDialog {
 				int meses = Integer.parseInt(spnCambio.getValue().toString());
 				ct.setFechaFin(ct.getFechaFin().plusMonths(meses));
 				Orange.getInstancia().guardarArchivo();
-				JOptionPane.showMessageDialog(null, "Contrato extendido correctamente.", "INFORMACION", JOptionPane.INFORMATION_MESSAGE);
+				JOptionPane.showMessageDialog(null, "Contrato extendido correctamente.", "Información", JOptionPane.INFORMATION_MESSAGE);
 				dispose();
 			}
 		});
@@ -272,7 +272,7 @@ public class ExtContrato extends JDialog {
 		if (ct == null) {
 			return;
 		}
-		
+
 		lblContrato.setText(ct.getCodigo());
 		if (ct.getPlan() != null) {
 			lblPlan.setText(ct.getPlan().toString());
