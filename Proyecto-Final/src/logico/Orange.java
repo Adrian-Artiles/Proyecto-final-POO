@@ -18,7 +18,7 @@ public class Orange implements Serializable
 	private ArrayList<Empleado> empleados;
 	private ArrayList<Persona> usuarios;
 	private ArrayList<Contrato> contratos;
-	ArrayList<Servicio> servicios;
+	private ArrayList<Servicio> servicios;
 	private ArrayList<Plan> planes;
 	private ArrayList<Factura> ventas;
 	private static Orange o = null;
