@@ -33,7 +33,7 @@ public class InternetHogar extends Servicio {
 	@Override
 	public String toString()
 	{
-		return "Velocidad: " + velocidadSubida + "/" + velocidadBajada + " MBps " + "(RD$ " + precio + ")";
+		return "Velocidad: " + velocidadSubida + "/" + velocidadBajada + " Mbps " + "(RD$ " + precio + ")";
 	}
     
     

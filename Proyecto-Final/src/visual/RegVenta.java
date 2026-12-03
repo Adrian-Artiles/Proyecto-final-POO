@@ -1,18 +1,20 @@
 package visual;
 
 import java.awt.BorderLayout;
-
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.SystemColor;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.text.ParseException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Locale;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -21,9 +23,11 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JSpinner;
+import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.SwingConstants;
+import javax.swing.UIManager;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.TitledBorder;
 import javax.swing.event.ChangeEvent;
@@ -37,9 +41,6 @@ import logico.Factura;
 import logico.Orange;
 import logico.Plan;
 import logico.Validador;
-import javax.swing.UIManager;
-import javax.swing.JTextArea;
-import java.awt.SystemColor;
 
 public class RegVenta extends JDialog {
 
@@ -101,7 +102,7 @@ public class RegVenta extends JDialog {
 		lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 20));
 		panelHeader.add(lblTitulo, BorderLayout.WEST);
 
-		JLabel lblSub = new JLabel("contratos y facturas");
+		JLabel lblSub = new JLabel("Contratos y facturas");
 		lblSub.setForeground(new Color(255, 235, 215));
 		lblSub.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		lblSub.setHorizontalAlignment(SwingConstants.RIGHT);
@@ -116,99 +117,95 @@ public class RegVenta extends JDialog {
 		panelSeleccion.setBackground(Color.WHITE);
 		panelSeleccion.setBorder(BorderFactory.createCompoundBorder(
 				BorderFactory.createMatteBorder(0, 4, 0, 0, naranjaOrange),
-				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "cliente y plan", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
+				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "Cliente y plan", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
 		));
 		contentPanel.add(panelSeleccion, BorderLayout.NORTH);
 		panelSeleccion.setLayout(new GridLayout(4, 3, 10, 8));
 
-		JLabel lblBuscar1 = new JLabel("Buscar Cliente (c\u00E9dula):");
+		JLabel lblBuscar1 = new JLabel("Buscar Cliente (C茅dula):");
 		lblBuscar1.setFont(new Font("SansSerif", Font.BOLD, 13));
 		panelSeleccion.add(lblBuscar1);
-		
+
 		txtCed = new JTextField();
 		panelSeleccion.add(txtCed);
 		txtCed.setColumns(10);
-		
+
 		btnBuscar1 = new JButton("Buscar");
 		btnBuscar1.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				String ced = txtCed.getText().trim();
-				
-				if (ced.isEmpty()) 
-				{
-					JOptionPane.showMessageDialog(null, "Digite una c閐ula para buscar porfavor", "ERROR", JOptionPane.ERROR_MESSAGE);
+
+				if (ced.isEmpty()) {
+					JOptionPane.showMessageDialog(null, "Digite una c茅dula para buscar, por favor", "ERROR", JOptionPane.ERROR_MESSAGE);
 					return;
 				}
 
-				if ((cl = Orange.getInstancia().buscarClienteByCedula(ced)) != null) 
-				{
+				if ((cl = Orange.getInstancia().buscarClienteByCedula(ced)) != null) {
 					lblCliente.setText(cl.toString());
 					btnContrato.setEnabled(true);
 					txtPCod.setEnabled(true);
 					btnBuscar2.setEnabled(true);
 					pl = null;
 					lblPlan.setText("-");
+					txtDesc.setText("");
 					resetearContrato();
-				} 
-				else 
-				{
+				} else {
 					lblCliente.setText("-");
 					btnContrato.setEnabled(false);
 					txtPCod.setEnabled(false);
 					btnBuscar2.setEnabled(false);
 					pl = null;
 					lblPlan.setText("-");
+					txtDesc.setText("");
 					resetearContrato();
-					JOptionPane.showMessageDialog(null, "No se encontro ning鷑 cliente con esa c閐ula", "ERROR", JOptionPane.ERROR_MESSAGE);
+					JOptionPane.showMessageDialog(null, "No se encontr贸 ning煤n cliente con esa c茅dula", "ERROR", JOptionPane.ERROR_MESSAGE);
 				}
 			}
 		});
 		panelSeleccion.add(btnBuscar1);
-		
+
 		JLabel lblNewLabel = new JLabel("Cliente:");
 		panelSeleccion.add(lblNewLabel);
-		
+
 		lblCliente = new JLabel("-");
 		panelSeleccion.add(lblCliente);
-		
+
 		JLabel noexiste = new JLabel("");
 		panelSeleccion.add(noexiste);
 
-		JLabel lblBuscar2 = new JLabel("Buscar Plan (C\u00F3digo):");
+		JLabel lblBuscar2 = new JLabel("Buscar Plan (C贸digo):");
 		lblBuscar2.setFont(new Font("SansSerif", Font.BOLD, 13));
 		panelSeleccion.add(lblBuscar2);
-		
+
 		txtPCod = new JTextField();
 		txtPCod.setEnabled(false);
 		panelSeleccion.add(txtPCod);
 		txtPCod.setColumns(10);
-		
+
 		btnBuscar2 = new JButton("Buscar");
 		btnBuscar2.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				String cod = txtPCod.getText().trim();
-				if (cod.isEmpty()) 
-				{
-					JOptionPane.showMessageDialog(null, "Digite un c骴igo de plan para buscar", "ERROR", JOptionPane.ERROR_MESSAGE);
+				if (cod.isEmpty()) {
+					JOptionPane.showMessageDialog(null, "Digite un c贸digo de plan para buscar", "ERROR", JOptionPane.ERROR_MESSAGE);
 					return;
 				}
 
-				if ((pl = Orange.getInstancia().buscarPlanByCodigo(cod)) == null) 
-				{
+				if ((pl = Orange.getInstancia().buscarPlanByCodigo(cod)) == null) {
 					lblPlan.setText("-");
+					txtDesc.setText("");
 					resetearContrato();
-					JOptionPane.showMessageDialog(null, "No existe un Plan con ese c骴igo", "ERROR", JOptionPane.ERROR_MESSAGE);
+					JOptionPane.showMessageDialog(null, "No existe un Plan con ese c贸digo", "ERROR", JOptionPane.ERROR_MESSAGE);
 					return;
-				}
-				else if (cl.planContratado(pl)) 
-				{
+				} else if (cl.planContratado(pl)) {
 					pl = null;
 					lblPlan.setText("-");
+					txtDesc.setText("");
 					resetearContrato();
 					JOptionPane.showMessageDialog(null, "El cliente ya cuenta con este plan contratado", "ERROR", JOptionPane.ERROR_MESSAGE);
 					return;
 				}
-				
+
 				txtDesc.setText(pl.getDescripcion());
 				lblPlan.setText(pl.getNombre());
 				spnPlazo.setEnabled(true);
@@ -218,10 +215,10 @@ public class RegVenta extends JDialog {
 		});
 		btnBuscar2.setEnabled(false);
 		panelSeleccion.add(btnBuscar2);
-		
+
 		JLabel lblNewLabel_2 = new JLabel("Plan:");
 		panelSeleccion.add(lblNewLabel_2);
-		
+
 		lblPlan = new JLabel("-");
 		panelSeleccion.add(lblPlan);
 
@@ -229,32 +226,32 @@ public class RegVenta extends JDialog {
 		panelContrato.setBackground(Color.WHITE);
 		panelContrato.setBorder(BorderFactory.createCompoundBorder(
 				BorderFactory.createMatteBorder(0, 4, 0, 0, oscuroBarra),
-				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "datos del contrato", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
+				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "Datos del contrato", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
 		));
 		contentPanel.add(panelContrato, BorderLayout.CENTER);
 		panelContrato.setLayout(null);
 
-		JLabel lblCodigo = new JLabel("codigo:");
+		JLabel lblCodigo = new JLabel("C贸digo:");
 		lblCodigo.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblCodigo.setBounds(17, 25, 130, 28);
 		panelContrato.add(lblCodigo);
 
-		JLabel lblPlazo = new JLabel("plazo (meses):");
+		JLabel lblPlazo = new JLabel("Plazo (meses):");
 		lblPlazo.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblPlazo.setBounds(17, 67, 130, 28);
 		panelContrato.add(lblPlazo);
 
-		JLabel lblDesde = new JLabel("desde:");
+		JLabel lblDesde = new JLabel("Desde:");
 		lblDesde.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblDesde.setBounds(281, 67, 55, 28);
 		panelContrato.add(lblDesde);
 
-		JLabel lblHasta = new JLabel("hasta:");
+		JLabel lblHasta = new JLabel("Hasta:");
 		lblHasta.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblHasta.setBounds(456, 67, 50, 28);
 		panelContrato.add(lblHasta);
 
-		JLabel lblCuotaMensual = new JLabel("factura mensual:");
+		JLabel lblCuotaMensual = new JLabel("Factura mensual:");
 		lblCuotaMensual.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblCuotaMensual.setBounds(17, 111, 130, 28);
 		panelContrato.add(lblCuotaMensual);
@@ -276,7 +273,7 @@ public class RegVenta extends JDialog {
 			}
 		});
 		spnPlazo.setEnabled(false);
-		spnPlazo.setModel(new SpinnerNumberModel(new Integer(1), new Integer(1), null, new Integer(1)));
+		spnPlazo.setModel(new SpinnerNumberModel(1, 1, null, 1));
 		spnPlazo.setBounds(151, 67, 116, 28);
 		panelContrato.add(spnPlazo);
 
@@ -296,7 +293,7 @@ public class RegVenta extends JDialog {
 		panelContrato.add(txtFFinal);
 		txtFFinal.setColumns(10);
 
-		JLabel lblPrecioTotal = new JLabel("precio total (RD$):");
+		JLabel lblPrecioTotal = new JLabel("Precio total (RD$):");
 		lblPrecioTotal.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblPrecioTotal.setBounds(17, 155, 130, 28);
 		panelContrato.add(lblPrecioTotal);
@@ -319,12 +316,12 @@ public class RegVenta extends JDialog {
 		txtTotal.setColumns(10);
 		txtTotal.setBounds(151, 155, 116, 32);
 		panelContrato.add(txtTotal);
-		
-		JLabel lblDescripcin = new JLabel("Descripci\u00F3n:");
+
+		JLabel lblDescripcin = new JLabel("Descripci贸n:");
 		lblDescripcin.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblDescripcin.setBounds(17, 196, 130, 28);
 		panelContrato.add(lblDescripcin);
-		
+
 		txtDesc = new JTextArea();
 		txtDesc.setForeground(Color.BLACK);
 		txtDesc.setBackground(UIManager.getColor("Button.background"));
@@ -340,7 +337,7 @@ public class RegVenta extends JDialog {
 		buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT, 10, 8));
 		getContentPane().add(buttonPane, BorderLayout.SOUTH);
 
-		btnGen = new JButton("generar contrato y facturas");
+		btnGen = new JButton("Generar contrato y facturas");
 		btnGen.setBackground(naranjaOrange);
 		btnGen.setForeground(Color.WHITE);
 		btnGen.setFont(new Font("SansSerif", Font.BOLD, 13));
@@ -349,15 +346,25 @@ public class RegVenta extends JDialog {
 		btnGen.setEnabled(false);
 		btnGen.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				try {
+					spnPlazo.commitEdit();
+				} catch (ParseException ex) {
+					// Si el texto no es v谩lido, Validador lo manejar谩
+				}
+				calcularPrecio();
+
 				if (!validarVenta()) {
 					return;
 				}
 
-				Contrato nuevo = new Contrato(txtCod.getText(), cl,
-						LocalDate.parse(txtFInicio.getText(), formato), LocalDate.parse(txtFFinal.getText(), formato),
-						Float.parseFloat(txtMensual.getText()), pl, genFact());
+				LocalDate fechaInicio = LocalDate.parse(txtFInicio.getText(), formato);
+				LocalDate fechaFin = LocalDate.parse(txtFFinal.getText(), formato);
+				float cuotaMensual = Float.parseFloat(txtMensual.getText());
+
+				Contrato nuevo = new Contrato(txtCod.getText(), cl, fechaInicio, fechaFin, cuotaMensual, pl, genFact());
 
 				cl.agregarContrato(nuevo);
+				cl.setDeudor(!cl.clientePago());
 
 				if (emp instanceof Comercial) {
 					((Comercial) emp).setVentas(((Comercial) emp).getVentas() + 1);
@@ -365,18 +372,20 @@ public class RegVenta extends JDialog {
 
 				Orange.getInstancia().regContrato(nuevo);
 
-				JOptionPane.showMessageDialog(null, "Contrato y facturas generados con exito.", "INFORMACION", JOptionPane.INFORMATION_MESSAGE);
+				JOptionPane.showMessageDialog(null, "Contrato y facturas generados con 茅xito.", "INFORMACI脫N", JOptionPane.INFORMATION_MESSAGE);
 				limpiarCampos();
 			}
 		});
-		
+
 		btnContrato = new JButton("Listar Contratos");
 		btnContrato.setEnabled(false);
 		btnContrato.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				ListContratos lc = new ListContratos(cl, emp);
-				lc.setModal(true);
-				lc.setVisible(true);
+				if (cl != null) {
+					ListContratos lc = new ListContratos(cl, emp);
+					lc.setModal(true);
+					lc.setVisible(true);
+				}
 			}
 		});
 		buttonPane.add(btnContrato);
@@ -384,7 +393,7 @@ public class RegVenta extends JDialog {
 		buttonPane.add(btnGen);
 		getRootPane().setDefaultButton(btnGen);
 
-		JButton cancelButton = new JButton("cancelar");
+		JButton cancelButton = new JButton("Cancelar");
 		cancelButton.setBackground(oscuroBarra);
 		cancelButton.setForeground(Color.WHITE);
 		cancelButton.setFont(new Font("SansSerif", Font.BOLD, 13));
@@ -402,23 +411,20 @@ public class RegVenta extends JDialog {
 	}
 
 	private boolean validarVenta() {
-		if (cl == null) 
-		{
-			JOptionPane.showMessageDialog(null, "debes buscar un cliente primero", "ERROR", JOptionPane.ERROR_MESSAGE);
+		if (cl == null) {
+			JOptionPane.showMessageDialog(null, "Debes buscar un cliente primero", "ERROR", JOptionPane.ERROR_MESSAGE);
 			return false;
 		}
-		if (pl == null) 
-		{
-			JOptionPane.showMessageDialog(null, "debe buscar un plan primero", "ERROR", JOptionPane.ERROR_MESSAGE);
+		if (pl == null) {
+			JOptionPane.showMessageDialog(null, "Debe buscar un plan primero", "ERROR", JOptionPane.ERROR_MESSAGE);
 			return false;
 		}
-		if (!Validador.numeroIntValido(spnPlazo.getValue().toString(), "plazo")) 
-		{
+		if (!Validador.numeroIntValido(spnPlazo.getValue().toString(), "Plazo")) {
 			return false;
 		}
 		int meses = Integer.parseInt(spnPlazo.getValue().toString());
 		if (meses <= 0) {
-			JOptionPane.showMessageDialog(null, "el plazo debe ser al menos de 1 mes", "ERROR", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(null, "El plazo debe ser al menos de 1 mes", "ERROR", JOptionPane.ERROR_MESSAGE);
 			return false;
 		}
 		return true;
@@ -457,12 +463,15 @@ public class RegVenta extends JDialog {
 	protected ArrayList<Factura> genFact() {
 		ArrayList<Factura> f = new ArrayList<>();
 		int lim = Integer.parseInt(spnPlazo.getValue().toString());
+		LocalDate base = LocalDate.parse(txtFInicio.getText(), formato);
 
 		for (int i = 0; i < lim; i++) {
-			Factura nueva = new Factura("FT-" + (Orange.generarCodFact < 10 ? "00" : Orange.generarCodFact < 100 ? "0" : "") + Orange.generarCodFact,
+			Factura nueva = new Factura(
+					"FT-" + (Orange.generarCodFact < 10 ? "00" : Orange.generarCodFact < 100 ? "0" : "") + Orange.generarCodFact,
 					pl,
-					LocalDate.now().plusMonths(i + 1),
-					pl.getPrecio());
+					base.plusMonths(i + 1),
+					pl.getPrecio()
+			);
 
 			f.add(nueva);
 			Orange.getInstancia().regFactura(nueva);
@@ -472,23 +481,23 @@ public class RegVenta extends JDialog {
 	}
 
 	protected void calcularPrecio() {
-		if (pl == null) 
-		{
+		if (pl == null) {
 			return;
 		}
 
 		float precio = pl.getPrecio();
 		float impuesto = precio * Orange.ITBIS;
 		int meses = Integer.parseInt(spnPlazo.getValue().toString());
+		LocalDate base = LocalDate.parse(txtFInicio.getText(), formato);
 
-		txtMensual.setText(String.format(java.util.Locale.US, "%.2f", precio + impuesto));
-		txtTotal.setText(String.format(java.util.Locale.US, "%.2f", (precio + impuesto) * meses));
-		txtFFinal.setText(LocalDate.now().plusMonths(meses).format(formato).toString());
+		txtMensual.setText(String.format(Locale.US, "%.2f", precio + impuesto));
+		txtTotal.setText(String.format(Locale.US, "%.2f", (precio + impuesto) * meses));
+		txtFFinal.setText(base.plusMonths(meses).format(formato));
 	}
 
-	private void llenarCampos() 
-	{
-		txtFInicio.setText(LocalDate.now().format(formato));
-		txtFFinal.setText(LocalDate.now().plusMonths(Integer.parseInt(spnPlazo.getValue().toString())).format(formato));
+	private void llenarCampos() {
+		LocalDate hoy = LocalDate.now();
+		txtFInicio.setText(hoy.format(formato));
+		txtFFinal.setText(hoy.plusMonths(Integer.parseInt(spnPlazo.getValue().toString())).format(formato));
 	}
 }

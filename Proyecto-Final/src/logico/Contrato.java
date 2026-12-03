@@ -14,7 +14,7 @@ public class Contrato implements Serializable
 		return "[Contrato " + codigo + "] Plan: " + plan.getNombre() 
 	               + " | Inicio: " + fechaIng.format(formato)
 	               + " | Fin: " + fechaFin.format(formato) 
-	               + (verificarContrato() ? " | Estado: Activo | Facturas Vencidas: " + facturasVencidas() : " | Estado: Inactivo");
+	               + (verificarContrato() ? " | Estado: Activo | Facturas vencidas: " + facturasVencidas() : " | Estado: Inactivo");
 	}
 
 	/**

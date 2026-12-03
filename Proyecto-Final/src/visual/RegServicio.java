@@ -94,7 +94,7 @@ public class RegServicio extends JDialog {
 		lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 20));
 		panelHeader.add(lblTitulo, BorderLayout.WEST);
 
-		JLabel lblSub = new JLabel("registro y consulta");
+		JLabel lblSub = new JLabel("Registro y consulta");
 		lblSub.setForeground(new Color(255, 235, 215));
 		lblSub.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		lblSub.setHorizontalAlignment(SwingConstants.RIGHT);
@@ -122,11 +122,11 @@ public class RegServicio extends JDialog {
 		panelTipo.setBackground(Color.WHITE);
 		panelTipo.setBorder(BorderFactory.createCompoundBorder(
 				BorderFactory.createMatteBorder(0, 4, 0, 0, naranjaOrange),
-				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "tipo de servicio", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
+				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "Tipo de servicio", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
 				));
 		panelSuperior.add(panelTipo, BorderLayout.NORTH);
 
-		rdbtnTel = new JRadioButton("Telefono");
+		rdbtnTel = new JRadioButton("Teléfono");
 		rdbtnTel.setBackground(Color.WHITE);
 		rdbtnTel.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		rdbtnTel.addActionListener(new ActionListener() {
@@ -165,27 +165,27 @@ public class RegServicio extends JDialog {
 		panelDatos.setBackground(Color.WHITE);
 		panelDatos.setBorder(BorderFactory.createCompoundBorder(
 				BorderFactory.createMatteBorder(0, 4, 0, 0, oscuroBarra),
-				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "datos del servicio", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
+				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "Datos del servicio", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
 				));
 		panelSuperior.add(panelDatos, BorderLayout.CENTER);
 		panelDatos.setLayout(null);
 
-		JLabel lblCodigo = new JLabel("codigo:");
+		JLabel lblCodigo = new JLabel("Código:");
 		lblCodigo.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblCodigo.setBounds(16, 16, 203, 25);
 		panelDatos.add(lblCodigo);
 
-		JLabel lblPrecio = new JLabel("precio (RD$):");
+		JLabel lblPrecio = new JLabel("Precio (RD$):");
 		lblPrecio.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblPrecio.setBounds(16, 48, 203, 25);
 		panelDatos.add(lblPrecio);
 
-		lblExtra1 = new JLabel("minutos de llamada:");
+		lblExtra1 = new JLabel("Minutos de llamada:");
 		lblExtra1.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblExtra1.setBounds(16, 80, 203, 25);
 		panelDatos.add(lblExtra1);
 
-		lblExtra2 = new JLabel("datos (en GB):");
+		lblExtra2 = new JLabel("Datos (en GB):");
 		lblExtra2.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblExtra2.setBounds(16, 112, 203, 25);
 		panelDatos.add(lblExtra2);
@@ -224,7 +224,7 @@ public class RegServicio extends JDialog {
 		spinner2.setBounds(231, 112, 240, 25);
 		panelDatos.add(spinner2);
 
-		rdbtnHD = new JRadioButton("incluir HD");
+		rdbtnHD = new JRadioButton("Incluir HD");
 		rdbtnHD.setBackground(Color.WHITE);
 		rdbtnHD.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		rdbtnHD.setVisible(false);
@@ -235,7 +235,7 @@ public class RegServicio extends JDialog {
 		panelLista.setBackground(Color.WHITE);
 		panelLista.setBorder(BorderFactory.createCompoundBorder(
 				BorderFactory.createMatteBorder(0, 4, 0, 0, naranjaOrange),
-				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "servicios registrados", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
+				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "Servicios registrados", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
 				));
 		panelLista.setLayout(new BorderLayout());
 		contentPanel.add(panelLista, BorderLayout.CENTER);
@@ -280,7 +280,7 @@ public class RegServicio extends JDialog {
 		buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT, 10, 8));
 		getContentPane().add(buttonPane, BorderLayout.SOUTH);
 
-		btnCrear = new JButton("crear");
+		btnCrear = new JButton("Crear");
 		btnCrear.setBackground(naranjaOrange);
 		btnCrear.setForeground(Color.WHITE);
 		btnCrear.setFont(new Font("SansSerif", Font.BOLD, 13));
@@ -288,7 +288,7 @@ public class RegServicio extends JDialog {
 		btnCrear.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		btnCrear.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				if (!Validador.numeroFloatValido(ftxtPrecio.getValue().toString(), "precio")) {
+				if (!Validador.numeroFloatValido(ftxtPrecio.getValue().toString(), "Precio")) {
 					return;
 				}
 				if (!Validador.numeroIntValido(spinner1.getValue().toString(), lblExtra1.getText().replace(":", ""))) {
@@ -314,7 +314,7 @@ public class RegServicio extends JDialog {
 					}
 
 					Orange.getInstancia().regServicio(s);
-					JOptionPane.showMessageDialog(null, "servicio registrado correctamente", "INFORMACION", JOptionPane.INFORMATION_MESSAGE);
+					JOptionPane.showMessageDialog(null, "Servicio registrado correctamente", "INFORMACIÓN", JOptionPane.INFORMATION_MESSAGE);
 					actualizarCodigo();
 				}
 				else 
@@ -337,7 +337,7 @@ public class RegServicio extends JDialog {
 					}
 
 					Orange.getInstancia().guardarArchivo();
-					JOptionPane.showMessageDialog(null, "servicio modificado correctamente", "INFORMACION", JOptionPane.INFORMATION_MESSAGE);
+					JOptionPane.showMessageDialog(null, "Servicio modificado correctamente", "INFORMACIÓN", JOptionPane.INFORMATION_MESSAGE);
 				}
 				
 				cargarListaServicios();
@@ -370,7 +370,7 @@ public class RegServicio extends JDialog {
 					}
 
 					if (enUso) {
-						JOptionPane.showMessageDialog(null, "no se puede eliminar un servicio asignado a un plan", "ERROR", JOptionPane.ERROR_MESSAGE);
+						JOptionPane.showMessageDialog(null, "No se puede eliminar un servicio asignado a un plan", "ERROR", JOptionPane.ERROR_MESSAGE);
 						return;
 					}
 
@@ -378,7 +378,7 @@ public class RegServicio extends JDialog {
 					if (resp == JOptionPane.YES_OPTION) {
 						Orange.getInstancia().getServicios().remove(serv);
 						Orange.getInstancia().guardarArchivo();
-						JOptionPane.showMessageDialog(null, "servicio eliminado correctamente", "INFORMACION", JOptionPane.INFORMATION_MESSAGE);
+						JOptionPane.showMessageDialog(null, "Servicio eliminado correctamente", "INFORMACIÓN", JOptionPane.INFORMATION_MESSAGE);
 						cargarListaServicios();
 						limpiarCampos();
 					}
@@ -463,7 +463,7 @@ public class RegServicio extends JDialog {
 		rdbtnTel.setEnabled(true);
 		rdbtnHogar.setEnabled(true);
 		rdbtnCable.setEnabled(true);
-		btnCrear.setText("crear");
+		btnCrear.setText("Crear");
 		btnCancelar.setText("Salir");
 		btnEliminar.setVisible(false);
 		btnDetallar.setEnabled(false);
@@ -481,7 +481,7 @@ public class RegServicio extends JDialog {
 		{
 			String tipo = "Servicio";
 			if (s instanceof Telefono) {
-				tipo = "Telefono";
+				tipo = "Teléfono";
 			} else if (s instanceof InternetHogar) {
 				tipo = "Hogar";
 			} else if (s instanceof Cable) {
@@ -496,20 +496,20 @@ public class RegServicio extends JDialog {
 			lblExtra2.setVisible(true);
 			spinner2.setVisible(true);
 			rdbtnHD.setVisible(false);
-			lblExtra1.setText("minutos de llamada:");
+			lblExtra1.setText("Minutos de llamada:");
 			spinner1.setValue(0);
-			lblExtra2.setText("datos (en GB):");
+			lblExtra2.setText("Datos (en GB):");
 			spinner2.setValue(0);
 		} else if (rdbtnHogar.isSelected()) {
 			lblExtra2.setVisible(true);
 			spinner2.setVisible(true);
 			rdbtnHD.setVisible(false);
-			lblExtra1.setText("velocidad de subida (Mbps):");
+			lblExtra1.setText("Velocidad de subida (Mbps):");
 			spinner1.setValue(0);
-			lblExtra2.setText("velocidad de bajada (Mbps):");
+			lblExtra2.setText("Velocidad de bajada (Mbps):");
 			spinner2.setValue(0);
 		} else {
-			lblExtra1.setText("cantidad de canales:");
+			lblExtra1.setText("Cantidad de canales:");
 			spinner1.setValue(0);
 			rdbtnHD.setVisible(true);
 			lblExtra2.setVisible(false);

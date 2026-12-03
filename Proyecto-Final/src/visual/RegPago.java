@@ -90,7 +90,7 @@ public class RegPago extends JDialog {
 		lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 20));
 		panelHeader.add(lblTitulo, BorderLayout.WEST);
 
-		JLabel lblSub = new JLabel("cobro de cuotas");
+		JLabel lblSub = new JLabel("Cobro de cuotas");
 		lblSub.setForeground(new Color(255, 235, 215));
 		lblSub.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		lblSub.setHorizontalAlignment(SwingConstants.RIGHT);
@@ -105,12 +105,12 @@ public class RegPago extends JDialog {
 		panelSeleccion.setBackground(Color.WHITE);
 		panelSeleccion.setBorder(BorderFactory.createCompoundBorder(
 				BorderFactory.createMatteBorder(0, 4, 0, 0, naranjaOrange),
-				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "cliente y contrato", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
+				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "Cliente y contrato", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
 		));
 		contentPanel.add(panelSeleccion, BorderLayout.NORTH);
 		panelSeleccion.setLayout(new GridLayout(2, 2, 10, 8));
 
-		JLabel lblCliente = new JLabel("cliente:");
+		JLabel lblCliente = new JLabel("Cliente:");
 		lblCliente.setFont(new Font("SansSerif", Font.BOLD, 13));
 		panelSeleccion.add(lblCliente);
 
@@ -135,7 +135,7 @@ public class RegPago extends JDialog {
 		});
 		panelSeleccion.add(cbxCliente);
 
-		JLabel lblContrato = new JLabel("contrato:");
+		JLabel lblContrato = new JLabel("Contrato:");
 		lblContrato.setFont(new Font("SansSerif", Font.BOLD, 13));
 		panelSeleccion.add(lblContrato);
 
@@ -164,13 +164,13 @@ public class RegPago extends JDialog {
 		panelContrato.setBackground(Color.WHITE);
 		panelContrato.setBorder(BorderFactory.createCompoundBorder(
 				BorderFactory.createMatteBorder(0, 4, 0, 0, oscuroBarra),
-				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "detalle del contrato y cobro", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
+				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "Detalle del contrato y cobro", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
 		));
 		panelContrato.setPreferredSize(new Dimension(520, 225));
 		panelCentro.add(panelContrato, BorderLayout.NORTH);
 		panelContrato.setLayout(null);
 
-		JLabel lblCodigoTitulo = new JLabel("codigo:");
+		JLabel lblCodigoTitulo = new JLabel("Código:");
 		lblCodigoTitulo.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblCodigoTitulo.setBounds(14, 20, 85, 24);
 		panelContrato.add(lblCodigoTitulo);
@@ -180,7 +180,7 @@ public class RegPago extends JDialog {
 		lblCod.setBounds(105, 20, 120, 24);
 		panelContrato.add(lblCod);
 
-		JLabel lblDesdeTitulo = new JLabel("desde:");
+		JLabel lblDesdeTitulo = new JLabel("Desde:");
 		lblDesdeTitulo.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblDesdeTitulo.setBounds(245, 20, 65, 24);
 		panelContrato.add(lblDesdeTitulo);
@@ -190,7 +190,7 @@ public class RegPago extends JDialog {
 		lblDesde.setBounds(315, 20, 175, 24);
 		panelContrato.add(lblDesde);
 
-		JLabel lblEstadoTitulo = new JLabel("estado:");
+		JLabel lblEstadoTitulo = new JLabel("Estado:");
 		lblEstadoTitulo.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblEstadoTitulo.setBounds(14, 48, 85, 24);
 		panelContrato.add(lblEstadoTitulo);
@@ -200,7 +200,7 @@ public class RegPago extends JDialog {
 		lblEstado.setBounds(105, 48, 120, 24);
 		panelContrato.add(lblEstado);
 
-		JLabel lblHastaTitulo = new JLabel("hasta:");
+		JLabel lblHastaTitulo = new JLabel("Hasta:");
 		lblHastaTitulo.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblHastaTitulo.setBounds(245, 48, 65, 24);
 		panelContrato.add(lblHastaTitulo);
@@ -210,7 +210,7 @@ public class RegPago extends JDialog {
 		lblHasta.setBounds(315, 48, 175, 24);
 		panelContrato.add(lblHasta);
 
-		JLabel lblPlanTitulo = new JLabel("plan:");
+		JLabel lblPlanTitulo = new JLabel("Plan:");
 		lblPlanTitulo.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblPlanTitulo.setBounds(14, 78, 85, 24);
 		panelContrato.add(lblPlanTitulo);
@@ -220,7 +220,7 @@ public class RegPago extends JDialog {
 		lblPlan.setBounds(105, 78, 390, 24);
 		panelContrato.add(lblPlan);
 
-		JLabel lblFacturasAPagar = new JLabel("facturas a pagar (meses):");
+		JLabel lblFacturasAPagar = new JLabel("Facturas a pagar (meses):");
 		lblFacturasAPagar.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblFacturasAPagar.setBounds(14, 114, 195, 28);
 		panelContrato.add(lblFacturasAPagar);
@@ -239,7 +239,7 @@ public class RegPago extends JDialog {
 		spnPagar.setBounds(215, 114, 110, 28);
 		panelContrato.add(spnPagar);
 
-		JLabel lblTotalAPagar = new JLabel("total a pagar (RD$):");
+		JLabel lblTotalAPagar = new JLabel("Total a pagar (RD$):");
 		lblTotalAPagar.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblTotalAPagar.setBounds(14, 154, 195, 34);
 		panelContrato.add(lblTotalAPagar);
@@ -259,7 +259,7 @@ public class RegPago extends JDialog {
 		panelListaFacturas.setBackground(Color.WHITE);
 		panelListaFacturas.setBorder(BorderFactory.createCompoundBorder(
 				BorderFactory.createMatteBorder(0, 4, 0, 0, naranjaOrange),
-				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "facturas pendientes seleccionadas", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
+				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "Facturas pendientes seleccionadas", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
 		));
 		panelListaFacturas.setLayout(new BorderLayout());
 		panelCentro.add(panelListaFacturas, BorderLayout.CENTER);
@@ -275,7 +275,7 @@ public class RegPago extends JDialog {
 		buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT, 10, 8));
 		getContentPane().add(buttonPane, BorderLayout.SOUTH);
 
-		btnPagar = new JButton("pagar");
+		btnPagar = new JButton("Pagar");
 		btnPagar.setBackground(naranjaOrange);
 		btnPagar.setForeground(Color.WHITE);
 		btnPagar.setFont(new Font("SansSerif", Font.BOLD, 13));
@@ -302,7 +302,7 @@ public class RegPago extends JDialog {
 				clienteSel.setDeudor(!clienteSel.clientePago());
 				Orange.getInstancia().guardarArchivo();
 
-				JOptionPane.showMessageDialog(null, "Pago registrado correctamente (" + limite + " factura(s)).", "INFORMACION", JOptionPane.INFORMATION_MESSAGE);
+				JOptionPane.showMessageDialog(null, "Pago registrado correctamente (" + limite + " factura(s)).", "INFORMACIÓN", JOptionPane.INFORMATION_MESSAGE);
 
 				if (clienteSel.clientePago()) {
 					recargarClientesPendientes();
@@ -315,7 +315,7 @@ public class RegPago extends JDialog {
 		buttonPane.add(btnPagar);
 		getRootPane().setDefaultButton(btnPagar);
 
-		JButton btnCancelar = new JButton("cancelar");
+		JButton btnCancelar = new JButton("Cancelar");
 		btnCancelar.setBackground(oscuroBarra);
 		btnCancelar.setForeground(Color.WHITE);
 		btnCancelar.setFont(new Font("SansSerif", Font.BOLD, 13));
@@ -334,21 +334,21 @@ public class RegPago extends JDialog {
 
 	private boolean validarPago() {
 		if (cbxCliente.getSelectedIndex() <= 0) {
-			JOptionPane.showMessageDialog(null, "debe seleccionar un cliente", "ERROR", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(null, "Debe seleccionar un cliente", "ERROR", JOptionPane.ERROR_MESSAGE);
 			return false;
 		}
 		if (cbxContrato.getSelectedIndex() <= 0) {
-			JOptionPane.showMessageDialog(null, "debe seleccionar un contrato", "ERROR", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(null, "Debe seleccionar un contrato", "ERROR", JOptionPane.ERROR_MESSAGE);
 			return false;
 		}
-		if (!Validador.numeroIntValido(spnPagar.getValue().toString(), "facturas a pagar")) {
+		if (!Validador.numeroIntValido(spnPagar.getValue().toString(), "Facturas a pagar")) {
 			return false;
 		}
 		Contrato ct = (Contrato) cbxContrato.getSelectedItem();
 		ArrayList<Factura> pendientes = obtenerFacturasPendientes(ct);
 		int cantidad = Integer.parseInt(spnPagar.getValue().toString());
 		if (pendientes.isEmpty() || cantidad <= 0 || cantidad > pendientes.size()) {
-			JOptionPane.showMessageDialog(null, "cantidad de facturas a pagar no valida", "ERROR", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(null, "Cantidad de facturas a pagar no válida", "ERROR", JOptionPane.ERROR_MESSAGE);
 			return false;
 		}
 		return true;

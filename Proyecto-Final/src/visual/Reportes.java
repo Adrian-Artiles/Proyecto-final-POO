@@ -52,7 +52,7 @@ public class Reportes extends JDialog {
 
 	public Reportes() {
 		setResizable(false);
-		setTitle("Orange - Reportes y Estadisticas");
+		setTitle("Orange - Reportes y Estadísticas");
 		setBounds(100, 100, 720, 480);
 		setLocationRelativeTo(null);
 		getContentPane().setLayout(new BorderLayout());
@@ -69,7 +69,7 @@ public class Reportes extends JDialog {
 		lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 20));
 		panelHeader.add(lblTitulo, BorderLayout.WEST);
 
-		JLabel lblSub = new JLabel("estadisticas generales");
+		JLabel lblSub = new JLabel("Estadísticas generales");
 		lblSub.setForeground(new Color(255, 235, 215));
 		lblSub.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		lblSub.setHorizontalAlignment(SwingConstants.RIGHT);
@@ -90,15 +90,15 @@ public class Reportes extends JDialog {
 		panelMetricas.setPreferredSize(new Dimension(680, 130));
 		contentPanel.add(panelMetricas, BorderLayout.NORTH);
 
-		panelMetricas.add(crearTarjeta("1. Plan mas vendido", planMasVendido, naranjaOrange));
+		panelMetricas.add(crearTarjeta("1. Plan más vendido", planMasVendido, naranjaOrange));
 		panelMetricas.add(crearTarjeta("2. Cobros y deudas", resumenCobros, oscuroBarra));
-		panelMetricas.add(crearTarjeta("3. Mas ventas", topVendedor, naranjaOrange));
+		panelMetricas.add(crearTarjeta("3. Más ventas", topVendedor, naranjaOrange));
 
 		JPanel panelDetalle = new JPanel();
 		panelDetalle.setBackground(Color.WHITE);
 		panelDetalle.setBorder(BorderFactory.createCompoundBorder(
 				BorderFactory.createMatteBorder(0, 4, 0, 0, oscuroBarra),
-				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "desglose de planes por contratos", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
+				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "Desglose de planes por contratos", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
 		));
 		panelDetalle.setLayout(new BorderLayout());
 		contentPanel.add(panelDetalle, BorderLayout.CENTER);
