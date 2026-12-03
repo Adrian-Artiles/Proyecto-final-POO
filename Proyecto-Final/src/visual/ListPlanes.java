@@ -43,6 +43,7 @@ public class ListPlanes extends JDialog {
 	private final Color naranjaOrange = new Color(255, 102, 0);
 	private final Color fondoClaro = new Color(245, 246, 248);
 	private final Color oscuroBarra = new Color(25, 25, 25);
+	private JButton btnModificar;
 
 	public static void main(String[] args) {
 		try {
@@ -89,11 +90,11 @@ public class ListPlanes extends JDialog {
 		panelBusqueda.setBorder(BorderFactory.createCompoundBorder(
 				BorderFactory.createMatteBorder(0, 4, 0, 0, naranjaOrange),
 				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "Buscar plan", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
-		));
+				));
 		panelBusqueda.setLayout(new FlowLayout(FlowLayout.LEFT, 10, 6));
 		contentPanel.add(panelBusqueda, BorderLayout.NORTH);
 
-		JLabel lblBuscar = new JLabel("Buscar (cÃ³digo, nombre o servicio):");
+		JLabel lblBuscar = new JLabel("Buscar (código, nombre o servicio):");
 		lblBuscar.setFont(new Font("SansSerif", Font.BOLD, 12));
 		panelBusqueda.add(lblBuscar);
 
@@ -126,11 +127,11 @@ public class ListPlanes extends JDialog {
 		panelTabla.setBorder(BorderFactory.createCompoundBorder(
 				BorderFactory.createMatteBorder(0, 4, 0, 0, oscuroBarra),
 				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "Planes registrados", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
-		));
+				));
 		panelTabla.setLayout(new BorderLayout());
 		contentPanel.add(panelTabla, BorderLayout.CENTER);
 
-		String[] columnas = {"CÃ³digo", "Nombre", "Precio Base", "Con ITBIS", "Contratos", "Servicios"};
+		String[] columnas = {"Código", "Nombre", "Precio Base", "Con ITBIS", "Contratos", "Servicios"};
 		model = new DefaultTableModel(columnas, 0) {
 			private static final long serialVersionUID = 1L;
 			@Override
@@ -161,6 +162,22 @@ public class ListPlanes extends JDialog {
 				dispose();
 			}
 		});
+
+		btnModificar = new JButton("Modificar");
+		btnModificar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				int index = table.getSelectedRow();
+				if(index != -1) 
+				{
+					RegPlan rp = new RegPlan(planesMostrados.get(index));
+					rp.setModal(true);
+					rp.setVisible(true);
+					cargarPlanes();
+				}
+			}
+		});
+		btnModificar.setVisible(false);
+		buttonPane.add(btnModificar);
 		buttonPane.add(btnCerrar);
 
 		cargarPlanes();
@@ -184,14 +201,18 @@ public class ListPlanes extends JDialog {
 
 			StringBuilder sbServicios = new StringBuilder();
 			if (p.getServicios() != null && !p.getServicios().isEmpty()) {
-				for (int i = 0; i < p.getServicios().size(); i++) {
+				for (int i = 0; i < p.getServicios().size(); i++) 
+				{
 					Servicio s = p.getServicios().get(i);
-					if (i > 0) {
+					if (i > 0) 
+					{
 						sbServicios.append(" | ");
 					}
 					sbServicios.append(s.getCodigo());
 				}
-			} else {
+			} 
+			else 
+			{
 				sbServicios.append("Sin servicios");
 			}
 

@@ -39,7 +39,7 @@ public class Cable extends Servicio
 	@Override
 	public String toString()
 	{
-		return cantCanales + " canales disponibles" + (hd ? " incluyendo la definiciÃ³n HD" : "") + " (RD$ " + precio + ")";
+		return cantCanales + " canales disponibles" + (hd ? " incluyendo la definición HD" : "") + " (RD$ " + precio + ")";
 	}
 	
 }

@@ -10,6 +10,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.Locale;
 
@@ -39,6 +41,7 @@ public class ListEmpleados extends JDialog {
 	private JTable table;
 	private DefaultTableModel model;
 	private ArrayList<Empleado> empleadosMostrados = new ArrayList<>();
+	private JButton btnModificar;
 
 	private final Color naranjaOrange = new Color(255, 102, 0);
 	private final Color fondoClaro = new Color(245, 246, 248);
@@ -73,7 +76,7 @@ public class ListEmpleados extends JDialog {
 		lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 20));
 		panelHeader.add(lblTitulo, BorderLayout.WEST);
 
-		JLabel lblSub = new JLabel("Consulta y bÃºsqueda");
+		JLabel lblSub = new JLabel("Consulta y búsqueda");
 		lblSub.setForeground(new Color(255, 235, 215));
 		lblSub.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		lblSub.setHorizontalAlignment(SwingConstants.RIGHT);
@@ -93,7 +96,7 @@ public class ListEmpleados extends JDialog {
 		panelBusqueda.setLayout(new FlowLayout(FlowLayout.LEFT, 10, 6));
 		contentPanel.add(panelBusqueda, BorderLayout.NORTH);
 
-		JLabel lblBuscar = new JLabel("Buscar (cÃ³digo, cÃ©dula, nombre o rol):");
+		JLabel lblBuscar = new JLabel("Buscar (código, cédula, nombre o rol):");
 		lblBuscar.setFont(new Font("SansSerif", Font.BOLD, 12));
 		panelBusqueda.add(lblBuscar);
 
@@ -130,7 +133,7 @@ public class ListEmpleados extends JDialog {
 		panelTabla.setLayout(new BorderLayout());
 		contentPanel.add(panelTabla, BorderLayout.CENTER);
 
-		String[] columnas = {"CÃ³digo", "CÃ©dula", "Nombre", "Apellido", "Rol", "Salario Total", "Detalle"};
+		String[] columnas = {"Código", "Cédula", "Nombre", "Apellido", "Rol", "Salario Total", "Detalle"};
 		model = new DefaultTableModel(columnas, 0) {
 			private static final long serialVersionUID = 1L;
 			@Override
@@ -140,6 +143,12 @@ public class ListEmpleados extends JDialog {
 		};
 
 		table = new JTable(model);
+		table.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				btnModificar.setVisible(table.getSelectedRow() != -1);
+			}
+		});
 		table.setFont(new Font("SansSerif", Font.PLAIN, 12));
 		table.setRowHeight(24);
 		table.getTableHeader().setFont(new Font("SansSerif", Font.BOLD, 12));
@@ -149,6 +158,26 @@ public class ListEmpleados extends JDialog {
 		buttonPane.setBackground(new Color(235, 237, 240));
 		buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT, 10, 8));
 		getContentPane().add(buttonPane, BorderLayout.SOUTH);
+
+		btnModificar = new JButton("Modificar");
+		btnModificar.setBackground(naranjaOrange);
+		btnModificar.setForeground(Color.WHITE);
+		btnModificar.setFont(new Font("SansSerif", Font.BOLD, 13));
+		btnModificar.setFocusPainted(false);
+		btnModificar.setCursor(new Cursor(Cursor.HAND_CURSOR));
+		btnModificar.setVisible(false);
+		btnModificar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				int index = table.getSelectedRow();
+				if (index != -1) {
+					RegEmpleado re = new RegEmpleado(empleadosMostrados.get(index));
+					re.setModal(true);
+					re.setVisible(true);
+					cargarEmpleados();
+				}
+			}
+		});
+		buttonPane.add(btnModificar);
 
 		JButton btnCerrar = new JButton("Cerrar");
 		btnCerrar.setBackground(oscuroBarra);
@@ -169,6 +198,9 @@ public class ListEmpleados extends JDialog {
 	private void cargarEmpleados() {
 		model.setRowCount(0);
 		empleadosMostrados.clear();
+		if (btnModificar != null) {
+			btnModificar.setVisible(false);
+		}
 		String filtro = (txtBuscar != null) ? txtBuscar.getText().trim().toLowerCase() : "";
 
 		for (Empleado emp : Orange.getInstancia().getEmpleados()) {
@@ -179,7 +211,7 @@ public class ListEmpleados extends JDialog {
 				detalle = "Depto: " + adm.getDepartamento();
 			} else if (emp instanceof Comercial) {
 				Comercial com = (Comercial) emp;
-				detalle = "ComisiÃ³n: RD$ " + String.format(Locale.US, "%.2f", com.getComision()) + " | Ventas: " + com.getVentas();
+				detalle = "Comisión: RD$ " + String.format(Locale.US, "%.2f", com.getComision()) + " | Ventas: " + com.getVentas();
 			} else {
 				detalle = emp.toString();
 			}

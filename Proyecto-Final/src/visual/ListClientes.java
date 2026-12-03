@@ -28,6 +28,8 @@ import javax.swing.table.DefaultTableModel;
 
 import logico.Cliente;
 import logico.Orange;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public class ListClientes extends JDialog {
 
@@ -41,6 +43,7 @@ public class ListClientes extends JDialog {
 	private final Color naranjaOrange = new Color(255, 102, 0);
 	private final Color fondoClaro = new Color(245, 246, 248);
 	private final Color oscuroBarra = new Color(25, 25, 25);
+	private JButton btnModificar;
 
 	public static void main(String[] args) {
 		try {
@@ -71,7 +74,7 @@ public class ListClientes extends JDialog {
 		lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 20));
 		panelHeader.add(lblTitulo, BorderLayout.WEST);
 
-		JLabel lblSub = new JLabel("Consulta y b√∫squeda");
+		JLabel lblSub = new JLabel("Consulta y b˙squeda");
 		lblSub.setForeground(new Color(255, 235, 215));
 		lblSub.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		lblSub.setHorizontalAlignment(SwingConstants.RIGHT);
@@ -87,11 +90,11 @@ public class ListClientes extends JDialog {
 		panelBusqueda.setBorder(BorderFactory.createCompoundBorder(
 				BorderFactory.createMatteBorder(0, 4, 0, 0, naranjaOrange),
 				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "Buscar cliente", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
-		));
+				));
 		panelBusqueda.setLayout(new FlowLayout(FlowLayout.LEFT, 10, 6));
 		contentPanel.add(panelBusqueda, BorderLayout.NORTH);
 
-		JLabel lblBuscar = new JLabel("Buscar (c√≥digo, c√©dula, nombre o estado):");
+		JLabel lblBuscar = new JLabel("Buscar (cÛdigo, cÈdula, nombre o estado):");
 		lblBuscar.setFont(new Font("SansSerif", Font.BOLD, 12));
 		panelBusqueda.add(lblBuscar);
 
@@ -124,11 +127,11 @@ public class ListClientes extends JDialog {
 		panelTabla.setBorder(BorderFactory.createCompoundBorder(
 				BorderFactory.createMatteBorder(0, 4, 0, 0, oscuroBarra),
 				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "Clientes registrados", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
-		));
+				));
 		panelTabla.setLayout(new BorderLayout());
 		contentPanel.add(panelTabla, BorderLayout.CENTER);
 
-		String[] columnas = {"C√≥digo", "C√©dula", "Nombre", "Apellido", "Contratos", "Estado"};
+		String[] columnas = {"CÛdigo", "CÈdula", "Nombre", "Apellido", "Contratos", "Estado"};
 		model = new DefaultTableModel(columnas, 0) {
 			private static final long serialVersionUID = 1L;
 			@Override
@@ -138,6 +141,12 @@ public class ListClientes extends JDialog {
 		};
 
 		table = new JTable(model);
+		table.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				btnModificar.setVisible(table.getSelectedRow() != -1);
+			}
+		});
 		table.setFont(new Font("SansSerif", Font.PLAIN, 12));
 		table.setRowHeight(24);
 		table.getTableHeader().setFont(new Font("SansSerif", Font.BOLD, 12));
@@ -159,6 +168,21 @@ public class ListClientes extends JDialog {
 				dispose();
 			}
 		});
+		
+		btnModificar = new JButton("Modificar");
+		btnModificar.setVisible(false);
+		btnModificar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				int index = table.getSelectedRow();
+				if (index != -1) {
+					RegCliente rc = new RegCliente(clientesMostrados.get(index));
+					rc.setModal(true);
+					rc.setVisible(true);
+					cargarClientes();
+				}
+			}
+		});
+		buttonPane.add(btnModificar);
 		buttonPane.add(btnCerrar);
 
 		cargarClientes();
@@ -171,7 +195,7 @@ public class ListClientes extends JDialog {
 
 		for (Cliente cl : Orange.getInstancia().getClientes()) {
 			int cantContratos = (cl.getContratos() != null) ? cl.getContratos().size() : 0;
-			String estado = cl.isDeudor() ? "DEUDOR" : "AL D√çA";
+			String estado = cl.isDeudor() ? "DEUDOR" : "AL DÕA";
 			String texto = (cl.getCodigo() + " " + cl.getCedula() + " " + cl.getNombre() + " "
 					+ cl.getApellido() + " " + cantContratos + " " + estado).toLowerCase(Locale.ROOT);
 

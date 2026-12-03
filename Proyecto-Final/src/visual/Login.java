@@ -90,7 +90,7 @@ public class Login extends JFrame {
 	}
 
 	public Login() {
-		setTitle("Orange - Inicio de sesión");
+		setTitle("Orange - Inicio de sesi�n");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 620, 420);
 		setLocationRelativeTo(null);
@@ -132,8 +132,8 @@ public class Login extends JFrame {
 				BorderFactory.createCompoundBorder(
 						new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "Credenciales", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra),
 						new EmptyBorder(16, 20, 16, 20)
-				)
-		));
+						)
+				));
 		panelCard.setLayout(null);
 		panelCentro.add(panelCard, BorderLayout.CENTER);
 
@@ -149,7 +149,7 @@ public class Login extends JFrame {
 		panelCard.add(txtUser);
 		txtUser.setColumns(10);
 
-		JLabel lblClave = new JLabel("Contraseña:");
+		JLabel lblClave = new JLabel("Contrase\u00F1a:");
 		lblClave.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblClave.setForeground(oscuroBarra);
 		lblClave.setBounds(20, 80, 110, 28);
@@ -160,7 +160,7 @@ public class Login extends JFrame {
 		txtPass.setBounds(135, 80, 260, 28);
 		panelCard.add(txtPass);
 
-		JButton btnLogin = new JButton("Iniciar sesión");
+		JButton btnLogin = new JButton("Iniciar sesi�n");
 		btnLogin.setBackground(naranjaOrange);
 		btnLogin.setForeground(Color.WHITE);
 		btnLogin.setFont(new Font("SansSerif", Font.BOLD, 13));
@@ -171,7 +171,7 @@ public class Login extends JFrame {
 				String usuario = txtUser.getText().trim();
 				String clave = new String(txtPass.getPassword());
 
-				if (!Validador.campoNoVacio(usuario, "Usuario") || !Validador.campoNoVacio(clave, "Contraseña")) {
+				if (!Validador.campoNoVacio(usuario, "Usuario") || !Validador.campoNoVacio(clave, "Contrase�a")) {
 					return;
 				}
 
@@ -191,7 +191,7 @@ public class Login extends JFrame {
 					}
 					dispose();
 				} else {
-					JOptionPane.showMessageDialog(null, "Usuario o contraseña incorrectos", "ERROR", JOptionPane.ERROR_MESSAGE);
+					JOptionPane.showMessageDialog(null, "Usuario o contrase�a incorrectos", "ERROR", JOptionPane.ERROR_MESSAGE);
 					txtPass.setText("");
 				}
 			}
@@ -207,7 +207,7 @@ public class Login extends JFrame {
 		contentPane.add(panelFooter, BorderLayout.SOUTH);
 
 
-		JLabel lblFooterRight = new JLabel("Proyecto final beta Isael & Adrián");
+		JLabel lblFooterRight = new JLabel("Proyecto final Isael & Adri\u00E1n");
 		lblFooterRight.setForeground(new Color(90, 90, 90));
 		lblFooterRight.setFont(new Font("SansSerif", Font.PLAIN, 12));
 		lblFooterRight.setHorizontalAlignment(SwingConstants.RIGHT);

@@ -9,6 +9,8 @@ import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -42,8 +44,11 @@ public class RegPago extends JDialog {
 
 	private static final long serialVersionUID = 1L;
 	private final JPanel contentPanel = new JPanel();
+	private JTextField txtBuscarCliente;
+	private JTextField txtCliente;
 	private JComboBox<Object> cbxContrato;
-	private JComboBox<Object> cbxCliente;
+	private Cliente cl = null;
+	private Contrato ct = null;
 	private DateTimeFormatter formato;
 	private JTextField txtTotal;
 	private JSpinner spnPagar;
@@ -73,7 +78,7 @@ public class RegPago extends JDialog {
 	public RegPago() {
 		setResizable(false);
 		setTitle("Orange - Pagar Facturas");
-		setBounds(100, 100, 560, 620);
+		setBounds(100, 100, 560, 645);
 		setLocationRelativeTo(null);
 		getContentPane().setLayout(new BorderLayout());
 		formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
@@ -108,32 +113,32 @@ public class RegPago extends JDialog {
 				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "Cliente y contrato", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
 		));
 		contentPanel.add(panelSeleccion, BorderLayout.NORTH);
-		panelSeleccion.setLayout(new GridLayout(2, 2, 10, 8));
+		panelSeleccion.setLayout(new GridLayout(3, 2, 10, 8));
 
-		JLabel lblCliente = new JLabel("Cliente:");
+		JLabel lblBuscarCliente = new JLabel("Buscar cliente (cédula o nombre):");
+		lblBuscarCliente.setFont(new Font("SansSerif", Font.BOLD, 13));
+		panelSeleccion.add(lblBuscarCliente);
+
+		txtBuscarCliente = new JTextField();
+		txtBuscarCliente.setFont(new Font("SansSerif", Font.PLAIN, 13));
+		txtBuscarCliente.addKeyListener(new KeyAdapter() {
+			@Override
+			public void keyReleased(KeyEvent e) {
+				buscarCliente(txtBuscarCliente.getText());
+			}
+		});
+		panelSeleccion.add(txtBuscarCliente);
+
+		JLabel lblCliente = new JLabel("Cliente seleccionado:");
 		lblCliente.setFont(new Font("SansSerif", Font.BOLD, 13));
 		panelSeleccion.add(lblCliente);
 
-		cbxCliente = new JComboBox<>();
-		cbxCliente.setBackground(Color.WHITE);
-		cbxCliente.setFont(new Font("SansSerif", Font.PLAIN, 13));
-		cbxCliente.addItem("<<SELECCIONE>>");
-		cbxCliente.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				if (cbxCliente.getSelectedIndex() > 0) {
-					cbxContrato.setEnabled(true);
-					llenarContrato((Cliente) (cbxCliente.getSelectedItem()));
-				} else {
-					if (cbxContrato != null) {
-						cbxContrato.setEnabled(false);
-						cbxContrato.removeAllItems();
-						cbxContrato.addItem("<<SELECCIONE>>");
-					}
-					LimpiarDatos();
-				}
-			}
-		});
-		panelSeleccion.add(cbxCliente);
+		txtCliente = new JTextField();
+		txtCliente.setEditable(false);
+		txtCliente.setBackground(new Color(235, 237, 240));
+		txtCliente.setFont(new Font("SansSerif", Font.BOLD, 13));
+		txtCliente.setText("-");
+		panelSeleccion.add(txtCliente);
 
 		JLabel lblContrato = new JLabel("Contrato:");
 		lblContrato.setFont(new Font("SansSerif", Font.BOLD, 13));
@@ -147,8 +152,10 @@ public class RegPago extends JDialog {
 		cbxContrato.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (cbxContrato.getSelectedIndex() > 0) {
-					llenarDatos((Contrato) (cbxContrato.getSelectedItem()));
+					ct = (Contrato) cbxContrato.getSelectedItem();
+					llenarDatos(ct);
 				} else {
+					ct = null;
 					LimpiarDatos();
 				}
 			}
@@ -170,7 +177,7 @@ public class RegPago extends JDialog {
 		panelCentro.add(panelContrato, BorderLayout.NORTH);
 		panelContrato.setLayout(null);
 
-		JLabel lblCodigoTitulo = new JLabel("CÃ³digo:");
+		JLabel lblCodigoTitulo = new JLabel("Código:");
 		lblCodigoTitulo.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblCodigoTitulo.setBounds(14, 20, 85, 24);
 		panelContrato.add(lblCodigoTitulo);
@@ -229,8 +236,8 @@ public class RegPago extends JDialog {
 		spnPagar.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		spnPagar.addChangeListener(new ChangeListener() {
 			public void stateChanged(ChangeEvent arg0) {
-				if (cbxContrato != null && cbxContrato.getSelectedIndex() > 0) {
-					actualizarListaYTotal((Contrato) (cbxContrato.getSelectedItem()));
+				if (ct != null) {
+					actualizarListaYTotal(ct);
 				}
 			}
 		});
@@ -288,9 +295,7 @@ public class RegPago extends JDialog {
 					return;
 				}
 
-				Cliente clienteSel = (Cliente) cbxCliente.getSelectedItem();
-				Contrato contratoSel = (Contrato) cbxContrato.getSelectedItem();
-				ArrayList<Factura> pendientes = obtenerFacturasPendientes(contratoSel);
+				ArrayList<Factura> pendientes = obtenerFacturasPendientes(ct);
 				int cantidad = Integer.parseInt(spnPagar.getValue().toString());
 				int limite = Math.min(cantidad, pendientes.size());
 
@@ -298,16 +303,16 @@ public class RegPago extends JDialog {
 					pendientes.get(i).setPagada(true);
 				}
 
-				contratoSel.verificarContrato();
-				clienteSel.setDeudor(!clienteSel.clientePago());
+				ct.verificarContrato();
+				cl.setDeudor(!cl.clientePago());
 				Orange.getInstancia().guardarArchivo();
 
-				JOptionPane.showMessageDialog(null, "Pago registrado correctamente (" + limite + " factura(s)).", "INFORMACIÃ“N", JOptionPane.INFORMATION_MESSAGE);
+				JOptionPane.showMessageDialog(null, "Pago registrado correctamente (" + limite + " factura(s)).", "INFORMACIÓN", JOptionPane.INFORMATION_MESSAGE);
 
-				if (clienteSel.clientePago()) {
-					recargarClientesPendientes();
+				if (cl.clientePago()) {
+					limpiarSeleccionCliente();
 				} else {
-					llenarContrato(clienteSel);
+					llenarContrato(cl);
 				}
 			}
 		});
@@ -328,46 +333,85 @@ public class RegPago extends JDialog {
 		});
 		btnCancelar.setActionCommand("Cancel");
 		buttonPane.add(btnCancelar);
+	}
 
-		llenarClientes();
+	private void buscarCliente(String filtro) {
+		String texto = (filtro == null) ? "" : filtro.trim().toLowerCase();
+		Cliente encontrado = null;
+
+		if (!texto.isEmpty()) {
+			for (Cliente c : Orange.getInstancia().getClientes()) {
+				if (!c.clientePago()) {
+					String cedula = (c.getCedula() != null) ? c.getCedula().toLowerCase() : "";
+					String nombre = (c.getNombre() != null) ? c.getNombre().toLowerCase() : "";
+					String apellido = (c.getApellido() != null) ? c.getApellido().toLowerCase() : "";
+					String completo = nombre + " " + apellido;
+
+					if (cedula.equals(texto)) {
+						encontrado = c;
+						break;
+					}
+					if (encontrado == null && (cedula.contains(texto) || completo.contains(texto))) {
+						encontrado = c;
+					}
+				}
+			}
+		}
+
+		if (encontrado != null) {
+			if (cl != encontrado) {
+				cl = encontrado;
+				txtCliente.setText(cl.getCedula() + " - " + cl.getNombre() + " " + cl.getApellido());
+				cbxContrato.setEnabled(true);
+				llenarContrato(cl);
+			}
+		} else {
+			cl = null;
+			ct = null;
+			txtCliente.setText(texto.isEmpty() ? "-" : "Sin coincidencias pendientes");
+			cbxContrato.setEnabled(false);
+			cbxContrato.removeAllItems();
+			cbxContrato.addItem("<<SELECCIONE>>");
+			LimpiarDatos();
+		}
 	}
 
 	private boolean validarPago() {
-		if (cbxCliente.getSelectedIndex() <= 0) {
-			JOptionPane.showMessageDialog(null, "Debe seleccionar un cliente", "ERROR", JOptionPane.ERROR_MESSAGE);
+		if (cl == null) {
+			JOptionPane.showMessageDialog(null, "Debe buscar y seleccionar un cliente válido", "ERROR", JOptionPane.ERROR_MESSAGE);
 			return false;
 		}
-		if (cbxContrato.getSelectedIndex() <= 0) {
+		if (ct == null || cbxContrato.getSelectedIndex() <= 0) {
 			JOptionPane.showMessageDialog(null, "Debe seleccionar un contrato", "ERROR", JOptionPane.ERROR_MESSAGE);
 			return false;
 		}
 		if (!Validador.numeroIntValido(spnPagar.getValue().toString(), "Facturas a pagar")) {
 			return false;
 		}
-		Contrato ct = (Contrato) cbxContrato.getSelectedItem();
 		ArrayList<Factura> pendientes = obtenerFacturasPendientes(ct);
 		int cantidad = Integer.parseInt(spnPagar.getValue().toString());
 		if (pendientes.isEmpty() || cantidad <= 0 || cantidad > pendientes.size()) {
-			JOptionPane.showMessageDialog(null, "Cantidad de facturas a pagar no vÃ¡lida", "ERROR", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(null, "Cantidad de facturas a pagar no válida", "ERROR", JOptionPane.ERROR_MESSAGE);
 			return false;
 		}
 		return true;
 	}
 
-	private void recargarClientesPendientes() {
-		cbxCliente.removeAllItems();
-		cbxCliente.addItem("<<SELECCIONE>>");
-		llenarClientes();
+	private void limpiarSeleccionCliente() {
+		cl = null;
+		ct = null;
+		txtBuscarCliente.setText("");
+		txtCliente.setText("-");
 		cbxContrato.setEnabled(false);
 		cbxContrato.removeAllItems();
 		cbxContrato.addItem("<<SELECCIONE>>");
 		LimpiarDatos();
 	}
 
-	private ArrayList<Factura> obtenerFacturasPendientes(Contrato ct) {
+	private ArrayList<Factura> obtenerFacturasPendientes(Contrato contrato) {
 		ArrayList<Factura> pendientes = new ArrayList<>();
-		if (ct != null && ct.getFacturas() != null) {
-			for (Factura f : ct.getFacturas()) {
+		if (contrato != null && contrato.getFacturas() != null) {
+			for (Factura f : contrato.getFacturas()) {
 				if (!f.isPagada()) {
 					pendientes.add(f);
 				}
@@ -376,12 +420,9 @@ public class RegPago extends JDialog {
 		return pendientes;
 	}
 
-	protected void actualizarListaYTotal(Contrato ct) {
-		if (modeloFacturas == null || spnPagar == null) {
-			return;
-		}
+	protected void actualizarListaYTotal(Contrato contrato) {
 		modeloFacturas.clear();
-		ArrayList<Factura> pendientes = obtenerFacturasPendientes(ct);
+		ArrayList<Factura> pendientes = obtenerFacturasPendientes(contrato);
 		int cantidad = Integer.parseInt(spnPagar.getValue().toString());
 		if (cantidad > pendientes.size()) {
 			cantidad = pendientes.size();
@@ -394,15 +435,13 @@ public class RegPago extends JDialog {
 			modeloFacturas.addElement("Mes " + (i + 1) + " | " + f.getCodigo() + " | Vence: " + fechaTxt + " | RD$ " + String.format(java.util.Locale.US, "%.2f", f.getTotal()) + estadoVenc);
 		}
 
-		calcularTotal(ct);
+		calcularTotal(contrato);
 	}
 
-	protected void calcularTotal(Contrato ct) {
-		if (txtTotal == null || spnPagar == null) {
-			return;
-		}
+	protected void calcularTotal(Contrato contrato) 
+	{
 		float total = 0.0f;
-		ArrayList<Factura> pendientes = obtenerFacturasPendientes(ct);
+		ArrayList<Factura> pendientes = obtenerFacturasPendientes(contrato);
 		int cantidad = Integer.parseInt(spnPagar.getValue().toString());
 		int limite = Math.min(cantidad, pendientes.size());
 
@@ -413,25 +452,25 @@ public class RegPago extends JDialog {
 		txtTotal.setText(String.format(java.util.Locale.US, "%.2f", total));
 	}
 
-	protected void llenarDatos(Contrato ct) {
-		lblCod.setText(ct.getCodigo());
-		lblEstado.setText(ct.isActivo() ? "ACTIVO" : "FINALIZADO");
-		lblDesde.setText(ct.getFechaIng().format(formato).toString());
-		lblHasta.setText(ct.getFechaFin().format(formato).toString());
-		lblPlan.setText(ct.getPlan().toString());
+	protected void llenarDatos(Contrato contrato) 
+	{
+		lblCod.setText(contrato.getCodigo());
+		lblEstado.setText(contrato.isActivo() ? "ACTIVO" : "FINALIZADO");
+		lblDesde.setText(contrato.getFechaIng().format(formato).toString());
+		lblHasta.setText(contrato.getFechaFin().format(formato).toString());
+		lblPlan.setText(contrato.getPlan().toString());
 
-		int pendientes = obtenerFacturasPendientes(ct).size();
+		int pendientes = obtenerFacturasPendientes(contrato).size();
 		int maxMeses = Math.max(1, pendientes);
 		spnPagar.setModel(new SpinnerNumberModel(1, 1, maxMeses, 1));
 		spnPagar.setEnabled(pendientes > 0);
 		btnPagar.setEnabled(pendientes > 0);
-		actualizarListaYTotal(ct);
+		actualizarListaYTotal(contrato);
 	}
 
-	protected void LimpiarDatos() {
-		if (lblCod == null || lblEstado == null || lblDesde == null || lblHasta == null || lblPlan == null || spnPagar == null || btnPagar == null || modeloFacturas == null || txtTotal == null) {
-			return;
-		}
+	protected void LimpiarDatos() 
+	{
+		ct = null;
 		lblCod.setText("-");
 		lblEstado.setText("-");
 		lblDesde.setText("-");
@@ -448,23 +487,20 @@ public class RegPago extends JDialog {
 		cbxContrato.removeAllItems();
 		cbxContrato.addItem("<<SELECCIONE>>");
 
-		for (Contrato ct : c.getContratos()) {
-			if (!ct.pagoCompleto()) {
-				cbxContrato.addItem(ct);
+		for (Contrato contrato : c.getContratos()) {
+			if (!contrato.pagoCompleto()) {
+				cbxContrato.addItem(contrato);
 			}
 		}
 		LimpiarDatos();
 	}
 
-	private void llenarClientes() {
+	public boolean hayClientesPorPagar() {
 		for (Cliente c : Orange.getInstancia().getClientes()) {
 			if (!c.clientePago()) {
-				cbxCliente.addItem(c);
+				return true;
 			}
 		}
-	}
-
-	public boolean hayClientesPorPagar() {
-		return cbxCliente.getItemCount() >= 2;
+		return false;
 	}
 }

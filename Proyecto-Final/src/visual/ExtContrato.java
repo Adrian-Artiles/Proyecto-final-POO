@@ -82,7 +82,7 @@ public class ExtContrato extends JDialog {
 		lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 20));
 		panelHeader.add(lblTitulo, BorderLayout.WEST);
 
-		JLabel lblSub = new JLabel("AmpliaciÃ³n de plazo");
+		JLabel lblSub = new JLabel("Ampliación de plazo");
 		lblSub.setForeground(new Color(255, 235, 215));
 		lblSub.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		lblSub.setHorizontalAlignment(SwingConstants.RIGHT);
@@ -114,7 +114,7 @@ public class ExtContrato extends JDialog {
 		panel.setBackground(Color.WHITE);
 		panel.setBorder(BorderFactory.createCompoundBorder(
 				BorderFactory.createMatteBorder(0, 4, 0, 0, oscuroBarra),
-				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "Detalles y extensiÃ³n", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
+				new TitledBorder(BorderFactory.createLineBorder(new Color(220, 223, 228)), "Detalles y extensión", TitledBorder.LEADING, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 13), oscuroBarra)
 		));
 		contentPanel.add(panel, BorderLayout.CENTER);
 		panel.setLayout(null);
@@ -124,7 +124,7 @@ public class ExtContrato extends JDialog {
 		lblNewLabel_1.setBounds(14, 16, 85, 24);
 		panel.add(lblNewLabel_1);
 
-		JLabel lblServicioDeTelefono = new JLabel("Servicio de TelÃ©fono:");
+		JLabel lblServicioDeTelefono = new JLabel("Servicio de Teléfono:");
 		lblServicioDeTelefono.setFont(new Font("SansSerif", Font.BOLD, 12));
 		lblServicioDeTelefono.setBounds(14, 48, 145, 24);
 		panel.add(lblServicioDeTelefono);
@@ -174,7 +174,7 @@ public class ExtContrato extends JDialog {
 		lblIng.setBounds(148, 148, 105, 24);
 		panel.add(lblIng);
 
-		JLabel lblFechaDeFinalizacion = new JLabel("Fecha de FinalizaciÃ³n:");
+		JLabel lblFechaDeFinalizacion = new JLabel("Fecha de Finalización:");
 		lblFechaDeFinalizacion.setFont(new Font("SansSerif", Font.BOLD, 12));
 		lblFechaDeFinalizacion.setBounds(265, 148, 140, 24);
 		panel.add(lblFechaDeFinalizacion);
@@ -236,7 +236,7 @@ public class ExtContrato extends JDialog {
 				int meses = Integer.parseInt(spnCambio.getValue().toString());
 				ct.setFechaFin(ct.getFechaFin().plusMonths(meses));
 				Orange.getInstancia().guardarArchivo();
-				JOptionPane.showMessageDialog(null, "Contrato extendido correctamente.", "INFORMACIÃ“N", JOptionPane.INFORMATION_MESSAGE);
+				JOptionPane.showMessageDialog(null, "Contrato extendido correctamente.", "INFORMACIÓN", JOptionPane.INFORMATION_MESSAGE);
 				dispose();
 			}
 		});

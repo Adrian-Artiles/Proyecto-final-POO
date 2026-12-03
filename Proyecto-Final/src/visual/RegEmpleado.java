@@ -88,6 +88,26 @@ public class RegEmpleado extends JDialog {
 		}
 	}
 
+	public RegEmpleado(Empleado aux)
+	{
+		this();
+
+		if (!aux.getCodigo().equals("A-0"))
+		{
+			e = aux;
+			setTitle("Modificar usuario");
+			btnCancel.setText("Cancelar");
+			btnCrear.setText("Guardar cambios");
+			btnEliminar.setVisible(true);
+			modificarDatos(e);
+		}
+		else
+		{
+			JOptionPane.showMessageDialog(null, "No se puede modificar al administrador principal", "ERROR", JOptionPane.ERROR_MESSAGE);
+		}
+
+	}
+
 	public RegEmpleado() {
 		setResizable(false);
 		setTitle(e != null ? "Modificar usuario" : "Registrar usuario");
@@ -110,12 +130,12 @@ public class RegEmpleado extends JDialog {
 		panelHeader.setBorder(new EmptyBorder(12, 20, 12, 20));
 		getContentPane().add(panelHeader, BorderLayout.NORTH);
 
-		JLabel lblHeaderTitulo = new JLabel("Orange - Gesti贸n de personal");
+		JLabel lblHeaderTitulo = new JLabel("Orange - Gesti髇 de personal");
 		lblHeaderTitulo.setForeground(Color.WHITE);
 		lblHeaderTitulo.setFont(new Font("SansSerif", Font.BOLD, 20));
 		panelHeader.add(lblHeaderTitulo, BorderLayout.WEST);
 
-		JLabel lblHeaderSub = new JLabel(e != null ? "Edici贸n" : "Registro");
+		JLabel lblHeaderSub = new JLabel(e != null ? "Edici髇" : "Registro");
 		lblHeaderSub.setForeground(new Color(255, 235, 215));
 		lblHeaderSub.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		lblHeaderSub.setHorizontalAlignment(SwingConstants.RIGHT);
@@ -170,7 +190,7 @@ public class RegEmpleado extends JDialog {
 
 		panelTop.add(new JLabel(""));
 
-		JLabel lblClave = new JLabel("Contrase帽a:");
+		JLabel lblClave = new JLabel("Contrase\u00F1a:");
 		lblClave.setFont(new Font("SansSerif", Font.BOLD, 13));
 		panelTop.add(lblClave);
 
@@ -180,7 +200,7 @@ public class RegEmpleado extends JDialog {
 
 		panelTop.add(new JLabel(""));
 
-		JLabel lblConfirmarClave = new JLabel("Confirmar contrase帽a:");
+		JLabel lblConfirmarClave = new JLabel("Confirmar contrase\u00F1a:");
 		lblConfirmarClave.setFont(new Font("SansSerif", Font.BOLD, 13));
 		panelTop.add(lblConfirmarClave);
 
@@ -225,7 +245,7 @@ public class RegEmpleado extends JDialog {
 		rdbtnFemenino.setBounds(275, 22, 110, 24);
 		panelDatos.add(rdbtnFemenino);
 
-		JLabel lblCodigo = new JLabel("C贸digo:");
+		JLabel lblCodigo = new JLabel("C\u00F3digo:");
 		lblCodigo.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblCodigo.setBounds(16, 54, 130, 24);
 		panelDatos.add(lblCodigo);
@@ -237,7 +257,7 @@ public class RegEmpleado extends JDialog {
 		txtCodigo.setBounds(155, 54, 270, 24);
 		panelDatos.add(txtCodigo);
 
-		JLabel lblCedula = new JLabel("C茅dula:");
+		JLabel lblCedula = new JLabel("C\u00E9dula:");
 		lblCedula.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblCedula.setBounds(16, 86, 130, 24);
 		panelDatos.add(lblCedula);
@@ -267,7 +287,7 @@ public class RegEmpleado extends JDialog {
 		txtApellido.setBounds(155, 150, 270, 24);
 		panelDatos.add(txtApellido);
 
-		JLabel lblTelefono = new JLabel("Tel茅fono:");
+		JLabel lblTelefono = new JLabel("Tel\u00E9fono:");
 		lblTelefono.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblTelefono.setBounds(16, 182, 130, 24);
 		panelDatos.add(lblTelefono);
@@ -277,7 +297,7 @@ public class RegEmpleado extends JDialog {
 		txtTelefono.setBounds(155, 182, 270, 24);
 		panelDatos.add(txtTelefono);
 
-		JLabel lblDireccion = new JLabel("Direcci贸n:");
+		JLabel lblDireccion = new JLabel("Direcci\u00F3n:");
 		lblDireccion.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblDireccion.setBounds(16, 214, 130, 24);
 		panelDatos.add(lblDireccion);
@@ -307,7 +327,7 @@ public class RegEmpleado extends JDialog {
 		lblExtra1.setBounds(16, 310, 130, 24);
 		panelDatos.add(lblExtra1);
 
-		lblExtra2 = new JLabel("Comisi贸n:");
+		lblExtra2 = new JLabel("Comisi\u00F3n:");
 		lblExtra2.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblExtra2.setBounds(16, 342, 130, 24);
 		panelDatos.add(lblExtra2);
@@ -321,7 +341,7 @@ public class RegEmpleado extends JDialog {
 		cbxDepartamento = new JComboBox<String>();
 		cbxDepartamento.setBackground(Color.WHITE);
 		cbxDepartamento.setFont(new Font("SansSerif", Font.BOLD, 13));
-		cbxDepartamento.setModel(new DefaultComboBoxModel<String>(new String[] {"Gerencia General", "Tecnolog铆a y Sistemas (TI)", "Administraci贸n y Finanzas", "Recursos Humanos", "Planificaci贸n y Control"}));
+		cbxDepartamento.setModel(new DefaultComboBoxModel<String>(new String[] {"Gerencia General", "Tecnolog韆 y Sistemas (TI)", "Administraci髇 y Finanzas", "Recursos Humanos", "Planificaci髇 y Control"}));
 		cbxDepartamento.setEnabled(false);
 		cbxDepartamento.setBounds(155, 311, 270, 24);
 		panelDatos.add(cbxDepartamento);
@@ -373,7 +393,7 @@ public class RegEmpleado extends JDialog {
 				}
 				else 
 				{
-					JOptionPane.showMessageDialog(null, "No se puede modificar el administrador principal", "ERROR", JOptionPane.ERROR_MESSAGE);
+					JOptionPane.showMessageDialog(null, "No se puede modificar al administrador principal", "ERROR", JOptionPane.ERROR_MESSAGE);
 					e = null;
 				}
 
@@ -436,7 +456,7 @@ public class RegEmpleado extends JDialog {
 
 
 						Orange.getInstancia().regEmpleado(nuevo);
-						JOptionPane.showMessageDialog(null, "Empleado registrado correctamente", "INFORMACI脫N", JOptionPane.INFORMATION_MESSAGE);
+						JOptionPane.showMessageDialog(null, "Empleado registrado correctamente", "INFORMACI覰", JOptionPane.INFORMATION_MESSAGE);
 						cargarListaEmpleados();
 						limpiarCampos();
 					}
@@ -462,7 +482,7 @@ public class RegEmpleado extends JDialog {
 						}
 
 						Orange.getInstancia().guardarArchivo();
-						JOptionPane.showMessageDialog(null, "Empleado modificado correctamente", "INFORMACI脫N", JOptionPane.INFORMATION_MESSAGE);
+						JOptionPane.showMessageDialog(null, "Empleado modificado correctamente", "INFORMACI覰", JOptionPane.INFORMATION_MESSAGE);
 						cargarListaEmpleados();
 						limpiarCampos();
 					}
@@ -487,13 +507,13 @@ public class RegEmpleado extends JDialog {
 						return;
 					}
 
-					int resp = JOptionPane.showConfirmDialog(null, "驴Seguro que desea eliminar a " + e.getNombre() + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
+					int resp = JOptionPane.showConfirmDialog(null, "縎eguro que desea eliminar a " + e.getNombre() + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
 					if (resp == JOptionPane.YES_OPTION) 
 					{
 						Orange.getInstancia().getEmpleados().remove(e);
 						Orange.getInstancia().getUsuarios().remove(e);
 						Orange.getInstancia().guardarArchivo();
-						JOptionPane.showMessageDialog(null, "Empleado eliminado correctamente", "INFORMACI脫N", JOptionPane.INFORMATION_MESSAGE);
+						JOptionPane.showMessageDialog(null, "Empleado eliminado correctamente", "INFORMACI覰", JOptionPane.INFORMATION_MESSAGE);
 						cargarListaEmpleados();
 						limpiarCampos();
 					}
@@ -596,11 +616,11 @@ public class RegEmpleado extends JDialog {
 	private boolean validarFormularioEmpleado() 
 	{
 		boolean valido = true;
-		if (!Validador.comprobacionCed(txtCedula.getText().trim(), 11, "C茅dula") || 
+		if (!Validador.comprobacionCed(txtCedula.getText().trim(), 11, "C閐ula") || 
 				!Validador.soloLetras(txtNombre.getText().trim(), "Nombre") || 
 				!Validador.soloLetras(txtApellido.getText().trim(), "Apellidos") || 
-				!Validador.comprobacionCed(txtTelefono.getText().trim(), 10, "Tel茅fono") ||
-				!Validador.campoNoVacio(txtDireccion.getText().trim(), "Direcci贸n") ||
+				!Validador.comprobacionCed(txtTelefono.getText().trim(), 10, "Tel閒ono") ||
+				!Validador.campoNoVacio(txtDireccion.getText().trim(), "Direcci髇") ||
 				!Validador.correoValido(txtCorreo.getText().trim()) ||
 				!Validador.numeroFloatValido(ftxtSalario.getValue().toString(), "Salario base")) 
 		{
@@ -610,7 +630,7 @@ public class RegEmpleado extends JDialog {
 		{
 			if (rdbtnComercial.isSelected()) 
 			{
-				if (!Validador.numeroFloatValido(ftxtComision.getValue().toString(), "Comisi贸n")) 
+				if (!Validador.numeroFloatValido(ftxtComision.getValue().toString(), "Comisi髇")) 
 				{
 					valido = false;
 				}

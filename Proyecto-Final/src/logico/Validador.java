@@ -6,7 +6,7 @@ public class Validador {
 
 	public static boolean campoNoVacio(String texto, String nombreCampo) {
 		if (texto == null || texto.trim().isEmpty()) {
-			JOptionPane.showMessageDialog(null, nombreCampo + " no puede estar vacÃ­o", "ERROR", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(null, nombreCampo + " no puede estar vacío", "ERROR", JOptionPane.ERROR_MESSAGE);
 			return false;
 		}
 		return true;
@@ -16,8 +16,8 @@ public class Validador {
 		boolean encontrado = true;
 
 		if (cedula == null || cedula.trim().isEmpty() || cedula.length() != tam) {
-			JOptionPane.showMessageDialog(null, mensaje + " debe tener " + tam + " dÃ­gitos", "ERROR", JOptionPane.ERROR_MESSAGE);
-			encontrado = false;
+			JOptionPane.showMessageDialog(null, mensaje + " debe tener " + tam + " dígitos", "ERROR", JOptionPane.ERROR_MESSAGE);
+			return (encontrado = false);
 		}
 
 		int i = 0;
@@ -25,7 +25,7 @@ public class Validador {
 			char ch = cedula.charAt(i);
 
 			if (!Character.isDigit(ch)) {
-				JOptionPane.showMessageDialog(null, mensaje + " solo debe tener dÃ­gitos (0-9)", "ERROR", JOptionPane.ERROR_MESSAGE);
+				JOptionPane.showMessageDialog(null, mensaje + " solo debe tener dígitos (0-9)", "ERROR", JOptionPane.ERROR_MESSAGE);
 				encontrado = false;
 			}
 
@@ -63,7 +63,7 @@ public class Validador {
 			}
 			return true;
 		} catch (NumberFormatException e) {
-			JOptionPane.showMessageDialog(null, nombreCampo + " debe ser un nÃºmero vÃ¡lido", "ERROR", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(null, nombreCampo + " debe ser un número válido", "ERROR", JOptionPane.ERROR_MESSAGE);
 			return false;
 		}
 	}
@@ -80,7 +80,7 @@ public class Validador {
 			}
 			return true;
 		} catch (NumberFormatException e) {
-			JOptionPane.showMessageDialog(null, nombreCampo + " debe ser un nÃºmero entero vÃ¡lido", "ERROR", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(null, nombreCampo + " debe ser un número entero válido", "ERROR", JOptionPane.ERROR_MESSAGE);
 			return false;
 		}
 	}
@@ -91,7 +91,7 @@ public class Validador {
 		}
 		String c = correo.trim();
 		if (!c.contains("@") || !c.contains(".")) {
-			JOptionPane.showMessageDialog(null, "Correo no tiene un formato vÃ¡lido", "ERROR", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(null, "Correo no tiene un formato válido", "ERROR", JOptionPane.ERROR_MESSAGE);
 			return false;
 		}
 		return true;
@@ -153,12 +153,12 @@ public class Validador {
 		}
 		else if (!Validador.passCorrect(pass)) 
 		{
-			JOptionPane.showMessageDialog(null, "La contraseÃ±a debe tener entre 8 y 12 caracteres, sin espacios, con una mayÃºscula, minÃºscula y un nÃºmero", "ERROR", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(null, "La contraseña debe tener entre 8 y 12 caracteres, sin espacios, con una mayúscula, minúscula y un número", "ERROR", JOptionPane.ERROR_MESSAGE);
 			valido = false;
 		}
 		else if (!pass.equals(passC)) 
 		{
-			JOptionPane.showMessageDialog(null, "Las contraseÃ±as no coinciden", "ERROR", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(null, "Las contraseñas no coinciden", "ERROR", JOptionPane.ERROR_MESSAGE);
 			valido = false;
 		}
 

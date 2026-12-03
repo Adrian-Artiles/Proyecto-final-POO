@@ -33,6 +33,8 @@ import logico.InternetHogar;
 import logico.Orange;
 import logico.Servicio;
 import logico.Telefono;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public class ListServicios extends JDialog {
 
@@ -47,6 +49,7 @@ public class ListServicios extends JDialog {
 	private final Color naranjaOrange = new Color(255, 102, 0);
 	private final Color fondoClaro = new Color(245, 246, 248);
 	private final Color oscuroBarra = new Color(25, 25, 25);
+	private JButton btnModificar;
 
 	public static void main(String[] args) {
 		try {
@@ -77,7 +80,7 @@ public class ListServicios extends JDialog {
 		lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 20));
 		panelHeader.add(lblTitulo, BorderLayout.WEST);
 
-		JLabel lblSub = new JLabel("Cat√°logo de servicios");
+		JLabel lblSub = new JLabel("Cat·logo de servicios");
 		lblSub.setForeground(new Color(255, 235, 215));
 		lblSub.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		lblSub.setHorizontalAlignment(SwingConstants.RIGHT);
@@ -104,7 +107,7 @@ public class ListServicios extends JDialog {
 		cbxTipo = new JComboBox<>();
 		cbxTipo.setBackground(Color.WHITE);
 		cbxTipo.setFont(new Font("SansSerif", Font.PLAIN, 12));
-		cbxTipo.setModel(new DefaultComboBoxModel<String>(new String[] {"Todos", "Tel√©fono", "Hogar", "Cable"}));
+		cbxTipo.setModel(new DefaultComboBoxModel<String>(new String[] {"Todos", "TelÈfono", "Hogar", "Cable"}));
 		cbxTipo.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				cargarServicios();
@@ -150,7 +153,7 @@ public class ListServicios extends JDialog {
 		panelTabla.setLayout(new BorderLayout());
 		contentPanel.add(panelTabla, BorderLayout.CENTER);
 
-		String[] columnas = {"C√≥digo", "Tipo", "Precio Base", "Caracter√≠sticas"};
+		String[] columnas = {"CÛdigo", "Tipo", "Precio Base", "CaracterÌsticas"};
 		model = new DefaultTableModel(columnas, 0) {
 			private static final long serialVersionUID = 1L;
 			@Override
@@ -160,6 +163,12 @@ public class ListServicios extends JDialog {
 		};
 
 		table = new JTable(model);
+		table.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				btnModificar.setVisible(table.getSelectedRow() != -1);
+			}
+		});
 		table.setFont(new Font("SansSerif", Font.PLAIN, 12));
 		table.setRowHeight(24);
 		table.getTableHeader().setFont(new Font("SansSerif", Font.BOLD, 12));
@@ -181,6 +190,22 @@ public class ListServicios extends JDialog {
 				dispose();
 			}
 		});
+		
+		btnModificar = new JButton("Modificar");
+		btnModificar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				int index = table.getSelectedRow();
+				if (index != -1) 
+				{
+					RegServicio rs = new RegServicio(serviciosMostrados.get(index));
+					rs.setModal(true);
+					rs.setVisible(true);
+					cargarServicios();
+				}
+			}
+		});
+		btnModificar.setVisible(false);
+		buttonPane.add(btnModificar);
 		buttonPane.add(btnCerrar);
 
 		cargarServicios();
@@ -190,7 +215,7 @@ public class ListServicios extends JDialog {
 		model.setRowCount(0);
 		serviciosMostrados.clear();
 
-		String filtro = (txtBuscar != null) ? txtBuscar.getText().trim().toLowerCase() : "";
+		String filtro = txtBuscar.getText().trim().toLowerCase();
 		String tipoFiltro = (cbxTipo != null && cbxTipo.getSelectedItem() != null) ? cbxTipo.getSelectedItem().toString() : "Todos";
 
 		for (Servicio s : Orange.getInstancia().getServicios()) {
@@ -199,7 +224,7 @@ public class ListServicios extends JDialog {
 
 			if (s instanceof Telefono) {
 				Telefono tel = (Telefono) s;
-				tipo = "Tel√©fono";
+				tipo = "TelÈfono";
 				caracteristicas = tel.getMinutosLlamada() + " min | " + tel.getDatos() + " GB";
 			} else if (s instanceof InternetHogar) {
 				InternetHogar hogar = (InternetHogar) s;
@@ -208,7 +233,7 @@ public class ListServicios extends JDialog {
 			} else if (s instanceof Cable) {
 				Cable cable = (Cable) s;
 				tipo = "Cable";
-				caracteristicas = cable.getCantCanales() + " canales" + (cable.isHd() ? " | HD" : " | Est√°ndar");
+				caracteristicas = cable.getCantCanales() + " canales" + (cable.isHd() ? " | HD" : " | Est·ndar");
 			} else {
 				tipo = "Servicio";
 				caracteristicas = s.toString();

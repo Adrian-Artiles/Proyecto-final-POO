@@ -127,7 +127,7 @@ public class PCliente extends JFrame
 				}
 				else 
 				{
-					JOptionPane.showMessageDialog(null, "No tienes contratos todav√≠a", "No tiene contrato", JOptionPane.WARNING_MESSAGE);
+					JOptionPane.showMessageDialog(null, "No tienes contratos todavÌa", "No tiene contrato", JOptionPane.WARNING_MESSAGE);
 				}
 			}
 		});
@@ -196,16 +196,16 @@ public class PCliente extends JFrame
 		lblContratosTxt.setBounds(18, 34, 175, 26);
 		panelInfo.add(lblContratosTxt);
 
-		JLabel lblEstadoTxt = new JLabel("Estado: " + ((cl != null && cl.isDeudor()) ? "DEUDOR" : "AL D√çA"));
+		JLabel lblEstadoTxt = new JLabel("Estado: " + ((cl != null && cl.isDeudor()) ? "DEUDOR" : "AL DÕA"));
 		lblEstadoTxt.setFont(new Font("SansSerif", Font.BOLD, 14));
 		lblEstadoTxt.setForeground((cl != null && cl.isDeudor()) ? new Color(190, 40, 40) : new Color(34, 139, 34));
-		lblEstadoTxt.setBounds(200, 34, 175, 26);
+		lblEstadoTxt.setBounds(208, 34, 175, 26);
 		panelInfo.add(lblEstadoTxt);
 
 		JLabel lblDeudaTxt = new JLabel("Deuda: RD$ " + String.format(java.util.Locale.US, "%.2f", totalDeuda));
 		lblDeudaTxt.setFont(new Font("SansSerif", Font.BOLD, 14));
 		lblDeudaTxt.setForeground(naranjaOrange);
-		lblDeudaTxt.setBounds(380, 34, 215, 26);
+		lblDeudaTxt.setBounds(395, 34, 215, 26);
 		panelInfo.add(lblDeudaTxt);
 
 		JButton btnPlanes = new JButton("Planes disponibles");
@@ -262,7 +262,7 @@ public class PCliente extends JFrame
 		lblUser.setFont(new Font("SansSerif", Font.PLAIN, 12));
 		panelFooter.add(lblUser, BorderLayout.WEST);
 
-		JLabel lblSalir = new JLabel("CERRAR SESI√ìN");
+		JLabel lblSalir = new JLabel("CERRAR SESI”N");
 		lblSalir.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		lblSalir.addMouseListener(new MouseAdapter() {
 			@Override

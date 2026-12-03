@@ -76,6 +76,16 @@ public class RegCliente extends JDialog {
 		}
 	}
 
+	public RegCliente(Cliente aux)
+	{
+		this();
+		cl = aux;
+		btnCancelar.setText("Cancelar");
+		btnRegistrar.setText("Guardar cambios");
+		btnEliminar.setVisible(true);
+		modificarDatos(cl);
+	}
+	
 	public RegCliente() {
 		setResizable(false);
 		setTitle("Orange - Registro de clientes");
@@ -131,7 +141,7 @@ public class RegCliente extends JDialog {
 		txtUser.setColumns(10);
 		panelAcceso.add(txtUser);
 
-		JLabel lblClave = new JLabel("ContraseÃ±a:");
+		JLabel lblClave = new JLabel("Contrase\u00F1a:");
 		lblClave.setFont(new Font("SansSerif", Font.BOLD, 13));
 		panelAcceso.add(lblClave);
 
@@ -139,7 +149,7 @@ public class RegCliente extends JDialog {
 		txtPass.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		panelAcceso.add(txtPass);
 
-		JLabel lblClaveC = new JLabel("Confirmar contraseÃ±a:");
+		JLabel lblClaveC = new JLabel("Confirmar contrase\u00F1a:");
 		lblClaveC.setFont(new Font("SansSerif", Font.BOLD, 13));
 		panelAcceso.add(lblClaveC);
 
@@ -182,7 +192,7 @@ public class RegCliente extends JDialog {
 		rdbtnFemenino.setBounds(265, 20, 105, 24);
 		panelDatos.add(rdbtnFemenino);
 
-		JLabel lblCodigo = new JLabel("CÃ³digo:");
+		JLabel lblCodigo = new JLabel("C\u00F3digo:");
 		lblCodigo.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblCodigo.setBounds(16, 52, 120, 24);
 		panelDatos.add(lblCodigo);
@@ -196,7 +206,7 @@ public class RegCliente extends JDialog {
 			Orange.generarCodCliente < 100 ? "0": "") + Orange.generarCodCliente);
 		panelDatos.add(txtCodigo);
 
-		JLabel lblCedula = new JLabel("CÃ©dula:");
+		JLabel lblCedula = new JLabel("C\u00E9dula:");
 		lblCedula.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblCedula.setBounds(16, 84, 120, 24);
 		panelDatos.add(lblCedula);
@@ -226,7 +236,7 @@ public class RegCliente extends JDialog {
 		txtApellido.setBounds(150, 148, 270, 24);
 		panelDatos.add(txtApellido);
 
-		JLabel lblTelefono = new JLabel("TelÃ©fono:");
+		JLabel lblTelefono = new JLabel("Tel\u00E9fono:");
 		lblTelefono.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblTelefono.setBounds(16, 180, 120, 24);
 		panelDatos.add(lblTelefono);
@@ -236,7 +246,7 @@ public class RegCliente extends JDialog {
 		txtTelefono.setBounds(150, 180, 270, 24);
 		panelDatos.add(txtTelefono);
 
-		JLabel lblDireccion = new JLabel("DirecciÃ³n:");
+		JLabel lblDireccion = new JLabel("Direcci\u00F3n:");
 		lblDireccion.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblDireccion.setBounds(16, 212, 120, 24);
 		panelDatos.add(lblDireccion);
@@ -334,7 +344,7 @@ public class RegCliente extends JDialog {
 						Cliente nuevo = new Cliente(codigo, cedula, nombre, apellido, telefono, direccion, correo, usuario, pass, sexo, new ArrayList<Contrato>());
 						Orange.getInstancia().regCliente(nuevo);
 
-						JOptionPane.showMessageDialog(null, "Cliente registrado correctamente", "INFORMACIÃ“N", JOptionPane.INFORMATION_MESSAGE);
+						JOptionPane.showMessageDialog(null, "Cliente registrado correctamente", "INFORMACIÓN", JOptionPane.INFORMATION_MESSAGE);
 						cargarListaClientes();
 						limpiarCampos();
 					}
@@ -350,7 +360,7 @@ public class RegCliente extends JDialog {
 						cl.setCorreo(correo);
 
 						Orange.getInstancia().guardarArchivo();
-						JOptionPane.showMessageDialog(null, "Cliente modificado correctamente", "INFORMACIÃ“N", JOptionPane.INFORMATION_MESSAGE);
+						JOptionPane.showMessageDialog(null, "Cliente modificado correctamente", "INFORMACIÓN", JOptionPane.INFORMATION_MESSAGE);
 						cargarListaClientes();
 						limpiarCampos();
 					}
@@ -359,11 +369,11 @@ public class RegCliente extends JDialog {
 				{
 				    if (!Validador.passCorrect(pass)) 
 				    {
-				        JOptionPane.showMessageDialog(null, "La contraseÃ±a debe tener entre 8 a 12 caracteres, sin espacios, con una mayÃºscula, minÃºscula y un nÃºmero", "ERROR", JOptionPane.ERROR_MESSAGE);
+				        JOptionPane.showMessageDialog(null, "La contraseña debe tener entre 8 a 12 caracteres, sin espacios, con una mayúscula, minúscula y un número", "ERROR", JOptionPane.ERROR_MESSAGE);
 				    } 
 				    else if (!pass.equals(passC)) 
 				    {
-				        JOptionPane.showMessageDialog(null, "Las contraseÃ±as no coinciden", "ERROR", JOptionPane.ERROR_MESSAGE);
+				        JOptionPane.showMessageDialog(null, "Las contraseñas no coinciden", "ERROR", JOptionPane.ERROR_MESSAGE);
 				    }
 				}
 
@@ -387,13 +397,13 @@ public class RegCliente extends JDialog {
 						return;
 					}
 
-					int resp = JOptionPane.showConfirmDialog(null, "Â¿Seguro que desea eliminar a " + cl.getNombre() + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
+					int resp = JOptionPane.showConfirmDialog(null, "¿Seguro que desea eliminar a " + cl.getNombre() + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
 					if (resp == JOptionPane.YES_OPTION) 
 					{
 						Orange.getInstancia().getClientes().remove(cl);
 						Orange.getInstancia().getUsuarios().remove(cl);
 						Orange.getInstancia().guardarArchivo();
-						JOptionPane.showMessageDialog(null, "Cliente eliminado correctamente", "INFORMACIÃ“N", JOptionPane.INFORMATION_MESSAGE);
+						JOptionPane.showMessageDialog(null, "Cliente eliminado correctamente", "INFORMACIÓN", JOptionPane.INFORMATION_MESSAGE);
 						cargarListaClientes();
 						limpiarCampos();
 					}
@@ -454,11 +464,11 @@ public class RegCliente extends JDialog {
 	}
 
 	private boolean validarDatosCliente() {
-		if (!Validador.comprobacionCed(txtCedula.getText().trim(), 11, "CÃ©dula") ||
+		if (!Validador.comprobacionCed(txtCedula.getText().trim(), 11, "Cédula") ||
 				!Validador.soloLetras(txtNombre.getText().trim(), "Nombre") || 
 				!Validador.soloLetras(txtApellido.getText().trim(), "Apellidos") || 
-				!Validador.comprobacionCed(txtTelefono.getText().trim(), 10, "TelÃ©fono") ||
-				!Validador.campoNoVacio(txtDireccion.getText().trim(), "DirecciÃ³n") || 
+				!Validador.comprobacionCed(txtTelefono.getText().trim(), 10, "Teléfono") ||
+				!Validador.campoNoVacio(txtDireccion.getText().trim(), "Dirección") || 
 				!Validador.correoValido(txtCorreo.getText().trim())) 
 		{
 			return false;

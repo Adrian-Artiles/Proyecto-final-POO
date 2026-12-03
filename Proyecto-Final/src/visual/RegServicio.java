@@ -75,6 +75,16 @@ public class RegServicio extends JDialog {
 		}
 	}
 
+	public RegServicio(Servicio aux)
+	{
+		this();
+		serv = aux;
+		btnCancelar.setText("Cancelar");
+		btnCrear.setText("Guardar cambios");
+		btnEliminar.setVisible(true);
+		modificarDatos(serv);
+	}
+	
 	public RegServicio() {
 		setResizable(false);
 		setTitle("Orange - Registrar Servicio");
@@ -126,7 +136,7 @@ public class RegServicio extends JDialog {
 				));
 		panelSuperior.add(panelTipo, BorderLayout.NORTH);
 
-		rdbtnTel = new JRadioButton("TelÃ©fono");
+		rdbtnTel = new JRadioButton("Teléfono");
 		rdbtnTel.setBackground(Color.WHITE);
 		rdbtnTel.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		rdbtnTel.addActionListener(new ActionListener() {
@@ -170,7 +180,7 @@ public class RegServicio extends JDialog {
 		panelSuperior.add(panelDatos, BorderLayout.CENTER);
 		panelDatos.setLayout(null);
 
-		JLabel lblCodigo = new JLabel("CÃ³digo:");
+		JLabel lblCodigo = new JLabel("Código:");
 		lblCodigo.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblCodigo.setBounds(16, 16, 203, 25);
 		panelDatos.add(lblCodigo);
@@ -314,7 +324,7 @@ public class RegServicio extends JDialog {
 					}
 
 					Orange.getInstancia().regServicio(s);
-					JOptionPane.showMessageDialog(null, "Servicio registrado correctamente", "INFORMACIÃ“N", JOptionPane.INFORMATION_MESSAGE);
+					JOptionPane.showMessageDialog(null, "Servicio registrado correctamente", "INFORMACIÓN", JOptionPane.INFORMATION_MESSAGE);
 					actualizarCodigo();
 				}
 				else 
@@ -337,7 +347,7 @@ public class RegServicio extends JDialog {
 					}
 
 					Orange.getInstancia().guardarArchivo();
-					JOptionPane.showMessageDialog(null, "Servicio modificado correctamente", "INFORMACIÃ“N", JOptionPane.INFORMATION_MESSAGE);
+					JOptionPane.showMessageDialog(null, "Servicio modificado correctamente", "INFORMACIÓN", JOptionPane.INFORMATION_MESSAGE);
 				}
 				
 				cargarListaServicios();
@@ -374,11 +384,11 @@ public class RegServicio extends JDialog {
 						return;
 					}
 
-					int resp = JOptionPane.showConfirmDialog(null, "Â¿Seguro que desea eliminar el servicio " + serv.getCodigo() + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
+					int resp = JOptionPane.showConfirmDialog(null, "¿Seguro que desea eliminar el servicio " + serv.getCodigo() + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
 					if (resp == JOptionPane.YES_OPTION) {
 						Orange.getInstancia().getServicios().remove(serv);
 						Orange.getInstancia().guardarArchivo();
-						JOptionPane.showMessageDialog(null, "Servicio eliminado correctamente", "INFORMACIÃ“N", JOptionPane.INFORMATION_MESSAGE);
+						JOptionPane.showMessageDialog(null, "Servicio eliminado correctamente", "INFORMACIÓN", JOptionPane.INFORMATION_MESSAGE);
 						cargarListaServicios();
 						limpiarCampos();
 					}
@@ -473,6 +483,7 @@ public class RegServicio extends JDialog {
 		spinner1.setValue(0);
 		spinner2.setValue(0);
 		rdbtnHD.setSelected(false);
+		actualizarCodigo();
 	}
 
 	private void cargarListaServicios() {
@@ -481,7 +492,7 @@ public class RegServicio extends JDialog {
 		{
 			String tipo = "Servicio";
 			if (s instanceof Telefono) {
-				tipo = "TelÃ©fono";
+				tipo = "Teléfono";
 			} else if (s instanceof InternetHogar) {
 				tipo = "Hogar";
 			} else if (s instanceof Cable) {

@@ -122,7 +122,7 @@ public class RegVenta extends JDialog {
 		contentPanel.add(panelSeleccion, BorderLayout.NORTH);
 		panelSeleccion.setLayout(new GridLayout(4, 3, 10, 8));
 
-		JLabel lblBuscar1 = new JLabel("Buscar Cliente (CÃ©dula):");
+		JLabel lblBuscar1 = new JLabel("Buscar Cliente (Cédula):");
 		lblBuscar1.setFont(new Font("SansSerif", Font.BOLD, 13));
 		panelSeleccion.add(lblBuscar1);
 
@@ -136,7 +136,7 @@ public class RegVenta extends JDialog {
 				String ced = txtCed.getText().trim();
 
 				if (ced.isEmpty()) {
-					JOptionPane.showMessageDialog(null, "Digite una cÃ©dula para buscar, por favor", "ERROR", JOptionPane.ERROR_MESSAGE);
+					JOptionPane.showMessageDialog(null, "Digite una cédula para buscar, por favor", "ERROR", JOptionPane.ERROR_MESSAGE);
 					return;
 				}
 
@@ -158,7 +158,7 @@ public class RegVenta extends JDialog {
 					lblPlan.setText("-");
 					txtDesc.setText("");
 					resetearContrato();
-					JOptionPane.showMessageDialog(null, "No se encontrÃ³ ningÃºn cliente con esa cÃ©dula", "ERROR", JOptionPane.ERROR_MESSAGE);
+					JOptionPane.showMessageDialog(null, "No se encontró ningún cliente con esa cédula", "ERROR", JOptionPane.ERROR_MESSAGE);
 				}
 			}
 		});
@@ -173,7 +173,7 @@ public class RegVenta extends JDialog {
 		JLabel noexiste = new JLabel("");
 		panelSeleccion.add(noexiste);
 
-		JLabel lblBuscar2 = new JLabel("Buscar Plan (CÃ³digo):");
+		JLabel lblBuscar2 = new JLabel("Buscar Plan (Código):");
 		lblBuscar2.setFont(new Font("SansSerif", Font.BOLD, 13));
 		panelSeleccion.add(lblBuscar2);
 
@@ -187,7 +187,7 @@ public class RegVenta extends JDialog {
 			public void actionPerformed(ActionEvent e) {
 				String cod = txtPCod.getText().trim();
 				if (cod.isEmpty()) {
-					JOptionPane.showMessageDialog(null, "Digite un cÃ³digo de plan para buscar", "ERROR", JOptionPane.ERROR_MESSAGE);
+					JOptionPane.showMessageDialog(null, "Digite un código de plan para buscar", "ERROR", JOptionPane.ERROR_MESSAGE);
 					return;
 				}
 
@@ -195,7 +195,7 @@ public class RegVenta extends JDialog {
 					lblPlan.setText("-");
 					txtDesc.setText("");
 					resetearContrato();
-					JOptionPane.showMessageDialog(null, "No existe un Plan con ese cÃ³digo", "ERROR", JOptionPane.ERROR_MESSAGE);
+					JOptionPane.showMessageDialog(null, "No existe un Plan con ese código", "ERROR", JOptionPane.ERROR_MESSAGE);
 					return;
 				} else if (cl.planContratado(pl)) {
 					pl = null;
@@ -231,7 +231,7 @@ public class RegVenta extends JDialog {
 		contentPanel.add(panelContrato, BorderLayout.CENTER);
 		panelContrato.setLayout(null);
 
-		JLabel lblCodigo = new JLabel("CÃ³digo:");
+		JLabel lblCodigo = new JLabel("Código:");
 		lblCodigo.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblCodigo.setBounds(17, 25, 130, 28);
 		panelContrato.add(lblCodigo);
@@ -317,7 +317,7 @@ public class RegVenta extends JDialog {
 		txtTotal.setBounds(151, 155, 116, 32);
 		panelContrato.add(txtTotal);
 
-		JLabel lblDescripcin = new JLabel("DescripciÃ³n:");
+		JLabel lblDescripcin = new JLabel("Descripción:");
 		lblDescripcin.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblDescripcin.setBounds(17, 196, 130, 28);
 		panelContrato.add(lblDescripcin);
@@ -349,7 +349,7 @@ public class RegVenta extends JDialog {
 				try {
 					spnPlazo.commitEdit();
 				} catch (ParseException ex) {
-					// Si el texto no es vÃ¡lido, Validador lo manejarÃ¡
+					// Si el texto no es válido, Validador lo manejará
 				}
 				calcularPrecio();
 
@@ -372,7 +372,7 @@ public class RegVenta extends JDialog {
 
 				Orange.getInstancia().regContrato(nuevo);
 
-				JOptionPane.showMessageDialog(null, "Contrato y facturas generados con Ã©xito.", "INFORMACIÃ“N", JOptionPane.INFORMATION_MESSAGE);
+				JOptionPane.showMessageDialog(null, "Contrato y facturas generados con éxito.", "INFORMACIÓN", JOptionPane.INFORMATION_MESSAGE);
 				limpiarCampos();
 			}
 		});

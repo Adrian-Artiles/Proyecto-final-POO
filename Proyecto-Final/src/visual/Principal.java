@@ -179,7 +179,7 @@ public class Principal extends JFrame {
 					rp.setModal(true);
 					rp.setVisible(true);
 				} else {
-					JOptionPane.showMessageDialog(null, "Debe crear algÃºn servicio primero", "Faltan los servicios", JOptionPane.WARNING_MESSAGE);
+					JOptionPane.showMessageDialog(null, "Debe crear algún servicio primero", "Faltan los servicios", JOptionPane.WARNING_MESSAGE);
 				}
 			}
 		});
@@ -222,7 +222,7 @@ public class Principal extends JFrame {
 					rpago.setVisible(true);
 				} else {
 					rpago.dispose();
-					JOptionPane.showMessageDialog(null, "No hay clientes con facturas pendientes por pagar", "INFORMACIÃ“N", JOptionPane.INFORMATION_MESSAGE);
+					JOptionPane.showMessageDialog(null, "No hay clientes con facturas pendientes por pagar", "INFORMACIÓN", JOptionPane.INFORMATION_MESSAGE);
 				}
 			}
 		});
@@ -234,13 +234,12 @@ public class Principal extends JFrame {
 		mnReportes.setFont(fontMenu);
 		menuBar.add(mnReportes);
 
-		JMenuItem mntmGraficas = new JMenuItem("GrÃ¡ficas y estadÃ­sticas");
+		JMenuItem mntmGraficas = new JMenuItem("Gráficas y estadísticas");
 		mntmGraficas.setFont(fontMenuItem);
 		mntmGraficas.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				Reportes rep = new Reportes();
-				rep.setModal(true);
-				rep.setVisible(true);
+				Grafico gf = new Grafico();
+				gf.setVisible(true);
 			}
 		});
 		mnReportes.add(mntmGraficas);
@@ -257,7 +256,7 @@ public class Principal extends JFrame {
 		lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 34));
 		panelHeader.add(lblTitulo, BorderLayout.WEST);
 
-		JLabel lblSubtitulo = new JLabel("Panel de gestiÃ³n y ventas");
+		JLabel lblSubtitulo = new JLabel("Panel de gesti\u00F3n y ventas");
 		lblSubtitulo.setForeground(new Color(255, 235, 215));
 		lblSubtitulo.setFont(new Font("SansSerif", Font.PLAIN, 16));
 		lblSubtitulo.setHorizontalAlignment(SwingConstants.RIGHT);
@@ -286,8 +285,9 @@ public class Principal extends JFrame {
 					entrada.close();
 					salida.close();
 					sfd.close();
+					JOptionPane.showMessageDialog(null, "Respaldo enviado correctamente al servidor.", "Respaldo exitoso", JOptionPane.INFORMATION_MESSAGE);
 				} catch (IOException e) {
-					e.printStackTrace();
+					JOptionPane.showMessageDialog(null, "No se pudo conectar con el servidor. Asegúrese de que Server esté encendido.", "Error de respaldo", JOptionPane.ERROR_MESSAGE);
 				}
 			}
 		});
@@ -316,8 +316,8 @@ public class Principal extends JFrame {
 		JButton btnListarPlan = crearBotonMenu("Listar plan", "Consultar planes", oscuro);
 		JButton btnVenta = crearBotonMenu("Venta", "Contratos y facturas", naranja);
 		JButton btnPagar = crearBotonMenu("Pagar", "Cobro de cuotas", oscuro);
-		JButton btnReporte = crearBotonMenu("Reporte", "Resumen y mÃ©tricas", naranja);
-		JButton btnGraficas = crearBotonMenu("GrÃ¡ficas", "EstadÃ­sticas generales", oscuro);
+		JButton btnReporte = crearBotonMenu("Reporte", "Resumen y métricas", naranja);
+		JButton btnGraficas = crearBotonMenu("Gráficas", "Estadísticas generales", oscuro);
 
 		panelCentro.add(btnPersonal);
 		panelCentro.add(btnListarPersonal);
@@ -347,7 +347,7 @@ public class Principal extends JFrame {
 		lblEstado.setFont(new Font("SansSerif", Font.PLAIN, 14));
 		panelFooter.add(lblEstado, BorderLayout.WEST);
 
-		JLabel lblVersion = new JLabel("CERRAR SESIÃ“N");
+		JLabel lblVersion = new JLabel("CERRAR SESIÓN");
 		lblVersion.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		lblVersion.addMouseListener(new MouseAdapter() {
 			@Override

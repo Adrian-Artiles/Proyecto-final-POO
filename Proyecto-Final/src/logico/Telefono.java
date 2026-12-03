@@ -33,7 +33,7 @@ public class Telefono extends Servicio {
 	@Override
 	public String toString()
 	{
-		return minutosLlamada + " minutos m√°s " + datos + " GB para el tel√©fono " + "(RD$ " + precio + ")";
+		return minutosLlamada + " minutos m·s " + datos + " GB para el telÈfono " + "(RD$ " + precio + ")";
 	}
     
     
