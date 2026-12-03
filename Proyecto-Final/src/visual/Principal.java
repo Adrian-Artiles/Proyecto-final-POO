@@ -243,6 +243,17 @@ public class Principal extends JFrame {
 			}
 		});
 		mnReportes.add(mntmGraficas);
+		
+		JMenuItem mntmReporte = new JMenuItem("Reportes ");
+		mntmReporte.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				Reportes rpt = new Reportes();
+				rpt.setModal(true);
+				rpt.setVisible(true);
+			}
+		});
+		mntmReporte.setFont(new Font("SansSerif", Font.PLAIN, 13));
+		mnReportes.add(mntmReporte);
 
 		JPanel panelHeader = new JPanel();
 		panelHeader.setBackground(new Color(255, 102, 0));
@@ -424,7 +435,7 @@ public class Principal extends JFrame {
 
 		btnReporte.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				mntmGraficas.doClick();
+				mntmReporte.doClick();
 			}
 		});
 
@@ -439,10 +450,6 @@ public class Principal extends JFrame {
 			mnServicios.setEnabled(false);
 			btnPersonal.setEnabled(false);
 			btnListarPersonal.setEnabled(false);
-			btnServicio.setEnabled(false);
-			btnListarServicio.setEnabled(false);
-			btnPlan.setEnabled(false);
-			btnListarPlan.setEnabled(false);
 		}
 	}
 

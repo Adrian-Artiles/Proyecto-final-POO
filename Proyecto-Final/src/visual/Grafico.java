@@ -109,7 +109,6 @@ public class Grafico extends JFrame
 
 		tabbedPane.addTab("Planes más vendidos", crearGraficoPlanes());
 		tabbedPane.addTab("Cobros y Pendientes", crearGraficoCobros());
-		tabbedPane.addTab("Clientes y Empleados", crearGraficoCantidad());
 
 		JPanel buttonPane = new JPanel();
 		buttonPane.setBackground(new Color(235, 237, 240));
@@ -205,43 +204,6 @@ public class Grafico extends JFrame
 		plot.setSectionPaint(lblCobrado, new Color(34, 139, 34));
 		plot.setSectionPaint(lblPendiente, naranjaOrange);
 
-		return envolverChart(chart);
-	}
-
-	private JPanel crearGraficoCantidad()
-	{
-		DefaultCategoryDataset dataset = new DefaultCategoryDataset();
-
-		int cantClientes = Orange.getInstancia().getClientes().size();
-		int cantComerciales = 0;
-		int cantAdmins = 0;
-
-		for (Empleado emp : Orange.getInstancia().getEmpleados())
-		{
-			if (emp instanceof Comercial)
-			{
-				cantComerciales++;
-			}
-			else if (emp instanceof Administrador)
-			{
-				cantAdmins++;
-			}
-		}
-
-		dataset.addValue(cantClientes, "Cantidad", "Clientes");
-		dataset.addValue(cantComerciales, "Cantidad", "Comerciales");
-		dataset.addValue(cantAdmins, "Cantidad", "Administradores");
-
-		JFreeChart chart = ChartFactory.createBarChart(
-				"Distribución de Clientes y Personal",
-				"Tipo de Usuario",
-				"Cantidad Registrada",
-				dataset,
-				PlotOrientation.VERTICAL,
-				false, true, false
-		);
-
-		estilizarBarras(chart, oscuroBarra);
 		return envolverChart(chart);
 	}
 
